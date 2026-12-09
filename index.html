@@ -1,0 +1,3441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>平行自我实验室 2.0 —— AI 生涯面谈预检与信息祛魅工作台</title>
+  <style>
+    :root {
+      --paper: #F5F2EB;
+      --paper-deep: #ECE7DC;
+      --card: #FFFFFF;
+      --ink: #1C1C1A;
+      --muted: #6B675F;
+      --line: #DCD7CD;
+      --line-dark: #B9B2A5;
+      --fact: #1D4ED8;
+      --fact-bg: #EFF6FF;
+      --inf: #B45309;
+      --inf-bg: #FFFBEB;
+      --val: #15803D;
+      --val-bg: #F0FDF4;
+      --unk: #B91C1C;
+      --unk-bg: #FEF2F2;
+      --darkroom: #262522;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", SimSun, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --shadow-sm: 0 1px 2px rgba(28, 28, 26, 0.05);
+      --shadow-md: 0 6px 20px rgba(28, 28, 26, 0.08);
+      --radius: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.65;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(28, 28, 26, 0.035) 1px, transparent 0),
+        repeating-linear-gradient(0deg, rgba(28, 28, 26, 0.012) 0px, rgba(28, 28, 26, 0.012) 1px, transparent 1px, transparent 3px);
+      background-size: 16px 16px, 100% 3px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--serif);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* 顶部导航栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 242, 235, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-en {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .brand-cn {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .darkroom-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--unk);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.18);
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .topbar-center label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .select-case {
+      width: 100%;
+      padding: 7px 10px;
+      background: var(--card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .select-case:focus {
+      border-color: var(--ink);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .engine-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      background: var(--paper-deep);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .engine-badge.live {
+      background: var(--val-bg);
+      color: var(--val);
+      border-color: rgba(21, 128, 61, 0.35);
+    }
+
+    /* 通用按钮 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-dark);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--paper-deep);
+      border-color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFDF9;
+      border-color: var(--ink);
+      padding: 9px 18px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #33332E;
+    }
+
+    .btn-danger {
+      color: var(--unk);
+      border-color: rgba(185, 28, 28, 0.4);
+      background: var(--unk-bg);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #FEE2E2;
+      border-color: var(--unk);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* 档案红章 */
+    .stamp {
+      display: inline-block;
+      padding: 3px 9px;
+      border: 2px solid var(--unk);
+      outline: 1px solid var(--unk);
+      outline-offset: 2px;
+      color: var(--unk);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: rotate(-2.5deg);
+      opacity: 0.88;
+      user-select: none;
+      background: rgba(254, 242, 242, 0.55);
+    }
+
+    .stamp-flat {
+      transform: none;
+    }
+
+    /* 证据标签 */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1.5px solid currentColor;
+      font-family: var(--mono);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .tag-fact { color: var(--fact); background: var(--fact-bg); }
+    .tag-inference { color: var(--inf); background: var(--inf-bg); }
+    .tag-value { color: var(--val); background: var(--val-bg); }
+    .tag-unknown { color: var(--unk); background: var(--unk-bg); }
+
+    /* 主容器 */
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 24px 48px;
+    }
+
+    /* 警示与步骤条 */
+    .sub-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .sub-banner-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .sub-banner-text strong {
+      color: var(--ink);
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      text-align: left;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .step-item.unlocked:hover {
+      border-color: var(--ink);
+    }
+
+    .step-item.locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .step-item.active {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink), var(--shadow-sm);
+      background: #FFFDF8;
+    }
+
+    .step-item.done .step-num {
+      background: var(--val);
+      color: #fff;
+      border-color: var(--val);
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-item.active .step-num {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .step-meta {
+      min-width: 0;
+    }
+
+    .step-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm), inset 0 0 24px rgba(245, 242, 235, 0.35);
+      padding: 20px;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Step 1 布局 */
+    .step1-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 34%) minmax(0, 66%);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .guide-list {
+      margin: 14px 0 18px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .guide-list li {
+      margin-bottom: 10px;
+    }
+
+    .guide-list strong {
+      color: var(--ink);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .input-text, .textarea-text {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      background: #FFFDFB;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input-text:focus, .textarea-text:focus {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .voice-row {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #FCFBF8;
+      margin-bottom: 10px;
+    }
+
+    .voice-row-head {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .voice-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--paper-deep);
+      padding: 3px 7px;
+      border-radius: 3px;
+    }
+
+    .step-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    /* Step 2 三联屏 */
+    .step2-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 25fr) minmax(0, 45fr) minmax(0, 30fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sticky-col {
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 92px);
+      overflow-y: auto;
+    }
+
+    .anchor-box {
+      padding: 10px 12px;
+      background: var(--paper);
+      border-left: 3px solid var(--ink);
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+
+    .anchor-label {
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .anchor-val {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      margin: 14px 0;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--paper-deep);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .progress-fill.complete {
+      background: var(--val);
+    }
+
+    .tag-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      background: #FFF;
+    }
+
+    /* 中栏证据分组 */
+    .voice-group {
+      margin-bottom: 18px;
+    }
+
+    .voice-group-header {
+      padding: 10px 14px;
+      background: var(--darkroom);
+      color: #F5F2EB;
+      border-radius: var(--radius) var(--radius) 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .voice-group-src {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #D6D0C4;
+      letter-spacing: 0.05em;
+    }
+
+    .voice-group-raw {
+      font-size: 13px;
+      color: #FFFFFF;
+      opacity: 0.92;
+    }
+
+    .sentence-list {
+      border: 1px solid var(--line);
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+      background: var(--card);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sentence-card {
+      border: 1px solid var(--line);
+      border-left-width: 4px;
+      border-radius: 4px;
+      padding: 12px;
+      background: #FFFDFB;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sentence-card.tag-border-fact { border-left-color: var(--fact); }
+    .sentence-card.tag-border-inference { border-left-color: var(--inf); }
+    .sentence-card.tag-border-value { border-left-color: var(--val); }
+    .sentence-card.tag-border-unknown { border-left-color: var(--unk); }
+
+    .sentence-card:hover {
+      box-shadow: var(--shadow-sm);
+      background: #FFFFFF;
+    }
+
+    .sentence-card.selected {
+      box-shadow: 0 0 0 2px var(--ink);
+      background: #FFFFFF;
+    }
+
+    .sentence-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .retag-note {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .review-badge {
+      font-size: 11px;
+      font-family: var(--mono);
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .review-badge.ok { background: var(--val-bg); color: var(--val); }
+    .review-badge.retag { background: var(--fact-bg); color: var(--fact); }
+    .review-badge.blind { background: var(--unk-bg); color: var(--unk); border: 1px solid var(--unk); }
+    .review-badge.pending { background: var(--paper-deep); color: var(--muted); }
+
+    .sentence-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .flaw-underline {
+      text-decoration: underline wavy var(--unk);
+      text-underline-offset: 3px;
+    }
+
+    .flaw-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .flaw-chip {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--unk-bg);
+      color: var(--unk);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+    }
+
+    .sentence-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .retag-picker {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      background: var(--paper);
+      border-radius: 4px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .retag-picker.open {
+      display: flex;
+    }
+
+    /* 右栏核验抽屉 */
+    .inspect-block {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .inspect-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .inspect-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inspect-text {
+      font-size: 13px;
+      color: #363530;
+      line-height: 1.6;
+    }
+
+    .guard-box {
+      background: var(--unk-bg);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      border-radius: 4px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      color: #7F1D1D;
+    }
+
+    .lock-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lock-hint {
+      font-size: 13px;
+      color: var(--unk);
+      font-weight: 600;
+    }
+
+    .lock-hint.ready {
+      color: var(--val);
+    }
+
+    /* Step 3 盲区翻译 */
+    .blind-summary {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .blind-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: 4px;
+      max-width: 100%;
+    }
+
+    .step3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .q-item {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #FFFDFB;
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .editable-q {
+      outline: none;
+      padding: 4px 6px;
+      border-radius: 3px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      border: 1px dashed transparent;
+    }
+
+    .editable-q:hover, .editable-q:focus {
+      border-color: var(--line-dark);
+      background: #FFFFFF;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-bottom: 10px;
+      background: #FFFDFB;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .exp-card {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--fact);
+      border-radius: 4px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      background: #FFFDFB;
+    }
+
+    .exp-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Step 4 A4 纸质预检单 */
+    .step4-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 13mm 15mm;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      color: #111110;
+      font-size: 12.5px;
+      line-height: 1.52;
+    }
+
+    .sheet-header {
+      border-bottom: 2px solid #1C1C1A;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      position: relative;
+      padding-right: 175px;
+    }
+
+    .sheet-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .sheet-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      margin: 3px 0 6px;
+    }
+
+    .sheet-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-stamp {
+      position: absolute;
+      right: 2px;
+      top: 4px;
+    }
+
+    .sheet-section {
+      margin-bottom: 11px;
+      break-inside: avoid;
+    }
+
+    .sheet-sec-title {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sheet-sec-sub {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .sheet-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .sheet-box {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      border-radius: 3px;
+      background: #FDFCFA;
+    }
+
+    .sheet-box h4 {
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .sheet-list {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .sheet-list li {
+      margin-bottom: 4px;
+    }
+
+    .sheet-plain-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sheet-plain-list li {
+      margin-bottom: 4px;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .sign-left {
+      border: 1px solid var(--line-dark);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 43mm;
+    }
+
+    .sign-right {
+      border: 1.5px dashed var(--line-dark);
+      padding: 9px 11px;
+      min-height: 43mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sign-line {
+      border-top: 1px solid var(--ink);
+      padding-top: 4px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .sheet-footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 抽屉与模态框 */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 28, 26, 0.45);
+      z-index: 60;
+      display: none;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(760px, 96vw);
+      background: var(--paper);
+      z-index: 70;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head, .modal-head {
+      padding: 14px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-body, .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(520px, 94vw);
+      max-height: 90vh;
+      background: var(--card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      z-index: 75;
+      display: none;
+      flex-direction: column;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    /* 工作流图 */
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+
+    .flow-node {
+      background: var(--card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      padding: 10px;
+      position: relative;
+      font-size: 12px;
+    }
+
+    .flow-node-id {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--fact);
+      font-weight: 700;
+    }
+
+    .flow-node-title {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 13.5px;
+      margin: 3px 0 5px;
+    }
+
+    .flow-gate {
+      grid-column: 1 / -1;
+      background: var(--unk-bg);
+      border: 1px dashed var(--unk);
+      color: var(--unk);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .prompt-block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .prompt-block summary {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    .prompt-pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: #1F1F1C;
+      color: #EFECE6;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    /* 加载遮罩与 Toast */
+    .loading-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 28, 26, 0.72);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #F5F2EB;
+    }
+
+    .loading-mask.open {
+      display: flex;
+    }
+
+    .loading-card {
+      background: var(--darkroom);
+      border: 1px solid rgba(245, 242, 235, 0.25);
+      padding: 24px 32px;
+      border-radius: var(--radius);
+      text-align: center;
+      max-width: 340px;
+    }
+
+    .safelight {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #DC2626;
+      margin: 0 auto 12px;
+      animation: pulse 1s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+      50% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #FFFDF9;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-md);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 1024px) {
+      .step1-grid, .step2-grid, .step3-grid, .flow-diagram {
+        grid-template-columns: 1fr;
+      }
+      .sticky-col {
+        position: static;
+        max-height: none;
+      }
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+      }
+      .sheet-two-col, .sign-grid {
+        grid-template-columns: 1fr;
+      }
+      .sheet-header {
+        padding-right: 0;
+      }
+      .sheet-stamp {
+        position: static;
+        margin-top: 8px;
+      }
+    }
+
+    /* 打印专用样式 */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar, .sub-banner, .stepper, .step4-toolbar,
+      #step1, #step2, #step3,
+      .overlay, .drawer, .modal, .loading-mask, .toast {
+        display: none !important;
+      }
+
+      .app-shell {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #step4 {
+        display: block !important;
+      }
+
+      .sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 11mm 14mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        font-size: 9.8pt !important;
+        line-height: 1.42 !important;
+      }
+
+      .sheet.compact {
+        padding: 9mm 12mm !important;
+        font-size: 9pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .sheet.compact .sheet-section {
+        margin-bottom: 7px !important;
+      }
+
+      .sheet.compact .sign-left,
+      .sheet.compact .sign-right {
+        min-height: 34mm !important;
+      }
+
+      .sheet-section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-en">PARALLEL SELF LAB 2.0</div>
+      <div class="brand-cn">
+        <span class="darkroom-dot" aria-hidden="true"></span>
+        <span>平行自我实验室 · 生涯面谈预检台</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <label for="caseSelect">场景快速切换</label>
+      <select id="caseSelect" class="select-case">
+        <option value="">选择高校真实演示案例…</option>
+        <option value="case1">案例 1：保研边缘 vs 跨方向实习求职</option>
+        <option value="case2">案例 2：大二工科专业分流与进科研实验室</option>
+        <option value="case3">案例 3：考研二战 vs 先入职中小厂积累经验</option>
+        <option value="clear">清空画布 · 自由输入</option>
+      </select>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="engineBadge" class="engine-badge">内置解析引擎</span>
+      <button type="button" id="btnOpenFlow" class="btn">透视 AI 工作流与提示词</button>
+      <button type="button" id="btnOpenApi" class="btn">API 接入设置</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- 定位横幅 -->
+    <div class="sub-banner">
+      <div class="sub-banner-text">
+        <strong>面谈前 15 分钟信息预检台</strong>：拆解焦虑情绪、区分事实与推断、暴露信息盲区，带着精准问题走进导师 / 辅导员 / 咨询师面谈室。
+      </div>
+      <span class="stamp stamp-flat">AI 仅作信息拆解 · 不提供人生建议</span>
+    </div>
+
+    <!-- 四步导航条 -->
+    <nav id="stepper" class="stepper" aria-label="预检流水线">
+      <button type="button" class="step-item active unlocked" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-meta">
+          <div class="step-kicker">Step 1 · 显影入场</div>
+          <div class="step-title">困惑锚定与二手声音</div>
+        </span>
+      </button>
+      <button type="button" class="step-item locked" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-meta">
+          <div class="step-kicker">Step 2 · 证据暗房</div>
+          <div class="step-title">三联屏信息祛魅</div>
+        </span>
+      </button>
+      <button type="button" class="step-item locked" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-meta">
+          <div class="step-kicker">Step 3 · 盲区翻译</div>
+          <div class="step-title">提问、信源与微实验</div>
+        </span>
+      </button>
+      <button type="button" class="step-item locked" data-step="4">
+        <span class="step-num">4</span>
+        <span class="step-meta">
+          <div class="step-kicker">Step 4 · 定影成片</div>
+          <div class="step-title">1 页纸面谈预检单</div>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: 入场显影 -->
+    <section id="step1" class="step-panel active">
+      <div class="step1-grid">
+        <aside class="card">
+          <div class="card-title">
+            <span>暗房操作指南</span>
+            <span class="stamp">待导师面谈批注</span>
+          </div>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">
+            很多生涯焦虑并非源于“无路可走”，而是把<strong>未核实的传言、他人的价值观和单一幸存者样本</strong>混成了“客观事实”。
+          </p>
+          <ol class="guide-list">
+            <li><strong>先锚定分岔口与底线</strong>：明确你不能承受的真实风险，防止讨论被网络情绪带偏。</li>
+            <li><strong>录入 2~3 句影响你的外界声音</strong>：无论是小红书热帖、学长经验还是父母期待，原样贴入即可。</li>
+            <li><strong>AI 只做底片显影</strong>：系统不会告诉你“选 A 还是选 B”，只负责切分语义并标注证据属性，由你亲自复核。</li>
+          </ol>
+          <div style="padding:10px 12px;background:var(--paper);border-radius:4px;font-size:12.5px;color:var(--muted);">
+            提示：可直接点击顶部<strong>“场景快速切换”</strong>一键载入高校典型案例体验完整流程。
+          </div>
+        </aside>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Step 1｜困惑锚定与“二手声音”录入</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputFork">
+              <span>1. 当前面临的具体分岔口</span>
+              <span class="form-hint">尽量写清前提条件与可选路径</span>
+            </label>
+            <input id="inputFork" type="text" class="input-text" placeholder="例：保研边缘（排名前18%），纠结全力冲刺夏令营还是直接秋招找跨方向岗位" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputRisk">
+              <span>2. 最担心的底线风险 / 不能失去的东西</span>
+              <span class="form-hint">面谈时的核心保护边界</span>
+            </label>
+            <input id="inputRisk" type="text" class="input-text" placeholder="例：怕两边都没保底，最后既没上岸又错过秋招黄金期" />
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span>3. 最近影响你的外界建议 / 传言（建议 2~3 条）</span>
+              <button type="button" id="btnAddVoice" class="btn btn-sm">+ 添加一条声音</button>
+            </div>
+            <div id="voicesContainer"></div>
+            <datalist id="sourcePresets">
+              <option value="小红书高赞贴"></option>
+              <option value="知乎高赞回答"></option>
+              <option value="实验室学长"></option>
+              <option value="父母意见"></option>
+              <option value="同辈/同学群"></option>
+              <option value="辅导员年级大会"></option>
+              <option value="考研/求职机构老师"></option>
+            </datalist>
+          </div>
+
+          <div class="step-footer">
+            <span class="form-hint">已填写完毕后，进入暗房进行逐句证据拆解与人工复核</span>
+            <button type="button" id="btnToStep2" class="btn btn-primary">进入证据暗房拆解 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: 证据暗房 -->
+    <section id="step2" class="step-panel">
+      <div class="step2-grid">
+        <!-- 左栏：问题锚点与进度 -->
+        <aside class="card sticky-col">
+          <div class="card-title" style="font-size:15px;">问题锚点与复核门禁</div>
+          <div class="anchor-box">
+            <div class="anchor-label">当前分岔口</div>
+            <div id="anchorFork" class="anchor-val">-</div>
+          </div>
+          <div class="anchor-box" style="border-left-color:var(--unk);">
+            <div class="anchor-label">底线风险</div>
+            <div id="anchorRisk" class="anchor-val">-</div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span>人工复核进度</span>
+              <span id="reviewProgressText" class="mono">0 / 0 条</span>
+            </div>
+            <div class="progress-bar">
+              <div id="reviewProgressBar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div style="font-size:12px;font-weight:600;margin-top:12px;color:var(--muted);">四类证据分布</div>
+          <div id="tagStats" class="tag-stats"></div>
+
+          <div style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);">
+            <div><strong>操作说明：</strong></div>
+            <div>1. 点击任意句子查看右侧核验分析。</div>
+            <div>2. 必须逐句点击 <code>认可</code> / <code>改标</code> / <code>标为盲区</code> 后才能解锁下一步。</div>
+          </div>
+        </aside>
+
+        <!-- 中栏：证据拆解台 -->
+        <div id="dissectBoard"></div>
+
+        <!-- 右栏：核验抽屉 -->
+        <aside class="card sticky-col">
+          <div class="card-title" style="font-size:15px;">
+            <span>单句核验抽屉</span>
+            <span id="inspectTagSlot"></span>
+          </div>
+          <div id="inspectBody">
+            <p style="color:var(--muted);font-size:13px;">请点击中栏任意拆解短句，查看来源可信度、缺失条件与逻辑谬误分析。</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="lock-bar">
+        <div>
+          <button type="button" id="btnBackTo1" class="btn">← 返回修改输入</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span id="lockHint" class="lock-hint">请先完成所有句子的独立复核，AI 不替你做判断</span>
+          <button type="button" id="btnToStep3" class="btn btn-primary" disabled>生成现实行动与面谈清单 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: 盲区翻译 -->
+    <section id="step3" class="step-panel">
+      <div class="blind-summary">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong class="serif" style="font-size:15px;">已汇集的“未知 / 关键盲区 / 缺依据推断”条目</strong>
+          <span id="blindCountBadge" class="tag tag-unknown">0 条待澄清</span>
+        </div>
+        <div id="blindChips" class="chip-wrap"></div>
+      </div>
+
+      <div class="step3-grid">
+        <!-- 模块 1：面谈提问 -->
+        <div class="card">
+          <div class="card-title">
+            <span>1. 带去见导师的 3 个高价值提问</span>
+            <button type="button" id="btnAddQuestion" class="btn btn-sm">+ 添加</button>
+          </div>
+          <p class="form-hint" style="margin:0 0 10px;">已将“我该选什么”改写为调动老师经验的具体问题，点击文字可直接修改。</p>
+          <div id="questionsList"></div>
+        </div>
+
+        <!-- 模块 2：官方信源核实 -->
+        <div class="card">
+          <div class="card-title">
+            <span>2. 官方一手信源核实清单</span>
+            <button type="button" id="btnAddSource" class="btn btn-sm">+ 添加</button>
+          </div>
+          <p class="form-hint" style="margin:0 0 10px;">把社交平台传言还原为可查证的学校文件、往年数据与岗位 JD。</p>
+          <div id="sourcesList"></div>
+        </div>
+
+        <!-- 模块 3：14 天可逆微实验 -->
+        <div class="card">
+          <div class="card-title">
+            <span>3. 14 天可逆微实验卡</span>
+            <button type="button" id="btnAddExp" class="btn btn-sm">+ 添加</button>
+          </div>
+          <p class="form-hint" style="margin:0 0 10px;">用低成本、完全可逆的两周小动作获取真实体感，替代空想内耗。</p>
+          <div id="experimentsList"></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" id="btnBackTo2" class="btn">← 返回证据暗房</button>
+        <button type="button" id="btnToStep4" class="btn btn-primary">定影成片 · 生成 1 页纸面谈预检单 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: 定影成片 -->
+    <section id="step4" class="step-panel">
+      <div class="step4-toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnBackTo3" class="btn">← 返回修改清单</button>
+          <button type="button" id="btnRestart" class="btn">重新开始</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnCopyText" class="btn">复制纯文本摘要</button>
+          <button type="button" id="btnPrintSheet" class="btn btn-primary">🖨️ 打印 / 导出 A4 PDF 预检单</button>
+        </div>
+      </div>
+
+      <article id="a4Sheet" class="sheet"></article>
+    </section>
+  </main>
+
+  <!-- 遮罩层 -->
+  <div id="overlay" class="overlay"></div>
+
+  <!-- 抽屉：透视 AI 工作流与提示词 -->
+  <aside id="drawerFlow" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="brand-en">WORKFLOW &amp; SYSTEM PROMPTS</div>
+        <h3 style="font-size:17px;">AI 四阶段串联工作流与防越界提示词工程</h3>
+      </div>
+      <button type="button" id="btnCloseFlow" class="btn btn-sm">关闭 ✕</button>
+    </div>
+    <div class="drawer-body">
+      <p style="margin-top:0;color:var(--muted);font-size:13px;">
+        本项目采用“四阶段 Skill 管道 + 人工强制门禁”架构，确保 AI 仅承担信息显影与结构化翻译工作，严禁替代学生做价值排序与路径决策。
+      </p>
+
+      <div class="flow-diagram">
+        <div class="flow-node">
+          <div class="flow-node-id">SKILL 01 · ANCHOR</div>
+          <div class="flow-node-title">情绪锚定重述</div>
+          <div style="color:var(--muted);">输入：分岔口+底线<br />输出：中性问题陈述</div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-node-id">SKILL 02 · DISSECT</div>
+          <div class="flow-node-title">证据拆解标注</div>
+          <div style="color:var(--muted);">输入：二手声音文本<br />输出：四类标签+谬误 JSON</div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-node-id">SKILL 03 · TRANSLATE</div>
+          <div class="flow-node-title">盲区行动翻译</div>
+          <div style="color:var(--muted);">输入：未知+人工盲区<br />输出：3问+信源+微实验</div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-node-id">SKILL 04 · FIX</div>
+          <div class="flow-node-title">定影预检归档</div>
+          <div style="color:var(--muted);">输入：全流程确认数据<br />输出：A4 面谈预检单</div>
+        </div>
+        <div class="flow-gate">
+          ▲ 强制人工门禁（Human-in-the-Loop）：Skill 02 与 Skill 03 之间必须由学生逐句完成“认可 / 改标 / 标为盲区”复核
+        </div>
+      </div>
+
+      <h4 style="font-size:14.5px;margin-bottom:8px;">系统级防越界约束规则</h4>
+      <ul style="font-size:13px;color:#363530;padding-left:18px;margin-top:0;margin-bottom:18px;">
+        <li>严禁输出“建议选 A/B”“推荐走哪条路”“更适合你”等任何决策处方。</li>
+        <li>严禁对路径打分、估算“上岸概率”或替用户排列价值优先级。</li>
+        <li>若用户直接追问“老师您看我该怎么选”，须提示将其改写为可与真人导师讨论的事实/经验型问题。</li>
+        <li>程序后置过滤器会自动拦截大模型偶发生成的越界建议语句。</li>
+      </ul>
+
+      <h4 style="font-size:14.5px;margin-bottom:8px;">四阶段完整 System Prompt（可一键复制复现）</h4>
+      <div id="promptList"></div>
+    </div>
+  </aside>
+
+  <!-- 模态框：API 接入设置 -->
+  <div id="modalApi" class="modal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-head">
+      <h3 id="apiModalTitle" style="font-size:16px;">API 接入设置（OpenAI 兼容接口）</h3>
+      <button type="button" id="btnCloseApi" class="btn btn-sm">关闭 ✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">
+        未填写 API Key 时，系统自动使用内置智能解析引擎；填入 Key 后可调用真实大模型实时分析自由输入内容。配置仅保存在当前浏览器的 <code>localStorage</code> 中。
+      </p>
+      <div class="form-group">
+        <label class="form-label" for="apiUrl">接口地址（Endpoint）</label>
+        <input id="apiUrl" type="text" class="input-text" placeholder="https://api.deepseek.com/chat/completions" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="apiModel">模型名称（Model）</label>
+        <input id="apiModel" type="text" class="input-text" placeholder="deepseek-chat" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="apiKey">
+          <span>API Key</span>
+          <button type="button" id="btnToggleKey" class="btn btn-sm">显示</button>
+        </label>
+        <input id="apiKey" type="password" class="input-text" placeholder="sk-..." />
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px;">
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btnTestApi" class="btn">测试连接</button>
+          <button type="button" id="btnClearApi" class="btn btn-danger">清除 Key</button>
+        </div>
+        <button type="button" id="btnSaveApi" class="btn btn-primary">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 暗房显影加载遮罩 -->
+  <div id="loadingMask" class="loading-mask">
+    <div class="loading-card">
+      <div class="safelight"></div>
+      <div class="serif" style="font-size:17px;margin-bottom:6px;">暗房显影中…</div>
+      <div id="loadingText" style="font-size:12.5px;color:#D6D0C4;">正在剥离情绪修饰并切分独立语义短句</div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+
+    /* =========================================================
+     * 1. 核心常量：四类证据标签与四阶段 Skill System Prompt
+     * ========================================================= */
+    const TAGS = {
+      fact: { key: 'fact', cn: '事实', en: 'FACT', cls: 'tag-fact', border: 'tag-border-fact' },
+      inference: { key: 'inference', cn: '推断', en: 'INFERENCE', cls: 'tag-inference', border: 'tag-border-inference' },
+      value: { key: 'value', cn: '价值', en: 'VALUE', cls: 'tag-value', border: 'tag-border-value' },
+      unknown: { key: 'unknown', cn: '未知', en: 'UNKNOWN', cls: 'tag-unknown', border: 'tag-border-unknown' }
+    };
+
+    const BOUNDARY_CHARTER = [
+      '【系统级防越界宪章】',
+      '1. 严禁给出“建议选 A 还是选 B”“推荐走哪条路”或任何倾向性结论。',
+      '2. 严禁对选项打分、估算成功概率或替代用户排序价值观。',
+      '3. 严禁使用“你应该”“必须”“最好选择”等处方式措辞。',
+      '4. 若输入中隐含索要决策建议的诉求，须明确提示：“这需要你与导师面谈后自行判断。”'
+    ].join('\n');
+
+    const PROMPTS = [
+      {
+        id: 'skill1',
+        title: 'Skill 01｜情绪锚定与问题重述（Anchor）',
+        desc: '将学生的焦虑表达改写为中性分岔口与底线约束，剥离情绪放大词。',
+        content: `你是“平行自我实验室 2.0”的情绪锚定助手。你的任务是把学生输入的分岔口与底线风险提炼为客观、中立的议题摘要，帮助后续面谈不跑偏。\n\n${BOUNDARY_CHARTER}\n\n输出要求：用简洁中文重述“核心决策边界”与“不可妥协的底线约束”，不超过 120 字，不评价选项优劣。`
+      },
+      {
+        id: 'skill2',
+        title: 'Skill 02｜证据暗房拆解与标注（Dissect）',
+        desc: '将每条外界声音切分为独立语义短句，标注四类证据标签并识别逻辑谬误。',
+        content: `你是“平行自我实验室 2.0”的证据拆解引擎。请将用户提供的每条“外界建议/传言”拆解为 2~4 个独立语义短句，并严格按以下四类属性标注：\n- fact（事实）：可被官方文件、统计数据、时间节点直接核验的陈述。\n- inference（推断）：基于部分信息做出的因果推论或概括。\n- value（价值）：个人偏好、社会评价标准或“应该/才有出路”类立场。\n- unknown（未知）：缺乏样本依据的预测、传闻或关键条件缺失的说法。\n\n同时识别每句可能存在的逻辑问题（如：幸存者偏差、缺乏样本量与统计口径、将个人价值观包装成客观规律、以偏概全、时间条件缺失、利益相关方信源、绝对化表述）。\n\n${BOUNDARY_CHARTER}\n\n必须严格输出合法 JSON，格式如下：\n{\n  "sentences": [\n    {\n      "voiceIdx": 0,\n      "text": "拆解后的短句",\n      "tag": "fact|inference|value|unknown",\n      "flaws": [{"name": "谬误名称", "desc": "简短说明"}],\n      "credibility": "来源可信度分析（结合来源角色与样本局限）",\n      "missing": "缺失的样本/时间/前提条件",\n      "guard": "防越界提示（说明该句为何不能直接替代个人判断）"\n    }\n  ]\n}`
+      },
+      {
+        id: 'skill3',
+        title: 'Skill 03｜盲区翻译与行动抓手生成（Translate）',
+        desc: '将人工复核后的未知项与盲区转化为面谈提问、官方信源清单与 14 天可逆微实验。',
+        content: `你是“平行自我实验室 2.0”的盲区翻译引擎。基于学生分岔口、底线风险以及经人工确认的“未知/关键盲区/缺依据推断”条目，生成三类面谈前准备抓手：\n1. 3 个带去见导师/辅导员的高价值提问：必须把“我该选什么”改写为能调动老师专业经验与一线视角的问题（例如“在您指导过的学生中……”）。\n2. 3~4 项官方一手信源核实清单：指向学校教务处、就业中心、学院推免细则、招聘一手 JD 等可核查资料。\n3. 2 个 14 天可逆微实验：低成本、两周内可完成、完全可逆的试探性动作。\n\n${BOUNDARY_CHARTER}\n\n必须严格输出合法 JSON，格式如下：\n{\n  "questions": ["问题1", "问题2", "问题3"],\n  "sources": [{"item": "信源名称", "why": "核实目的"}],\n  "experiments": [\n    {\n      "title": "实验标题",\n      "action": "具体可执行动作",\n      "checkpoint": "第7天/第14天检查节点",\n      "reversible": "为何完全可逆",\n      "signal": "需要记录的一手观察指标"\n    }\n  ]\n}`
+      },
+      {
+        id: 'skill4',
+        title: 'Skill 04｜定影成片与预检归档（Fix）',
+        desc: '将已确认事实、剥离的偏见、面谈问题与微实验排版为 1 页纸 A4 面谈预检单。',
+        content: `你是“平行自我实验室 2.0”的档案定影汇编器。请将前端人工复核通过的事实、偏见剥离记录、3 个面谈提问与微实验计划整合为结构化《1 页纸生涯面谈预检单》。\n\n${BOUNDARY_CHARTER}\n\n输出中必须保留“AI 仅作信息梳理 · 严禁替代决策”声明与“导师/咨询师面谈手写批注区”。`
+      }
+    ];
+
+    /* =========================================================
+     * 2. 三组高校真实预设案例（含高质量预置拆解结果）
+     * ========================================================= */
+    const PRESETS = {
+      case1: {
+        id: 'case1',
+        fork: '保研边缘（专业排名约前 18%，往年推免线约 15%），纠结全力冲刺夏令营还是直接秋招找跨方向产品/数据岗',
+        risk: '怕两边都没保底，最后既没拿到推免名额，又错过秋招校招黄金期和应届身份',
+        voices: [
+          {
+            source: '小红书高赞贴',
+            text: '保研边缘就别赌了，夏令营都是 985 内卷，双非去了就是陪跑，秋招错过就再也没有应届身份了。'
+          },
+          {
+            source: '实验室学长',
+            text: '我当年就是边缘硬冲，最后拿到了 offer，关键是敢投，导师都很看重科研经历。'
+          },
+          {
+            source: '父母意见',
+            text: '读研才有出路，本科学历现在找工作根本没竞争力。'
+          }
+        ],
+        sentences: [
+          {
+            id: 'c1_s1', voiceIdx: 0, source: '小红书高赞贴',
+            text: '保研边缘就别赌了，夏令营都是 985 内卷。',
+            tag: 'inference', aiTag: 'inference',
+            flaws: [
+              { name: '绝对化表述', desc: '将部分热门院校竞争状况泛化为“全部夏令营”' },
+              { name: '缺乏样本量与统计口径', desc: '未区分目标院校层次、专业冷热度与本校往年入营率' }
+            ],
+            credibility: '中偏低：来自匿名社交平台情绪化表达，易放大极端个案，无法反映你所在学院的真实推免去向。',
+            missing: '缺少近两年同排名段（15%–20%）学长姐在夏令营与预推免的实际入营及替补上岸数据。',
+            guard: '本标注仅为信息属性提示，不建议你据此放弃或坚持保研，请结合学院教务数据与导师判断。',
+            review: null
+          },
+          {
+            id: 'c1_s2', voiceIdx: 0, source: '小红书高赞贴',
+            text: '双非去了就是陪跑，秋招错过就再也没有应届身份了。',
+            tag: 'unknown', aiTag: 'unknown',
+            flaws: [
+              { name: '以偏概全', desc: '忽略不同院校夏令营政策及“应届生身份”界定规则' }
+            ],
+            credibility: '较低：对“应届身份”的政策理解不完整（许多地区及企业对择业期内未签约毕业生仍认定为应届）。',
+            missing: '缺少本校就业指导中心对“应届身份与三方协议”的官方说明，以及秋招各批次（9月/10月/春招）时间线。',
+            guard: '是否“陪跑”与是否丧失应届资格属于可核查的客观条件，不能仅凭帖子结论做排他性选择。',
+            review: null
+          },
+          {
+            id: 'c1_s3', voiceIdx: 1, source: '实验室学长',
+            text: '我当年就是边缘硬冲，最后拿到了 offer。',
+            tag: 'fact', aiTag: 'fact',
+            flaws: [
+              { name: '幸存者偏差（单一成功样本）', desc: '个体成功经验真实存在，但无法推知同条件下失败者的比例' },
+              { name: '时间条件缺失（往年≠今年）', desc: '当年推免名额、扩招政策与今年可能不同' }
+            ],
+            credibility: '中：属于真实一手亲历样本，但样本量 N=1，且受限于当年招生政策与个人背景差异。',
+            missing: '缺少学长当年的具体排名、六级/科研成果及当年学院推免名额变化情况。',
+            guard: '单一成功案例仅证明“存在可能性”，不能等价于你今年冲刺的预期概率。',
+            review: null
+          },
+          {
+            id: 'c1_s4', voiceIdx: 1, source: '实验室学长',
+            text: '关键是敢投，导师都很看重科研经历。',
+            tag: 'inference', aiTag: 'inference',
+            flaws: [
+              { name: '因果简化', desc: '将“敢投+科研经历”视为决定性因素，忽略初筛绩点硬门槛' }
+            ],
+            credibility: '中：反映了部分导师偏好，但忽略了行政初筛阶段对排名与绩点的硬性限制。',
+            missing: '缺少目标院系夏令营“先看排名初筛还是先看导师意向”的招生机制信息。',
+            guard: '投递策略需在了解目标院校入营规则后再评估，不可只靠主观胆量。',
+            review: null
+          },
+          {
+            id: 'c1_s5', voiceIdx: 2, source: '父母意见',
+            text: '读研才有出路，本科学历现在找工作根本没竞争力。',
+            tag: 'value', aiTag: 'value',
+            flaws: [
+              { name: '将个人价值观包装成客观规律', desc: '把“高学历更稳妥”的价值偏好表述成唯一出路' },
+              { name: '缺乏岗位行业细分', desc: '跨方向产品/数据岗与科研岗对学历要求差异很大' }
+            ],
+            credibility: '情感关切高、市场信息滞后：父母出于风险厌恶给出建议，但通常缺乏对互联网/数据岗实际校招门槛的一手观察。',
+            missing: '缺少目标岗位（产品/数据分析）近两年本科生与硕士生的真实校招 JD 对比与起薪/晋升样本。',
+            guard: '学历价值排序属于个人与家庭沟通的议题，AI 不评判读研或就业谁更有“出路”。',
+            review: null
+          }
+        ],
+        questions: [
+          '在您近三年指导或了解的排名 15%–20% 的本科生中，最终成功获得推免递补或夏令营优营的学生，通常在 6–8 月做对了哪些具体准备？',
+          '就我们学院往年推免细则来看，夏令营与 9 月预推免的入营初筛有多大比例卡死在专业排名，多大比例看重现有科研项目？',
+          '如果我想同时保留“冲刺预推免”与“投递秋招产品/数据岗”的底线空间，在时间节点上学校有哪些常见冲突（如实习时长、三方签约期限）需要提前避开？'
+        ],
+        sources: [
+          { item: '本学院近三年推免生公示名单与最终排名区间统计', why: '核实排名 15%–18% 是否曾出现递补上岸先例，而非猜测“没希望”。' },
+          { item: '学校就业指导中心《应届毕业生身份及三方协议政策问答》', why: '澄清“错过秋招就失去应届身份”的传言，明确春招与择业期规则。' },
+          { item: '3 家目标公司产品/数据分析校招岗位一手 JD（近一届）', why: '核验该岗位是否硬性要求硕士学历，以及对实习/项目作品集的具体门槛。' }
+        ],
+        experiments: [
+          {
+            title: '微实验 A：7 天预推免与材料真实投递摸底',
+            action: '整理一份当前真实履历与 1 页科研/项目摘要，向 3 所不同梯度的目标院校导师发送礼貌套磁信，并对照往年夏令营简章核对入营门槛。',
+            checkpoint: '第 7 天统计回复率与初筛资格匹配度',
+            reversible: '完全可逆：仅发送咨询与简历摸底，不产生任何签约或放弃其他路径的约束。',
+            signal: '记录导师是否提及“排名硬门槛”或“可先参与线上组会评估”。'
+          },
+          {
+            title: '微实验 B：14 天跨方向岗位 JD 拆解与模拟投递',
+            action: '从招聘官网精选 5 份产品/数据校招 JD，用已有经历改写一版求职简历，完成 1 次真实内推投递或找行业学长做 20 分钟模拟面试。',
+            checkpoint: '第 14 天复盘简历通过情况与能力缺口',
+            reversible: '完全可逆：不签署任何 offer，仅用两周验证跨方向求职的真实反馈成本。',
+            signal: '记录跨方向简历被卡在“学历/专业”还是“项目经历匹配度”。'
+          }
+        ]
+      },
+
+      case2: {
+        id: 'case2',
+        fork: '大二下专业分流，在“材料科学”与“电子信息”之间选择，同时纠结是否现在进某课题组',
+        risk: '不想选错方向后三年都学得很痛苦，也不想因为盲目进课题组导致核心课绩点下滑',
+        voices: [
+          {
+            source: '知乎/小红书热帖',
+            text: '材料是四大天坑之一，本科毕业只能去工厂三班倒。'
+          },
+          {
+            source: '同学群转述',
+            text: '本科进组就是给师兄打杂洗瓶子，学不到东西还耽误绩点。'
+          },
+          {
+            source: '辅导员年级大会',
+            text: '电子信息方向今年就业率很高，大家可以多考虑。'
+          }
+        ],
+        sentences: [
+          {
+            id: 'c2_s1', voiceIdx: 0, source: '知乎/小红书热帖',
+            text: '材料是四大天坑之一，本科毕业只能去工厂三班倒。',
+            tag: 'value', aiTag: 'value',
+            flaws: [
+              { name: '标签化情绪表达', desc: '用网络流行词代替对细分方向（半导体材料、新能源、传统冶金）的区分' },
+              { name: '绝对化表述', desc: '“只能去工厂三班倒”忽视了深造、研发、检测与跨行业去向' }
+            ],
+            credibility: '低：匿名论坛情绪宣泄贴，常将行业内部分传统岗位体验泛化为整个学科唯一归宿。',
+            missing: '缺少本校材料学院近三年本科生深造率、签约企业名录与岗位分布。',
+            guard: '专业冷热标签不能替代你对课程内容（物理化学 vs 电路编程）的真实适配度评估。',
+            review: null
+          },
+          {
+            id: 'c2_s2', voiceIdx: 1, source: '同学群转述',
+            text: '本科进组就是给师兄打杂洗瓶子，学不到东西还耽误绩点。',
+            tag: 'unknown', aiTag: 'unknown',
+            flaws: [
+              { name: '以偏概全', desc: '不同课题组的本科生培养方式差异极大，无法一概而论' }
+            ],
+            credibility: '较低：二手转述缺少具体课题组名称、导师管理风格和周均投入时长。',
+            missing: '缺少目标课题组目前的本科生培养方案、每周组会频率以及高年级学长的真实反馈。',
+            guard: '是否“耽误绩点”取决于时间分配与课题组任务边界，需向具体导师确认而非轻信群聊传言。',
+            review: null
+          },
+          {
+            id: 'c2_s3', voiceIdx: 2, source: '辅导员年级大会',
+            text: '电子信息方向今年就业率很高。',
+            tag: 'fact', aiTag: 'fact',
+            flaws: [
+              { name: '统计口径待核实', desc: '“就业率”通常合并统计了升学、签三方与灵活就业，且未说明岗位质量' }
+            ],
+            credibility: '中高：来自校内官方渠道，趋势可信，但需拆解统计口径与个人课程难度承受力。',
+            missing: '缺少该方向近三年挂科率、转专业竞争门槛以及自身数理/编程基础匹配度。',
+            guard: '高就业率不自动等于适合个人学习偏好，仍需结合课程大纲评估。',
+            review: null
+          },
+          {
+            id: 'c2_s4', voiceIdx: 2, source: '辅导员年级大会',
+            text: '大家可以多考虑。',
+            tag: 'value', aiTag: 'value',
+            flaws: [
+              { name: '泛化建议', desc: '面向全体的导向性鼓励，未针对个人绩点风险与科研兴趣做区分' }
+            ],
+            credibility: '中：常规动员表述，不构成个体决策依据。',
+            missing: '缺少个人在大一/大二上学期电类与材料基础课的成绩与学习体感对比。',
+            guard: '请把“大家多考虑”还原为具体的培养方案对比。',
+            review: null
+          }
+        ],
+        questions: [
+          '在您了解的本校电子信息与材料科学两个方向中，大二下到大三上的核心专业课在学习方式与挂科/绩点压力上有哪些最显著的差异？',
+          '如果本科生大二下进入课题组，通常前三个月会承担哪些具体工作？一般每周投入多少小时比较不会冲击主修课绩点？',
+          '就往届分流后又想调整方向的学生而言，学院在辅修、跨方向毕设或推免跨专业方面有哪些真实可行的缓冲路径？'
+        ],
+        sources: [
+          { item: '教务处官网《材料科学 vs 电子信息》最新版培养方案与课程学分表', why: '直接比对未来两年要修的核心课程，判断自己更抗拒哪类学习任务。' },
+          { item: '学院《上年度本科生毕业去向质量报告》', why: '拆分“升学率、签约单位行业分布”，检验“只能进厂”传言是否成立。' },
+          { item: '目标课题组主页近两年发表论文与在读本科生名单', why: '确认该组是否真有带本科生发论文/竞赛的记录。' }
+        ],
+        experiments: [
+          {
+            title: '微实验 A：7 天核心专业课“试听试学”对比',
+            action: '各旁听 2 节材料与电子信息大二/大三核心专业课，并翻看两门课的期末样卷与作业形式。',
+            checkpoint: '第 7 天写出两门课各自让你感到“兴奋”或“劝退”的具体知识点',
+            reversible: '完全可逆：分流志愿提交前自由旁听，无任何学籍或成绩代价。',
+            signal: '观察自己在做哪类作业时能进入专注状态，而非只看就业率数字。'
+          },
+          {
+            title: '微实验 B：14 天课题组旁听与学长访谈',
+            action: '给目标课题组导师发邮件申请旁听 1 次组会，并与组内 1 位高年级本科生约 15 分钟咖啡聊，了解真实周投入与分工。',
+            checkpoint: '第 14 天决定本学期是否正式进组或延后至大三上',
+            reversible: '完全可逆：旁听组会不等于承诺进组，可随时礼貌退出。',
+            signal: '记录导师是否明确界定本科生任务边界，以及组内氛围是否支持课业优先。'
+          }
+        ]
+      },
+
+      case3: {
+        id: 'case3',
+        fork: '一战考研差 8 分未过线，纠结全职二战还是先接受一家中小厂开发 offer 积累经验',
+        risk: '不能再空耗一年让家里继续承担经济压力，也怕工作后彻底失去读研机会',
+        voices: [
+          {
+            source: '父母意见',
+            text: '都考了一次了，再坚持一年肯定能上，亲戚家孩子二战都上岸了。'
+          },
+          {
+            source: '同辈朋友',
+            text: '同学都去大厂了，你去小厂起点就低了，以后跳不上去。'
+          },
+          {
+            source: '考研机构老师',
+            text: '二战上岸率远高于一战，全职备考才有胜算，在职考研基本不可能。'
+          }
+        ],
+        sentences: [
+          {
+            id: 'c3_s1', voiceIdx: 0, source: '父母意见',
+            text: '都考了一次了，再坚持一年肯定能上，亲戚家孩子二战都上岸了。',
+            tag: 'unknown', aiTag: 'unknown',
+            flaws: [
+              { name: '沉没成本谬误', desc: '把“已经考过一次”作为继续投入一年的充分理由' },
+              { name: '幸存者偏差（单一成功样本）', desc: '用亲戚家孩子的个案替代目标院校今年的竞争概率' }
+            ],
+            credibility: '情感支持高、概率判断弱：父母的鼓励基于亲情与面子期待，未结合一战各科失分原因分析。',
+            missing: '缺少一战各科分数拆解（是公共课发挥失常还是专业课存在瓶颈），以及家庭未来一年的真实经济承受边界。',
+            guard: '“肯定能上”属于对未来的不可知预测，不可作为唯一决策前提。',
+            review: null
+          },
+          {
+            id: 'c3_s2', voiceIdx: 1, source: '同辈朋友',
+            text: '同学都去大厂了，你去小厂起点就低了，以后跳不上去。',
+            tag: 'value', aiTag: 'value',
+            flaws: [
+              { name: '同辈攀比与线性职业观', desc: '将第一份工作平台等同于终身职业上限，忽略技术栈积累与跳槽路径' }
+            ],
+            credibility: '中偏低：反映同辈圈层的地位焦虑，而非真实技术招聘市场中中小厂开发者的长期职业轨迹。',
+            missing: '缺少该中小厂的具体技术栈、团队规模、核心业务以及往届入职学长的后续去向。',
+            guard: '职业起点感受与面子焦虑属于价值判断，需与导师或行业前辈核对真实能力成长曲线。',
+            review: null
+          },
+          {
+            id: 'c3_s3', voiceIdx: 2, source: '考研机构老师',
+            text: '二战上岸率远高于一战，全职备考才有胜算。',
+            tag: 'inference', aiTag: 'inference',
+            flaws: [
+              { name: '利益相关方信源', desc: '商业机构有动机鼓励全职报班复读，且“远高于”未附带分母口径' }
+            ],
+            credibility: '低（存在商业利益冲突）：机构通常只统计内部高分学员，忽略中途弃考或调剂失败的基数。',
+            missing: '缺少目标院校近三年一战与二战录取比例的客观统计，以及全职二战者的心理损耗率。',
+            guard: '面对利益相关方结论，必须回查目标院校官网公开的复试录取名单。',
+            review: null
+          },
+          {
+            id: 'c3_s4', voiceIdx: 2, source: '考研机构老师',
+            text: '在职考研基本不可能。',
+            tag: 'unknown', aiTag: 'unknown',
+            flaws: [
+              { name: '绝对化表述', desc: '未区分工作强度（955 vs 996）与目标院校分数线，直接一刀切否定' }
+            ],
+            credibility: '低：忽略了“先工作半年再脱产冲刺”或非全日制/低强度岗位在职备考等中间路径。',
+            missing: '缺少该中小厂实际加班情况与试用期工作强度的真实信息。',
+            guard: '是否存在中间缓冲路径，需要向公司 HR/直属组长和辅导员核实，而非听信绝对断言。',
+            review: null
+          }
+        ],
+        questions: [
+          '结合我一战差 8 分的各科成绩结构，您认为这 8 分更像可通过一年重复刷题弥补的波动，还是存在专业课/英语基础短板？',
+          '在您接触过的毕业生中，先入职中小厂积累 1–2 年工程经验后，再选择跳槽或继续深造的学生，通常遇到了哪些真实阻力或优势？',
+          '如果我担心经济压力与应届身份流失，学校目前针对往届二战学生在档案托管、校招借用或非全日制衔接上有哪些具体支持政策？'
+        ],
+        sources: [
+          { item: '目标院校研究生院官网《近三年拟录取名单与复试分数线波动表》', why: '核实差 8 分在历年大小年中的真实位置，排除机构话术干扰。' },
+          { item: '中小厂 Offer 团队直属技术栈清单与试用期工作时长说明（向 HR/学长核实）', why: '确认该岗位能否真正积累工程能力，以及是否有余力维持学习节奏。' },
+          { item: '学校就业中心《档案保留与往届生就业服务说明》', why: '明确若选择二战或先入职，档案、党团关系及社保对后续路径的影响。' }
+        ],
+        experiments: [
+          {
+            title: '微实验 A：7 天一战真题复盘与家庭经济底线账本',
+            action: '用 3 小时逐题复盘一战失分试卷定位真实提分空间；同时与父母做一次 30 分钟坦诚财务沟通，明确若二战的月度生活费预算与心理边界。',
+            checkpoint: '第 7 天完成《失分归因表》与《家庭支持确认单》',
+            reversible: '完全可逆：在最终签约或拒掉 Offer 前完成客观盘点。',
+            signal: '观察父母是否能接受“经济独立或半工半读”的备选方案，以及自己对重刷同一套题的真实抗拒度。'
+          },
+          {
+            title: '微实验 B：14 天中小厂真实技术栈预研与前辈访谈',
+            action: '向该中小厂 HR 申请与未来组内工程师做一次 15 分钟电话沟通，了解日常开发任务，并拉取目标岗位的开源同类项目跑通本地 Demo。',
+            checkpoint: '第 14 天评估该岗位的技术成长含金量',
+            reversible: '完全可逆：签约前深入了解岗位，避免盲目入职或盲目拒掉。',
+            signal: '记录该岗位日常是否接触核心业务代码，还是纯重复性外包维护。'
+          }
+        ]
+      }
+    };
+
+    /* =========================================================
+     * 3. 应用状态与持久化
+     * ========================================================= */
+    const STORAGE_API_KEY = 'psl2_api_config';
+    const STORAGE_STATE_KEY = 'psl2_workspace_state';
+
+    const DEFAULT_API = {
+      url: 'https://api.deepseek.com/chat/completions',
+      model: 'deepseek-chat',
+      key: ''
+    };
+
+    const state = {
+      step: 1,
+      maxStep: 1,
+      presetId: null,
+      fork: '',
+      risk: '',
+      voices: [
+        { source: '', text: '' },
+        { source: '', text: '' }
+      ],
+      sentences: [],
+      selectedId: null,
+      questions: [],
+      sources: [],
+      experiments: [],
+      archiveNo: '',
+      createdDate: ''
+    };
+
+    function loadApiConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_API_KEY);
+        if (!raw) return { ...DEFAULT_API };
+        const parsed = JSON.parse(raw);
+        return {
+          url: parsed.url || DEFAULT_API.url,
+          model: parsed.model || DEFAULT_API.model,
+          key: parsed.key || ''
+        };
+      } catch (e) {
+        return { ...DEFAULT_API };
+      }
+    }
+
+    function saveApiConfig(cfg) {
+      localStorage.setItem(STORAGE_API_KEY, JSON.stringify(cfg));
+      updateEngineBadge();
+    }
+
+    function saveWorkspaceState() {
+      try {
+        localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // 忽略隐私模式存储限制
+      }
+    }
+
+    function loadWorkspaceState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_STATE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.step === 'number') {
+          Object.assign(state, parsed);
+          return true;
+        }
+      } catch (e) {
+        return false;
+      }
+      return false;
+    }
+
+    function generateArchiveNo() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `PSL-${y}${m}${d}-${rand}`;
+    }
+
+    /* =========================================================
+     * 4. 工具函数与防越界后置过滤
+     * ========================================================= */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeAdvice(text) {
+      if (!text) return '';
+      const forbidden = /(建议你选|你应该选|推荐选择|强烈建议走|直接选|必须选)/g;
+      if (forbidden.test(text)) {
+        return text.replace(forbidden, '[已拦截越界建议]');
+      }
+      return text;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function setLoading(open, text) {
+      const mask = document.getElementById('loadingMask');
+      if (text) document.getElementById('loadingText').textContent = text;
+      mask.classList.toggle('open', !!open);
+    }
+
+    /* =========================================================
+     * 5. 本地智能解析引擎（无 API Key 或回退时使用）
+     * ========================================================= */
+    function splitVoiceText(text) {
+      const rawParts = String(text || '')
+        .split(/[。！？；!?\n]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const chunks = [];
+      for (const part of rawParts) {
+        if (part.length > 26 && /[，,]/.test(part)) {
+          const subs = part.split(/[，,]+/).map(s => s.trim()).filter(s => s.length >= 4);
+          let buf = '';
+          for (const sub of subs) {
+            if (!buf) {
+              buf = sub;
+            } else if ((buf + '，' + sub).length <= 28) {
+              buf += '，' + sub;
+            } else {
+              chunks.push(buf);
+              buf = sub;
+            }
+          }
+          if (buf) chunks.push(buf);
+        } else if (part.length >= 4) {
+          chunks.push(part);
+        }
+      }
+
+      if (chunks.length === 0 && text.trim()) {
+        chunks.push(text.trim());
+      }
+      return chunks.slice(0, 4);
+    }
+
+    function detectTagByRules(sentence) {
+      if (/(应该|才有出路|没意义|值得|重要|就别|必须|最好|才是|天坑|低人一等|丢人)/.test(sentence)) {
+        return 'value';
+      }
+      if (/(可能|听说|据说|好像|不确定|也许|估计|肯定能|一定会|基本不可能|陪跑|再也没有)/.test(sentence)) {
+        return 'unknown';
+      }
+      if (/(所以|因此|就是|只能|都是|根本|远高于|关键是|决定了|跳不上去)/.test(sentence)) {
+        return 'inference';
+      }
+      if (/(\d+%|\d+分|\d+年|名单|统计|规定|政策|录取|今年|去年|往年|简章|学分)/.test(sentence)) {
+        return 'fact';
+      }
+      return 'inference';
+    }
+
+    function detectFlaws(sentence, tag, source) {
+      const flaws = [];
+      if (/(我当年|我身边|亲戚家|有个朋友|我同学)/.test(sentence)) {
+        flaws.push({ name: '幸存者偏差（单一成功样本）', desc: '用少数个案推演普遍概率，忽略了未发声的沉默样本。' });
+      }
+      if (/(都|所有|根本|肯定|一定|再也|只能|绝对|永远)/.test(sentence)) {
+        flaws.push({ name: '绝对化 / 以偏概全', desc: '将部分条件下的现象扩张为无例外的必然结论。' });
+      }
+      if (tag === 'value') {
+        flaws.push({ name: '将个人价值观包装成客观规律', desc: '把说话者的偏好或安全感标准当作客观事实输出。' });
+      }
+      if (!/\d/.test(sentence) && /(高|低|难|容易|远高于|内卷|很多)/.test(sentence)) {
+        flaws.push({ name: '缺乏样本量与统计口径', desc: '只有程度形容词，未说明统计样本、时间区间与比较基准。' });
+      }
+      if (/(机构|培训|中介|机构老师|销售)/.test(source || '')) {
+        flaws.push({ name: '利益相关方信源', desc: '信源本身存在商业转化动机，需交叉核对官方公开数据。' });
+      }
+      if (/(往年|以前|当年|前几年)/.test(sentence)) {
+        flaws.push({ name: '时间条件缺失（往年≠今年）', desc: '招生/招聘政策存在年份波动，历史经验不能直接平移。' });
+      }
+      if (flaws.length === 0) {
+        flaws.push({ name: '语境与前提条件待补齐', desc: '脱离具体学校、专业与个人基础，适用边界尚不明确。' });
+      }
+      return flaws;
+    }
+
+    function buildCredibility(source) {
+      const s = source || '未标注来源';
+      if (/(小红书|知乎|贴吧|微博|群|匿名)/.test(s)) {
+        return `中偏低（${s}）：匿名或半匿名社交平台偏好传播极端情绪与强结论，易产生信息茧房。`;
+      }
+      if (/(学长|学姐|师兄|师姐|前辈)/.test(s)) {
+        return `中等（${s}）：具备一手亲历参考价值，但样本量有限，且当年政策与个人条件未必相同。`;
+      }
+      if (/(父母|家长|亲戚|家人)/.test(s)) {
+        return `情感关切高、一手市场信息较滞后（${s}）：出发点为降低风险，但对当前高校/行业细则掌握有限。`;
+      }
+      if (/(辅导员|学院|教务|官方|老师|导师)/.test(s)) {
+        return `较高（${s}）：接近校内一手规则，但面向群体的宏观表述仍需落到你的具体条件核对。`;
+      }
+      if (/(机构|培训|中介)/.test(s)) {
+        return `较低（${s}）：存在潜在商业利益关联，建议剥离话术后回查官方公告。`;
+      }
+      return `待核实（${s}）：建议确认该说法所依据的一手数据来源与适用前提。`;
+    }
+
+    function buildMissing(tag) {
+      if (tag === 'fact') return '需核对原始数据统计口径、发布年份及是否适用于你当前的专业与排名区间。';
+      if (tag === 'value') return '缺少“如果按该价值观选择，需要承担哪些隐性成本”以及你个人真实偏好的排序。';
+      if (tag === 'unknown') return '缺少官方文件、真实岗位 JD 或近三年客观录取/就业统计来验证该说法是否成立。';
+      return '缺少推论成立所需的中间证据链、样本分母以及反例情况。';
+    }
+
+    function localDissect(fork, risk, voices) {
+      const sentences = [];
+      let idxCounter = 1;
+      voices.forEach((v, vIdx) => {
+        const parts = splitVoiceText(v.text);
+        parts.forEach((part) => {
+          const tag = detectTagByRules(part);
+          sentences.push({
+            id: `loc_s_${idxCounter++}`,
+            voiceIdx: vIdx,
+            source: v.source || `外界声音 ${vIdx + 1}`,
+            text: part,
+            tag,
+            aiTag: tag,
+            flaws: detectFlaws(part, tag, v.source),
+            credibility: buildCredibility(v.source),
+            missing: buildMissing(tag),
+            guard: '本标注仅为信息属性提示，不代表该说法对你是否成立，AI 不替你做选择。',
+            review: null
+          });
+        });
+      });
+      return sentences;
+    }
+
+    function localTranslate(fork, risk, blindItems) {
+      const topicShort = fork.length > 26 ? fork.slice(0, 26) + '…' : fork;
+      const sampleBlind = blindItems[0] ? blindItems[0].text.slice(0, 20) : '外界普遍传言';
+      const secondBlind = blindItems[1] ? blindItems[1].text.slice(0, 20) : '关键信息缺口';
+
+      const questions = [
+        `针对“${topicShort}”，在您近三年指导过的同背景学生中，做出不同路径选择的人分别在半年后遇到了哪些最真实的正反馈或阻力？`,
+        `外面常听到“${sampleBlind}…”这类说法，站在学院/行业一线的真实视角，这种判断在哪些具体前提下才成立，哪些情况下其实是误区？`,
+        `考虑到我最担心的底线风险（${risk.slice(0, 24)}…），在当下时间节点是否有可以同时保留试错空间、或降低“${secondBlind}…”不确定性的过渡做法？`
+      ];
+
+      const fullText = `${fork} ${risk} ${blindItems.map(i => i.text).join(' ')}`;
+      const sources = [];
+      if (/(保研|推免|夏令营)/.test(fullText)) {
+        sources.push({ item: '本学院近三年推免生公示名单与最终排名区间统计', why: '用往届实际递补与入营数据替代“边缘必陪跑”的焦虑猜测。' });
+        sources.push({ item: '目标院校夏令营/预推免往年招生简章与入营名单', why: '核对初筛是否卡死排名、还是看重科研与竞赛。' });
+      }
+      if (/(考研|二战|复试|调剂)/.test(fullText)) {
+        sources.push({ item: '目标院校研究生院官网近三年复试线与拟录取名单', why: '核实差额区间与历年分数线波动，排除培训机构口径偏差。' });
+      }
+      if (/(求职|秋招|工作|大厂|小厂|offer|产品|开发|数据)/i.test(fullText)) {
+        sources.push({ item: '3~5 份目标岗位近期校招/社招一手 JD（含学历与技能要求）', why: '核对真实硬性门槛，区分“行业真实要求”与“网友想象门槛”。' });
+        sources.push({ item: '学校就业指导中心《应届生身份与三方协议政策说明》', why: '明确择业期、春招与违约流程，避免误判底线时间表。' });
+      }
+      if (/(分流|专业|实验室|课题组|进组|材料|电子)/.test(fullText)) {
+        sources.push({ item: '教务处最新《专业培养方案与核心课程学分表》', why: '直接比对未来两年核心课程内容与学业难度。' });
+        sources.push({ item: '学院年度就业质量报告与目标课题组近期论文/本科生名录', why: '核实真实去向分布与课题组本科生培养记录。' });
+      }
+      if (sources.length < 3) {
+        sources.push({ item: '本校教务处 / 就业中心官方发布的近两年去向统计与政策文件', why: '建立可核验的客观基线，剥离二手传言。' });
+        sources.push({ item: '目标方向 2~3 位处于真实一线状态（在读/在职）的学长姐访谈记录', why: '用具体日常工作/学习样本替代抽象标签。' });
+      }
+
+      const experiments = [
+        {
+          title: '微实验 A：7 天一手信源核验与 15 分钟前辈访谈',
+          action: '列出上面最影响你的 2 个盲区问题，联系 1 位有真实经历的直系学长姐或目标领域从业者做 15 分钟结构化访谈，仅记录事实细节不求对方替你做决定。',
+          checkpoint: '第 7 天整理出《传言 vs 一手事实对照表》',
+          reversible: '完全可逆：仅做信息收集与访谈，不涉及任何报名、签约或放弃选项。',
+          signal: '记录有哪些原本以为“绝对如此”的前提其实存在弹性空间。'
+        },
+        {
+          title: '微实验 B：14 天低成本“模拟投入”体验',
+          action: '围绕“' + topicShort + '”选取一个最小真实任务（如旁听一节核心课/组会、拆解一份真实岗位任务或做一套真题模考），连续投入两周观察真实体感。',
+          checkpoint: '第 14 天对照底线风险评估精力消耗与真实兴趣度',
+          reversible: '完全可逆：两周试探成本可控，随时可根据真实反馈调整重心。',
+          signal: '记录自己在执行具体动作时的专注度与抗拒点，而非脑补结果。'
+        }
+      ];
+
+      return { questions, sources: sources.slice(0, 4), experiments };
+    }
+
+    /* =========================================================
+     * 6. 真实 OpenAI 兼容 API 调用（含 JSON 提取与平滑回退）
+     * ========================================================= */
+    function extractJsonFromText(raw) {
+      const cleaned = String(raw || '').trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        const match = cleaned.match(/\{[\s\S]*\}/);
+        if (match) {
+          return JSON.parse(match[0]);
+        }
+        throw new Error('模型未返回有效 JSON 格式');
+      }
+    }
+
+    async function callLLM(systemPrompt, userContent) {
+      const cfg = loadApiConfig();
+      if (!cfg.key || !cfg.url) {
+        throw new Error('未配置 API Key');
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 60000);
+      try {
+        const res = await fetch(cfg.url.trim(), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + cfg.key.trim()
+          },
+          body: JSON.stringify({
+            model: (cfg.model || 'deepseek-chat').trim(),
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userContent }
+            ],
+            temperature: 0.3
+          }),
+          signal: controller.signal
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status} ${errText.slice(0, 80)}`);
+        }
+        const data = await res.json();
+        const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (!content) throw new Error('响应中缺少 message.content');
+        return extractJsonFromText(content);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function normalizeApiSentences(rawSentences, voices) {
+      if (!Array.isArray(rawSentences) || rawSentences.length === 0) {
+        throw new Error('拆解结果为空');
+      }
+      return rawSentences.map((item, idx) => {
+        const vIdx = typeof item.voiceIdx === 'number' && voices[item.voiceIdx] ? item.voiceIdx : 0;
+        const rawTag = String(item.tag || '').toLowerCase();
+        const validTag = TAGS[rawTag] ? rawTag : 'inference';
+        const flaws = Array.isArray(item.flaws)
+          ? item.flaws.map(f => ({
+              name: sanitizeAdvice(String(f.name || '逻辑待核实')),
+              desc: sanitizeAdvice(String(f.desc || ''))
+            }))
+          : [];
+        return {
+          id: `api_s_${idx + 1}`,
+          voiceIdx: vIdx,
+          source: voices[vIdx].source || `外界声音 ${vIdx + 1}`,
+          text: sanitizeAdvice(String(item.text || '')),
+          tag: validTag,
+          aiTag: validTag,
+          flaws,
+          credibility: sanitizeAdvice(String(item.credibility || buildCredibility(voices[vIdx].source))),
+          missing: sanitizeAdvice(String(item.missing || buildMissing(validTag))),
+          guard: sanitizeAdvice(String(item.guard || '本标注仅为信息属性提示，AI 不替你做判断。')),
+          review: null
+        };
+      });
+    }
+
+    /* =========================================================
+     * 7. 四步 UI 渲染与核心交互逻辑
+     * ========================================================= */
+    function updateEngineBadge() {
+      const cfg = loadApiConfig();
+      const badge = document.getElementById('engineBadge');
+      if (cfg.key) {
+        badge.classList.add('live');
+        badge.textContent = `已接入 ${cfg.model || 'LLM'}`;
+      } else {
+        badge.classList.remove('live');
+        badge.textContent = '内置解析引擎';
+      }
+    }
+
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      if (stepNum > state.maxStep) state.maxStep = stepNum;
+
+      document.querySelectorAll('.step-panel').forEach((el, i) => {
+        el.classList.toggle('active', i + 1 === stepNum);
+      });
+
+      document.querySelectorAll('#stepper .step-item').forEach((btn) => {
+        const s = Number(btn.dataset.step);
+        btn.classList.toggle('active', s === stepNum);
+        btn.classList.toggle('done', s < stepNum);
+        const unlocked = s <= state.maxStep;
+        btn.classList.toggle('unlocked', unlocked);
+        btn.classList.toggle('locked', !unlocked);
+      });
+
+      if (stepNum === 1) renderStep1();
+      if (stepNum === 2) renderStep2();
+      if (stepNum === 3) renderStep3();
+      if (stepNum === 4) renderStep4();
+
+      saveWorkspaceState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- Step 1 渲染与操作 ---------- */
+    function renderStep1() {
+      document.getElementById('inputFork').value = state.fork || '';
+      document.getElementById('inputRisk').value = state.risk || '';
+      renderVoicesEditor();
+    }
+
+    function renderVoicesEditor() {
+      const container = document.getElementById('voicesContainer');
+      container.innerHTML = state.voices.map((v, idx) => `
+        <div class="voice-row" data-vidx="${idx}">
+          <div class="voice-row-head">
+            <span class="voice-idx">声音 #${idx + 1}</span>
+            <input type="text" class="input-text voice-source-input" list="sourcePresets"
+              value="${escapeHtml(v.source)}" placeholder="来源（如：小红书高赞贴 / 实验室学长 / 父母意见）"
+              data-vidx="${idx}" style="flex:1;" />
+            ${state.voices.length > 1
+              ? `<button type="button" class="btn btn-sm btn-danger btn-del-voice" data-vidx="${idx}">删除</button>`
+              : ''}
+          </div>
+          <textarea rows="2" class="textarea-text voice-text-input" data-vidx="${idx}"
+            placeholder="请贴入原话或核心传言…">${escapeHtml(v.text)}</textarea>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.voice-source-input').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.vidx);
+          state.voices[i].source = e.target.value;
+          state.presetId = null;
+          saveWorkspaceState();
+        });
+      });
+
+      container.querySelectorAll('.voice-text-input').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.vidx);
+          state.voices[i].text = e.target.value;
+          state.presetId = null;
+          saveWorkspaceState();
+        });
+      });
+
+      container.querySelectorAll('.btn-del-voice').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.vidx);
+          state.voices.splice(i, 1);
+          state.presetId = null;
+          renderVoicesEditor();
+          saveWorkspaceState();
+        });
+      });
+    }
+
+    async function handleEnterStep2() {
+      state.fork = document.getElementById('inputFork').value.trim();
+      state.risk = document.getElementById('inputRisk').value.trim();
+      const validVoices = state.voices
+        .map(v => ({ source: v.source.trim() || '未标注来源', text: v.text.trim() }))
+        .filter(v => v.text.length > 0);
+
+      if (!state.fork) {
+        showToast('请先填写当前面临的具体分岔口');
+        document.getElementById('inputFork').focus();
+        return;
+      }
+      if (!state.risk) {
+        showToast('请先填写最担心的底线风险');
+        document.getElementById('inputRisk').focus();
+        return;
+      }
+      if (validVoices.length === 0) {
+        showToast('请至少录入 1 条影响你的外界声音或传言');
+        return;
+      }
+      state.voices = validVoices;
+
+      // 若是未修改的预设案例，直接载入高质量预置数据
+      if (state.presetId && PRESETS[state.presetId]) {
+        const preset = PRESETS[state.presetId];
+        state.sentences = JSON.parse(JSON.stringify(preset.sentences));
+        state.selectedId = state.sentences[0] ? state.sentences[0].id : null;
+        state.archiveNo = state.archiveNo || generateArchiveNo();
+        state.createdDate = new Date().toLocaleDateString('zh-CN');
+        state.maxStep = Math.max(state.maxStep, 2);
+        goToStep(2);
+        return;
+      }
+
+      const cfg = loadApiConfig();
+      setLoading(true, cfg.key ? '正在调用大模型进行语义切分与逻辑祛魅…' : '内置暗房引擎正在显影拆解短句…');
+      try {
+        let sentences;
+        if (cfg.key) {
+          try {
+            const payload = JSON.stringify({ fork: state.fork, risk: state.risk, voices: state.voices });
+            const json = await callLLM(PROMPTS[1].content, payload);
+            sentences = normalizeApiSentences(json.sentences, state.voices);
+          } catch (err) {
+            showToast(`接口调用失败，已切换内置解析引擎：${err.message}`);
+            sentences = localDissect(state.fork, state.risk, state.voices);
+          }
+        } else {
+          await new Promise(r => setTimeout(r, 650));
+          sentences = localDissect(state.fork, state.risk, state.voices);
+        }
+
+        state.sentences = sentences;
+        state.selectedId = sentences[0] ? sentences[0].id : null;
+        state.archiveNo = generateArchiveNo();
+        state.createdDate = new Date().toLocaleDateString('zh-CN');
+        state.maxStep = 2;
+        goToStep(2);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    /* ---------- Step 2 渲染与人工复核门禁 ---------- */
+    function renderStep2() {
+      document.getElementById('anchorFork').textContent = state.fork;
+      document.getElementById('anchorRisk').textContent = state.risk;
+
+      renderStep2Progress();
+      renderDissectBoard();
+      renderInspectDrawer();
+    }
+
+    function renderStep2Progress() {
+      const total = state.sentences.length;
+      const done = state.sentences.filter(s => s.review !== null).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('reviewProgressText').textContent = `${done} / ${total} 条`;
+      const bar = document.getElementById('reviewProgressBar');
+      bar.style.width = `${pct}%`;
+      bar.classList.toggle('complete', total > 0 && done === total);
+
+      // 统计四类标签
+      const counts = { fact: 0, inference: 0, value: 0, unknown: 0 };
+      state.sentences.forEach(s => {
+        if (counts[s.tag] !== undefined) counts[s.tag]++;
+      });
+      document.getElementById('tagStats').innerHTML = Object.values(TAGS).map(t => `
+        <div class="stat-pill">
+          <span class="tag ${t.cls}">${t.cn}</span>
+          <strong class="mono">${counts[t.key]}</strong>
+        </div>
+      `).join('');
+
+      // 解锁控制
+      const btnNext = document.getElementById('btnToStep3');
+      const lockHint = document.getElementById('lockHint');
+      const remain = total - done;
+      if (total > 0 && remain === 0) {
+        btnNext.disabled = false;
+        lockHint.classList.add('ready');
+        lockHint.textContent = '✓ 全部句子已完成独立复核，可以翻译盲区与行动清单';
+      } else {
+        btnNext.disabled = true;
+        lockHint.classList.remove('ready');
+        lockHint.textContent = `请先完成所有句子的独立复核，AI 不替你做判断（剩余 ${remain} 条）`;
+      }
+    }
+
+    function renderDissectBoard() {
+      const board = document.getElementById('dissectBoard');
+      board.innerHTML = state.voices.map((v, vIdx) => {
+        const groupSentences = state.sentences.filter(s => s.voiceIdx === vIdx);
+        return `
+          <div class="voice-group">
+            <div class="voice-group-header">
+              <div class="voice-group-src">二手声音 #${vIdx + 1} · 来源：${escapeHtml(v.source || '未标注')}</div>
+              <div class="voice-group-raw">“${escapeHtml(v.text)}”</div>
+            </div>
+            <div class="sentence-list">
+              ${groupSentences.map(s => renderSentenceCard(s)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 事件绑定
+      board.querySelectorAll('.sentence-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          state.selectedId = card.dataset.sid;
+          renderDissectBoard();
+          renderInspectDrawer();
+        });
+      });
+
+      board.querySelectorAll('.btn-review-ok').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = state.sentences.find(x => x.id === btn.dataset.sid);
+          if (!s) return;
+          s.review = 'ok';
+          state.selectedId = s.id;
+          renderStep2();
+          saveWorkspaceState();
+        });
+      });
+
+      board.querySelectorAll('.btn-review-retag').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picker = board.querySelector(`.retag-picker[data-sid="${btn.dataset.sid}"]`);
+          if (picker) picker.classList.toggle('open');
+          state.selectedId = btn.dataset.sid;
+          renderInspectDrawer();
+        });
+      });
+
+      board.querySelectorAll('.btn-pick-tag').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = state.sentences.find(x => x.id === btn.dataset.sid);
+          if (!s) return;
+          s.tag = btn.dataset.tag;
+          s.review = 'retag';
+          state.selectedId = s.id;
+          renderStep2();
+          saveWorkspaceState();
+        });
+      });
+
+      board.querySelectorAll('.btn-review-blind').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = state.sentences.find(x => x.id === btn.dataset.sid);
+          if (!s) return;
+          s.review = s.review === 'blind' ? null : 'blind';
+          state.selectedId = s.id;
+          renderStep2();
+          saveWorkspaceState();
+        });
+      });
+    }
+
+    function renderSentenceCard(s) {
+      const t = TAGS[s.tag] || TAGS.inference;
+      const aiT = TAGS[s.aiTag] || t;
+      const isSelected = state.selectedId === s.id;
+
+      let reviewBadge = '<span class="review-badge pending">待人工复核</span>';
+      if (s.review === 'ok') reviewBadge = '<span class="review-badge ok">✓ 已认可标注</span>';
+      if (s.review === 'retag') reviewBadge = '<span class="review-badge retag">✎ 已人工改标</span>';
+      if (s.review === 'blind') reviewBadge = '<span class="review-badge blind">? 关键盲区</span>';
+
+      const retagHint = s.tag !== s.aiTag
+        ? `<span class="retag-note">AI 原标：${aiT.cn} → 人工改标：${t.cn}</span>`
+        : '';
+
+      const hasFlaws = s.flaws && s.flaws.length > 0;
+      return `
+        <div class="sentence-card ${t.border} ${isSelected ? 'selected' : ''}" data-sid="${escapeHtml(s.id)}">
+          <div class="sentence-top">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="tag ${t.cls}">${t.cn} ${t.en}</span>
+              ${retagHint}
+            </div>
+            ${reviewBadge}
+          </div>
+          <div class="sentence-text">
+            <span class="${hasFlaws ? 'flaw-underline' : ''}">${escapeHtml(s.text)}</span>
+          </div>
+          ${hasFlaws ? `
+            <div class="flaw-chips">
+              ${s.flaws.map(f => `<span class="flaw-chip">⚠ ${escapeHtml(f.name)}</span>`).join('')}
+            </div>
+          ` : ''}
+          <div class="sentence-actions">
+            <button type="button" class="btn btn-sm btn-review-ok" data-sid="${escapeHtml(s.id)}">✓ 认可标注</button>
+            <button type="button" class="btn btn-sm btn-review-retag" data-sid="${escapeHtml(s.id)}">✎ 改标类型</button>
+            <button type="button" class="btn btn-sm btn-review-blind" data-sid="${escapeHtml(s.id)}">? 标为关键盲区</button>
+          </div>
+          <div class="retag-picker" data-sid="${escapeHtml(s.id)}">
+            ${Object.values(TAGS).map(opt => `
+              <button type="button" class="btn btn-sm btn-pick-tag" data-sid="${escapeHtml(s.id)}" data-tag="${opt.key}">
+                改为：${opt.cn} ${opt.en}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInspectDrawer() {
+      const s = state.sentences.find(x => x.id === state.selectedId);
+      const slot = document.getElementById('inspectTagSlot');
+      const body = document.getElementById('inspectBody');
+      if (!s) {
+        slot.innerHTML = '';
+        body.innerHTML = '<p style="color:var(--muted);font-size:13px;">请点击中栏任意拆解短句，查看来源可信度、缺失条件与逻辑谬误分析。</p>';
+        return;
+      }
+      const t = TAGS[s.tag] || TAGS.inference;
+      slot.innerHTML = `<span class="tag ${t.cls}">${t.cn} ${t.en}</span>`;
+
+      body.innerHTML = `
+        <div class="inspect-block">
+          <div class="inspect-label">当前选中短句</div>
+          <div class="inspect-text" style="font-weight:600;">“${escapeHtml(s.text)}”</div>
+        </div>
+        <div class="inspect-block">
+          <div class="inspect-label">【来源可信度分析】</div>
+          <div class="inspect-text">${escapeHtml(s.credibility)}</div>
+        </div>
+        <div class="inspect-block">
+          <div class="inspect-label">【缺失的样本 / 时间条件】</div>
+          <div class="inspect-text">${escapeHtml(s.missing)}</div>
+        </div>
+        ${s.flaws && s.flaws.length ? `
+          <div class="inspect-block">
+            <div class="inspect-label">【逻辑问题拆解】</div>
+            <ul style="margin:4px 0 0;padding-left:16px;font-size:12.5px;color:#363530;">
+              ${s.flaws.map(f => `<li><strong>${escapeHtml(f.name)}：</strong>${escapeHtml(f.desc)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+        <div class="inspect-block">
+          <div class="inspect-label" style="color:var(--unk);">【防越界提示】</div>
+          <div class="guard-box">${escapeHtml(s.guard)}</div>
+        </div>
+      `;
+    }
+
+    function collectBlindItems() {
+      return state.sentences.filter(s =>
+        s.tag === 'unknown' ||
+        s.review === 'blind' ||
+        (s.tag === 'inference' && s.flaws && s.flaws.length > 0)
+      );
+    }
+
+    async function handleEnterStep3() {
+      const blindItems = collectBlindItems();
+      if (state.presetId && PRESETS[state.presetId]) {
+        const preset = PRESETS[state.presetId];
+        state.questions = [...preset.questions];
+        state.sources = preset.sources.map(x => ({ ...x, done: false }));
+        state.experiments = preset.experiments.map(x => ({ ...x, done: false }));
+        state.maxStep = Math.max(state.maxStep, 3);
+        goToStep(3);
+        return;
+      }
+
+      const cfg = loadApiConfig();
+      setLoading(true, cfg.key ? '正在调用大模型翻译盲区为面谈问题与微实验…' : '正在生成面谈提问、官方信源与 14 天微实验…');
+      try {
+        let translated;
+        if (cfg.key) {
+          try {
+            const payload = JSON.stringify({
+              fork: state.fork,
+              risk: state.risk,
+              blindItems: blindItems.map(b => ({ source: b.source, text: b.text, tag: b.tag, missing: b.missing }))
+            });
+            const json = await callLLM(PROMPTS[2].content, payload);
+            translated = {
+              questions: (Array.isArray(json.questions) ? json.questions : []).slice(0, 5).map(q => sanitizeAdvice(String(q))),
+              sources: (Array.isArray(json.sources) ? json.sources : []).map(s => ({
+                item: sanitizeAdvice(String(s.item || '')),
+                why: sanitizeAdvice(String(s.why || '')),
+                done: false
+              })),
+              experiments: (Array.isArray(json.experiments) ? json.experiments : []).map(e => ({
+                title: sanitizeAdvice(String(e.title || '14 天微实验')),
+                action: sanitizeAdvice(String(e.action || '')),
+                checkpoint: sanitizeAdvice(String(e.checkpoint || '')),
+                reversible: sanitizeAdvice(String(e.reversible || '完全可逆')),
+                signal: sanitizeAdvice(String(e.signal || '')),
+                done: false
+              }))
+            };
+            if (translated.questions.length === 0) throw new Error('问题列表为空');
+          } catch (err) {
+            showToast(`接口调用失败，已切换内置引擎：${err.message}`);
+            const loc = localTranslate(state.fork, state.risk, blindItems);
+            translated = {
+              questions: loc.questions,
+              sources: loc.sources.map(s => ({ ...s, done: false })),
+              experiments: loc.experiments.map(e => ({ ...e, done: false }))
+            };
+          }
+        } else {
+          await new Promise(r => setTimeout(r, 550));
+          const loc = localTranslate(state.fork, state.risk, blindItems);
+          translated = {
+            questions: loc.questions,
+            sources: loc.sources.map(s => ({ ...s, done: false })),
+            experiments: loc.experiments.map(e => ({ ...e, done: false }))
+          };
+        }
+
+        state.questions = translated.questions;
+        state.sources = translated.sources;
+        state.experiments = translated.experiments;
+        state.maxStep = Math.max(state.maxStep, 3);
+        goToStep(3);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    /* ---------- Step 3 渲染与编辑 ---------- */
+    function renderStep3() {
+      const blindItems = collectBlindItems();
+      document.getElementById('blindCountBadge').textContent = `${blindItems.length} 条待澄清`;
+      document.getElementById('blindChips').innerHTML = blindItems.length
+        ? blindItems.map(b => `<span class="blind-chip"><strong>[${escapeHtml(TAGS[b.tag].cn)}]</strong> ${escapeHtml(b.text)}</span>`).join('')
+        : '<span class="form-hint">当前所有陈述均已确认为可核查事实，仍建议带以下清单与导师交叉确认。</span>';
+
+      renderQuestions();
+      renderSources();
+      renderExperiments();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsList');
+      container.innerHTML = state.questions.map((q, idx) => `
+        <div class="q-item">
+          <div class="q-head">
+            <span class="mono">Q${idx + 1} · ✎ 可直接点击修改</span>
+            ${state.questions.length > 1 ? `<button type="button" class="btn btn-sm btn-del-q" data-idx="${idx}">删除</button>` : ''}
+          </div>
+          <div class="editable-q" contenteditable="true" data-idx="${idx}">${escapeHtml(q)}</div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.editable-q').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.idx);
+          state.questions[i] = e.target.innerText.trim();
+          saveWorkspaceState();
+        });
+      });
+
+      container.querySelectorAll('.btn-del-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.questions.splice(Number(btn.dataset.idx), 1);
+          renderQuestions();
+          saveWorkspaceState();
+        });
+      });
+    }
+
+    function renderSources() {
+      const container = document.getElementById('sourcesList');
+      container.innerHTML = state.sources.map((s, idx) => `
+        <label class="check-item">
+          <input type="checkbox" class="chk-source" data-idx="${idx}" ${s.done ? 'checked' : ''} />
+          <div style="flex:1;">
+            <div style="font-weight:600;font-size:13.5px;">${escapeHtml(s.item)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(s.why)}</div>
+          </div>
+        </label>
+      `).join('');
+
+      container.querySelectorAll('.chk-source').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          state.sources[Number(e.target.dataset.idx)].done = e.target.checked;
+          saveWorkspaceState();
+        });
+      });
+    }
+
+    function renderExperiments() {
+      const container = document.getElementById('experimentsList');
+      container.innerHTML = state.experiments.map((exp, idx) => `
+        <div class="exp-card">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" class="chk-exp" data-idx="${idx}" ${exp.done ? 'checked' : ''} style="margin-top:4px;accent-color:var(--ink);" />
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:13.5px;">${escapeHtml(exp.title)}</div>
+              <div style="font-size:12.5px;margin-top:4px;">${escapeHtml(exp.action)}</div>
+              <div class="exp-meta"><strong>节点：</strong>${escapeHtml(exp.checkpoint)}</div>
+              <div class="exp-meta"><strong>可逆性：</strong>${escapeHtml(exp.reversible)}</div>
+              <div class="exp-meta"><strong>观察指标：</strong>${escapeHtml(exp.signal)}</div>
+            </div>
+          </label>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.chk-exp').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          state.experiments[Number(e.target.dataset.idx)].done = e.target.checked;
+          saveWorkspaceState();
+        });
+      });
+    }
+
+    /* ---------- Step 4 A4 预检单定影 ---------- */
+    function renderStep4() {
+      if (!state.archiveNo) state.archiveNo = generateArchiveNo();
+      if (!state.createdDate) state.createdDate = new Date().toLocaleDateString('zh-CN');
+
+      const facts = state.sentences.filter(s => s.tag === 'fact').slice(0, 5);
+      const biases = state.sentences.filter(s => s.tag !== 'fact' || s.review === 'blind').slice(0, 5);
+
+      const sheet = document.getElementById('a4Sheet');
+      sheet.classList.remove('compact');
+      sheet.innerHTML = `
+        <header class="sheet-header">
+          <div class="sheet-kicker">PARALLEL SELF LAB 2.0 · PRE-ADVISING BRIEF</div>
+          <h1 class="sheet-title">平行自我实验室 · 生涯面谈预检单</h1>
+          <div class="sheet-meta">
+            <span>档案编号：${escapeHtml(state.archiveNo)}</span>
+            <span>生成日期：${escapeHtml(state.createdDate)}</span>
+            <span>用途：导师 / 辅导员 / 咨询师 15 分钟面谈前预检</span>
+          </div>
+          <span class="stamp sheet-stamp">AI 仅作信息梳理 · 严禁替代决策</span>
+        </header>
+
+        <section class="sheet-section">
+          <div class="sheet-sec-title">
+            <span>一、核心议题与底线约束</span>
+            <span class="sheet-sec-sub">面谈锚定边界</span>
+          </div>
+          <div class="sheet-box">
+            <div><strong>当前分岔口：</strong>${escapeHtml(state.fork)}</div>
+            <div style="margin-top:4px;"><strong>底线风险约束：</strong>${escapeHtml(state.risk)}</div>
+          </div>
+        </section>
+
+        <section class="sheet-section">
+          <div class="sheet-sec-title">
+            <span>二、二手信息核验摘要</span>
+            <span class="sheet-sec-sub">已确认事实 vs 已剥离的偏见与盲区</span>
+          </div>
+          <div class="sheet-two-col">
+            <div class="sheet-box">
+              <h4 style="color:var(--fact);">✓ 已确认客观事实（FACT）</h4>
+              ${facts.length ? `
+                <ul class="sheet-list">
+                  ${facts.map(f => `<li>${escapeHtml(f.text)} <span style="color:var(--muted);">（${escapeHtml(f.source)}）</span></li>`).join('')}
+                </ul>
+              ` : '<div style="color:var(--muted);">本次录入的二手声音中暂未发现可直接核验的客观事实，需重点补查官方信源。</div>'}
+            </div>
+            <div class="sheet-box">
+              <h4 style="color:var(--unk);">⚠ 已剥离偏见与待澄清盲区</h4>
+              ${biases.length ? `
+                <ul class="sheet-list">
+                  ${biases.map(b => {
+                    const tagCn = TAGS[b.tag] ? TAGS[b.tag].cn : '待核';
+                    const flawName = b.flaws && b.flaws[0] ? b.flaws[0].name : '条件缺失';
+                    return `<li><strong>[${escapeHtml(tagCn)}]</strong> ${escapeHtml(b.text)} <span style="color:var(--unk);">（${escapeHtml(flawName)}）</span></li>`;
+                  }).join('')}
+                </ul>
+              ` : '<div style="color:var(--muted);">无待澄清条目。</div>'}
+            </div>
+          </div>
+        </section>
+
+        <section class="sheet-section">
+          <div class="sheet-sec-title">
+            <span>三、面谈必问清单</span>
+            <span class="sheet-sec-sub">用经验型提问替代“我该选什么”</span>
+          </div>
+          <ol class="sheet-list">
+            ${state.questions.map(q => `<li>${escapeHtml(q)}</li>`).join('')}
+          </ol>
+        </section>
+
+        <section class="sheet-section">
+          <div class="sheet-sec-title">
+            <span>四、会前官方核查与 14 天微实验计划</span>
+            <span class="sheet-sec-sub">低成本试探 · 拿回真实体感</span>
+          </div>
+          <div class="sheet-two-col">
+            <div class="sheet-box">
+              <h4>官方一手信源核查</h4>
+              <ul class="sheet-plain-list">
+                ${state.sources.map(s => `<li>${s.done ? '☑' : '☐'} ${escapeHtml(s.item)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sheet-box">
+              <h4>14 天可逆微实验</h4>
+              <ul class="sheet-plain-list">
+                ${state.experiments.map(e => `<li>${e.done ? '☑' : '☐'} <strong>${escapeHtml(e.title)}</strong>：${escapeHtml(e.checkpoint)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="sheet-section">
+          <div class="sheet-sec-title">
+            <span>五、面谈确认与手写批注区</span>
+            <span class="sheet-sec-sub">人为主 · AI 辅</span>
+          </div>
+          <div class="sign-grid">
+            <div class="sign-left">
+              <div>
+                <div style="font-weight:700;margin-bottom:5px;">【学生会前自查确认】</div>
+                <ul class="sheet-plain-list" style="font-size:11.5px;">
+                  <li>☐ 我已逐句独立复核全部二手声音标注</li>
+                  <li>☐ 我理解 AI 未提供任何倾向性选型建议</li>
+                  <li>☐ 我将带着事实清单与问题而非答案去面谈</li>
+                </ul>
+              </div>
+              <div class="sign-line">
+                <span>学生签名：____________</span>
+                <span>日期：____年__月__日</span>
+              </div>
+            </div>
+            <div class="sign-right">
+              <div style="font-weight:700;">【导师 / 咨询师面谈手写批注区】</div>
+              <div style="font-size:11px;color:var(--muted);">（留白供面谈时记录关键判断、资源推荐与下步约定）</div>
+              <div class="sign-line">
+                <span>导师 / 咨询师签字：____________</span>
+                <span>面谈日期：____年__月__日</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="sheet-footer">
+          <span>本单由 Parallel Self Lab 2.0 生成 · AI 仅负责信息拆解与盲区标注</span>
+          <span>最终路径判断由学生与真人导师共同作出</span>
+        </footer>
+      `;
+
+      // 自适应检测：若高度接近或超出 A4，自动启用紧凑排版
+      requestAnimationFrame(() => {
+        if (sheet.scrollHeight > 1105) {
+          sheet.classList.add('compact');
+        }
+      });
+    }
+
+    function buildPlainSummary() {
+      const facts = state.sentences.filter(s => s.tag === 'fact');
+      const biases = state.sentences.filter(s => s.tag !== 'fact' || s.review === 'blind');
+      return [
+        `【平行自我实验室 2.0 · 生涯面谈预检单】`,
+        `档案编号：${state.archiveNo}    日期：${state.createdDate}`,
+        `声明：AI 仅作信息梳理 · 严禁替代决策`,
+        ``,
+        `一、核心议题与底线约束`,
+        `- 分岔口：${state.fork}`,
+        `- 底线风险：${state.risk}`,
+        ``,
+        `二、二手信息核验摘要`,
+        `[已确认事实]`,
+        ...(facts.length ? facts.map(f => `  * ${f.text}（${f.source}）`) : ['  * 暂无可直接核验的客观事实']),
+        `[已剥离偏见与盲区]`,
+        ...biases.map(b => `  * [${TAGS[b.tag].cn}] ${b.text}`),
+        ``,
+        `三、面谈必问清单`,
+        ...state.questions.map((q, i) => `  ${i + 1}. ${q}`),
+        ``,
+        `四、官方信源核查与 14 天微实验`,
+        ...state.sources.map(s => `  ${s.done ? '[x]' : '[ ]'} 信源：${s.item}`),
+        ...state.experiments.map(e => `  ${e.done ? '[x]' : '[ ]'} 实验：${e.title}（${e.checkpoint}）`)
+      ].join('\n');
+    }
+
+    async function copyToClipboard(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(okMsg);
+      }
+    }
+
+    /* =========================================================
+     * 8. 工作流抽屉与 API 设置模态框
+     * ========================================================= */
+    function renderPromptDrawer() {
+      const list = document.getElementById('promptList');
+      list.innerHTML = PROMPTS.map((p, idx) => `
+        <details class="prompt-block" ${idx === 1 ? 'open' : ''}>
+          <summary>
+            <span>${escapeHtml(p.title)}</span>
+            <button type="button" class="btn btn-sm btn-copy-prompt" data-pidx="${idx}">复制 Prompt</button>
+          </summary>
+          <div style="padding:0 14px 8px;font-size:12px;color:var(--muted);">${escapeHtml(p.desc)}</div>
+          <pre class="prompt-pre">${escapeHtml(p.content)}</pre>
+        </details>
+      `).join('');
+
+      list.querySelectorAll('.btn-copy-prompt').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const p = PROMPTS[Number(btn.dataset.pidx)];
+          copyToClipboard(p.content, `已复制 ${p.title}`);
+        });
+      });
+    }
+
+    function openDrawer() {
+      document.getElementById('overlay').classList.add('open');
+      document.getElementById('drawerFlow').classList.add('open');
+      document.getElementById('drawerFlow').setAttribute('aria-hidden', 'false');
+    }
+
+    function openApiModal() {
+      const cfg = loadApiConfig();
+      document.getElementById('apiUrl').value = cfg.url;
+      document.getElementById('apiModel').value = cfg.model;
+      document.getElementById('apiKey').value = cfg.key;
+      document.getElementById('overlay').classList.add('open');
+      document.getElementById('modalApi').classList.add('open');
+    }
+
+    function closeOverlays() {
+      document.getElementById('overlay').classList.remove('open');
+      document.getElementById('drawerFlow').classList.remove('open');
+      document.getElementById('drawerFlow').setAttribute('aria-hidden', 'true');
+      document.getElementById('modalApi').classList.remove('open');
+    }
+
+    /* =========================================================
+     * 9. 全局事件绑定与初始化
+     * ========================================================= */
+    function bindEvents() {
+      // 场景快速切换
+      document.getElementById('caseSelect').addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (!val) return;
+        if (val === 'clear') {
+          state.presetId = null;
+          state.fork = '';
+          state.risk = '';
+          state.voices = [{ source: '', text: '' }, { source: '', text: '' }];
+          state.sentences = [];
+          state.questions = [];
+          state.sources = [];
+          state.experiments = [];
+          state.maxStep = 1;
+          goToStep(1);
+          showToast('已清空画布，可自由录入你的困惑与声音');
+          return;
+        }
+        const preset = PRESETS[val];
+        if (!preset) return;
+        state.presetId = preset.id;
+        state.fork = preset.fork;
+        state.risk = preset.risk;
+        state.voices = JSON.parse(JSON.stringify(preset.voices));
+        state.sentences = [];
+        state.maxStep = 1;
+        state.archiveNo = generateArchiveNo();
+        goToStep(1);
+        showToast('已载入高校真实案例，可直接点击“进入证据暗房拆解”');
+      });
+
+      // Step 1 表单绑定
+      document.getElementById('inputFork').addEventListener('input', (e) => {
+        state.fork = e.target.value;
+        state.presetId = null;
+        saveWorkspaceState();
+      });
+      document.getElementById('inputRisk').addEventListener('input', (e) => {
+        state.risk = e.target.value;
+        state.presetId = null;
+        saveWorkspaceState();
+      });
+      document.getElementById('btnAddVoice').addEventListener('click', () => {
+        if (state.voices.length >= 5) {
+          showToast('建议聚焦最核心的 2~5 条声音，避免信息过载');
+          return;
+        }
+        state.voices.push({ source: '', text: '' });
+        state.presetId = null;
+        renderVoicesEditor();
+      });
+
+      // 步骤流转按钮
+      document.getElementById('btnToStep2').addEventListener('click', handleEnterStep2);
+      document.getElementById('btnBackTo1').addEventListener('click', () => goToStep(1));
+      document.getElementById('btnToStep3').addEventListener('click', handleEnterStep3);
+      document.getElementById('btnBackTo2').addEventListener('click', () => goToStep(2));
+      document.getElementById('btnToStep4').addEventListener('click', () => {
+        state.maxStep = Math.max(state.maxStep, 4);
+        goToStep(4);
+      });
+      document.getElementById('btnBackTo3').addEventListener('click', () => goToStep(3));
+      document.getElementById('btnRestart').addEventListener('click', () => {
+        document.getElementById('caseSelect').value = 'clear';
+        document.getElementById('caseSelect').dispatchEvent(new Event('change'));
+      });
+
+      // 顶部步骤条点击回退
+      document.querySelectorAll('#stepper .step-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.step);
+          if (target <= state.maxStep) {
+            goToStep(target);
+          } else {
+            showToast('请按流水线顺序完成前置步骤与人工复核');
+          }
+        });
+      });
+
+      // Step 3 新增条目的快捷交互
+      document.getElementById('btnAddQuestion').addEventListener('click', () => {
+        state.questions.push('请在此补充你想向导师请教的经验型或事实核验问题…');
+        renderQuestions();
+        saveWorkspaceState();
+      });
+      document.getElementById('btnAddSource').addEventListener('click', () => {
+        const text = window.prompt('请输入需要回查的官方一手信源名称（如：学院近三年推免名单）：');
+        if (text && text.trim()) {
+          state.sources.push({ item: text.trim(), why: '手动补充核查项', done: false });
+          renderSources();
+          saveWorkspaceState();
+        }
+      });
+      document.getElementById('btnAddExp').addEventListener('click', () => {
+        const text = window.prompt('请输入 14 天可逆微实验标题（如：旁听一次目标课题组组会）：');
+        if (text && text.trim()) {
+          state.experiments.push({
+            title: text.trim(),
+            action: '低成本试探动作（两周内完成）',
+            checkpoint: '第 14 天复盘一手体感',
+            reversible: '完全可逆，可随时中止',
+            signal: '记录真实精力消耗与兴趣反馈',
+            done: false
+          });
+          renderExperiments();
+          saveWorkspaceState();
+        }
+      });
+
+      // Step 4 打印与复制
+      document.getElementById('btnPrintSheet').addEventListener('click', () => {
+        const sheet = document.getElementById('a4Sheet');
+        if (sheet.scrollHeight > 1105) sheet.classList.add('compact');
+        window.print();
+      });
+      document.getElementById('btnCopyText').addEventListener('click', () => {
+        copyToClipboard(buildPlainSummary(), '已复制纯文本面谈预检摘要');
+      });
+
+      // 抽屉与模态框
+      document.getElementById('btnOpenFlow').addEventListener('click', openDrawer);
+      document.getElementById('btnCloseFlow').addEventListener('click', closeOverlays);
+      document.getElementById('btnOpenApi').addEventListener('click', openApiModal);
+      document.getElementById('btnCloseApi').addEventListener('click', closeOverlays);
+      document.getElementById('overlay').addEventListener('click', closeOverlays);
+
+      document.getElementById('btnToggleKey').addEventListener('click', (e) => {
+        const input = document.getElementById('apiKey');
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        e.target.textContent = isPwd ? '隐藏' : '显示';
+      });
+
+      document.getElementById('btnSaveApi').addEventListener('click', () => {
+        saveApiConfig({
+          url: document.getElementById('apiUrl').value.trim() || DEFAULT_API.url,
+          model: document.getElementById('apiModel').value.trim() || DEFAULT_API.model,
+          key: document.getElementById('apiKey').value.trim()
+        });
+        closeOverlays();
+        showToast('API 配置已保存至本地浏览器');
+      });
+
+      document.getElementById('btnClearApi').addEventListener('click', () => {
+        document.getElementById('apiKey').value = '';
+        saveApiConfig({
+          url: document.getElementById('apiUrl').value.trim() || DEFAULT_API.url,
+          model: document.getElementById('apiModel').value.trim() || DEFAULT_API.model,
+          key: ''
+        });
+        showToast('已清除 API Key，恢复使用内置解析引擎');
+      });
+
+      document.getElementById('btnTestApi').addEventListener('click', async () => {
+        const tempCfg = {
+          url: document.getElementById('apiUrl').value.trim() || DEFAULT_API.url,
+          model: document.getElementById('apiModel').value.trim() || DEFAULT_API.model,
+          key: document.getElementById('apiKey').value.trim()
+        };
+        if (!tempCfg.key) {
+          showToast('请先输入 API Key 再测试连接');
+          return;
+        }
+        saveApiConfig(tempCfg);
+        setLoading(true, '正在测试 API 连通性…');
+        try {
+          const res = await callLLM('只返回合法 JSON：{"ok":true}', 'ping');
+          showToast(res && res.ok ? 'API 连接成功！' : '已收到响应');
+        } catch (err) {
+          showToast(`连接失败：${err.message}`);
+        } finally {
+          setLoading(false);
+        }
+      });
+    }
+
+    function init() {
+      updateEngineBadge();
+      renderPromptDrawer();
+      bindEvents();
+      const restored = loadWorkspaceState();
+      if (restored && state.fork) {
+        goToStep(state.step || 1);
+      } else {
+        // 默认预填案例 1 方便评委开箱即用
+        const preset = PRESETS.case1;
+        state.presetId = preset.id;
+        state.fork = preset.fork;
+        state.risk = preset.risk;
+        state.voices = JSON.parse(JSON.stringify(preset.voices));
+        document.getElementById('caseSelect').value = 'case1';
+        goToStep(1);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
