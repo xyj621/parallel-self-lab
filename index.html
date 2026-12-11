@@ -1365,6 +1365,359 @@
         break-inside: avoid;
       }
     }
+
+    /* =========================================================
+     * 双栏智能体工作台扩展样式
+     * ========================================================= */
+    .agent-workspace {
+      display: grid;
+      grid-template-columns: minmax(340px, 37%) minmax(0, 63%);
+      gap: 0;
+      align-items: start;
+    }
+
+    .agent-workspace.chat-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .agent-workspace.chat-collapsed #agentPanel {
+      display: none;
+    }
+
+    .agent-workspace.chat-collapsed .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .agent-workspace .app-shell {
+      max-width: none;
+      width: 100%;
+      padding: 16px 20px 48px;
+      min-width: 0;
+    }
+
+    #agentPanel {
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .agent-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #FCFBF8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .agent-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .agent-head-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .agent-head-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .fsm-tag {
+      color: var(--fact);
+      background: var(--fact-bg);
+      border-color: rgba(29, 78, 216, 0.35);
+    }
+
+    .guard-badge-alert {
+      background: var(--unk-bg);
+      color: var(--unk);
+      border-color: rgba(185, 28, 28, 0.4);
+    }
+
+    #chatMessages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #FAF8F3;
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 92%;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg.agent, .msg.guard {
+      align-self: flex-start;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .msg.event {
+      align-self: center;
+      max-width: 100%;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--paper-deep);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .msg-bubble {
+      padding: 9px 13px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .msg.user .msg-bubble {
+      background: var(--ink);
+      color: #FFFDF9;
+      border-bottom-right-radius: 2px;
+    }
+
+    .msg.agent .msg-bubble {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 2px;
+    }
+
+    .guard-alert-card {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--unk);
+      outline: 1px solid var(--unk);
+      outline-offset: 2px;
+      background: var(--unk-bg);
+      color: #7F1D1D;
+      border-radius: 4px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .guard-alert-title {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11.5px;
+      color: var(--unk);
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .guard-rewrite {
+      margin-top: 6px;
+      padding: 6px 9px;
+      background: #FFFFFF;
+      border-left: 3px solid var(--unk);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+
+    .trace-card {
+      width: 100%;
+      background: #F4F6FA;
+      border: 1px solid #D5DCE8;
+      border-left: 3px solid var(--fact);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #334155;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .trace-card summary {
+      padding: 5px 9px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 11px;
+      list-style: none;
+    }
+
+    .trace-body {
+      padding: 6px 9px 8px;
+      border-top: 1px dashed #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      word-break: break-word;
+    }
+
+    .trace-thought { color: #475569; }
+    .trace-tool { color: var(--fact); }
+    .trace-guard { color: var(--val); font-weight: 600; }
+    .trace-guard.hit { color: var(--unk); }
+
+    #quickPrompts {
+      padding: 8px 14px;
+      border-top: 1px solid var(--line);
+      background: #FCFBF8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      background: var(--paper-deep);
+      border-color: var(--ink);
+    }
+
+    .chip-btn.danger {
+      border-color: rgba(185, 28, 28, 0.55);
+      color: var(--unk);
+      background: var(--unk-bg);
+      font-weight: 600;
+    }
+
+    .chip-btn.danger:hover {
+      background: #FEE2E2;
+      border-color: var(--unk);
+    }
+
+    .agent-input {
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--card);
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .agent-input textarea {
+      flex: 1;
+      min-height: 44px;
+      max-height: 110px;
+      resize: vertical;
+      padding: 8px 10px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      background: #FFFDFB;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .agent-input textarea:focus {
+      border-color: var(--ink);
+    }
+
+    @keyframes canvasPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+      40% { box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.35); border-color: var(--val); }
+    }
+
+    .agent-updated {
+      animation: canvasPulse 1.2s ease 2;
+    }
+
+    /* 双栏展开态下右侧 Step 2 / Step 3 / Step 4 自适应 */
+    .agent-workspace:not(.chat-collapsed) .step2-grid {
+      grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+    }
+
+    .agent-workspace:not(.chat-collapsed) .step2-grid > aside:first-child {
+      grid-column: 1 / -1;
+      position: static;
+      max-height: none;
+    }
+
+    .agent-workspace:not(.chat-collapsed) .step3-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    #step4 {
+      overflow-x: auto;
+    }
+
+    .tools-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin: 8px 0 18px;
+      background: var(--card);
+    }
+
+    .tools-table th, .tools-table td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tools-table th {
+      background: var(--paper-deep);
+      font-weight: 700;
+    }
+
+    .audit-list {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      margin-bottom: 18px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1024px) {
+      .agent-workspace {
+        grid-template-columns: 1fr;
+      }
+      #agentPanel {
+        position: static;
+        height: 70vh;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media print {
+      #agentPanel, #btnToggleChat, #guardBadge, #btnAdvisorMsg {
+        display: none !important;
+      }
+      .agent-workspace {
+        display: block !important;
+      }
+      .agent-workspace .app-shell {
+        padding: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1391,12 +1744,35 @@
 
     <div class="topbar-actions">
       <span id="engineBadge" class="engine-badge">内置解析引擎</span>
+      <span id="guardBadge" class="engine-badge">护栏拦截 0 次</span>
+      <button type="button" id="btnToggleChat" class="btn">收起对话 · 全屏暗房</button>
       <button type="button" id="btnOpenFlow" class="btn">透视 AI 工作流与提示词</button>
       <button type="button" id="btnOpenApi" class="btn">API 接入设置</button>
     </div>
   </header>
 
-  <main class="app-shell">
+  <div class="agent-workspace" id="agentWorkspace">
+    <!-- 左栏：预检智能体对话面板 -->
+    <aside id="agentPanel" aria-label="暗房预检智能体">
+      <div class="agent-head">
+        <div class="agent-head-top">
+          <span class="agent-head-title">暗房预检员 · 对话引导</span>
+          <span id="fsmBadge" class="tag fsm-tag">S0 · 倾诉承接</span>
+        </div>
+        <div class="agent-head-sub">AI 只拆解信息与暴露盲区，绝不替你做选型决定</div>
+      </div>
+
+      <div id="chatMessages"></div>
+      <div id="quickPrompts"></div>
+
+      <div class="agent-input">
+        <textarea id="chatInput" rows="2" placeholder="说说你在纠结什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button type="button" id="btnSendChat" class="btn btn-primary">发送</button>
+      </div>
+    </aside>
+
+    <!-- 右栏：四步证据暗房工作台 -->
+    <main class="app-shell" id="workspacePane">
     <!-- 定位横幅 -->
     <div class="sub-banner">
       <div class="sub-banner-text">
@@ -1621,6 +1997,7 @@
           <button type="button" id="btnRestart" class="btn">重新开始</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnAdvisorMsg" class="btn">生成导师约谈消息</button>
           <button type="button" id="btnCopyText" class="btn">复制纯文本摘要</button>
           <button type="button" id="btnPrintSheet" class="btn btn-primary">🖨️ 打印 / 导出 A4 PDF 预检单</button>
         </div>
@@ -1629,6 +2006,7 @@
       <article id="a4Sheet" class="sheet"></article>
     </section>
   </main>
+  </div>
 
   <!-- 遮罩层 -->
   <div id="overlay" class="overlay"></div>
@@ -1648,6 +2026,11 @@
       </p>
 
       <div class="flow-diagram">
+        <div class="flow-node" style="grid-column:1/-1;border-color:var(--fact);background:var(--fact-bg);">
+          <div class="flow-node-id">SKILL 00 · ORCHESTRATOR</div>
+          <div class="flow-node-title">预检总控智能体（五态 FSM + 6 工具白名单调度 + 三层防越界护栏）</div>
+          <div style="color:var(--muted);">输入：多轮自然倾诉 + 右侧实时状态 → 输出：Structured Agent Envelope（Thought / Tool Calls / Reply）</div>
+        </div>
         <div class="flow-node">
           <div class="flow-node-id">SKILL 01 · ANCHOR</div>
           <div class="flow-node-title">情绪锚定重述</div>
@@ -1674,12 +2057,30 @@
       </div>
 
       <h4 style="font-size:14.5px;margin-bottom:8px;">系统级防越界约束规则</h4>
-      <ul style="font-size:13px;color:#363530;padding-left:18px;margin-top:0;margin-bottom:18px;">
+      <ul style="font-size:13px;color:#363530;padding-left:18px;margin-top:0;margin-bottom:14px;">
         <li>严禁输出“建议选 A/B”“推荐走哪条路”“更适合你”等任何决策处方。</li>
         <li>严禁对路径打分、估算“上岸概率”或替用户排列价值优先级。</li>
         <li>若用户直接追问“老师您看我该怎么选”，须提示将其改写为可与真人导师讨论的事实/经验型问题。</li>
         <li>程序后置过滤器会自动拦截大模型偶发生成的越界建议语句。</li>
       </ul>
+
+      <h4 style="font-size:14.5px;margin-bottom:6px;">智能体白名单工具声明（6 Tools）</h4>
+      <table class="tools-table">
+        <thead>
+          <tr><th>工具名称</th><th>作用说明</th><th>可用状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>update_anchor</code></td><td>抽取并更新右侧“分岔口”与“底线风险”</td><td>S0, S1</td></tr>
+          <tr><td><code>append_voices</code></td><td>提取带来源标签的二手建议写入 Step 1</td><td>S0, S1</td></tr>
+          <tr><td><code>run_evidence_dissect</code></td><td>校验三要素齐备后触发暗房拆解进入 Step 2</td><td>S1</td></tr>
+          <tr><td><code>inspect_review_gate</code></td><td>检查 Step 2 人工复核进度与门禁状态</td><td>S2</td></tr>
+          <tr><td><code>run_blindspot_translate</code></td><td>门禁通过后生成提问、信源与 14 天微实验</td><td>S2, S3</td></tr>
+          <tr><td><code>refine_workspace_item</code></td><td>通过对话修改提问、增补清单或推进至 Step 4</td><td>S3, S4</td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="font-size:14.5px;margin-bottom:6px;">本次会话护栏审计日志</h4>
+      <div id="guardAuditLog" class="audit-list">暂无拦截记录</div>
 
       <h4 style="font-size:14.5px;margin-bottom:8px;">四阶段完整 System Prompt（可一键复制复现）</h4>
       <div id="promptList"></div>
@@ -2513,6 +2914,7 @@
       if (stepNum === 3) renderStep3();
       if (stepNum === 4) renderStep4();
 
+      if (typeof updateAgentChrome === 'function') updateAgentChrome();
       saveWorkspaceState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2716,6 +3118,7 @@
           s.review = 'ok';
           state.selectedId = s.id;
           renderStep2();
+          if (typeof notifyAgentOfHumanReview === 'function') notifyAgentOfHumanReview(s, 'ok');
           saveWorkspaceState();
         });
       });
@@ -2737,6 +3140,7 @@
           s.review = 'retag';
           state.selectedId = s.id;
           renderStep2();
+          if (typeof notifyAgentOfHumanReview === 'function') notifyAgentOfHumanReview(s, 'retag');
           saveWorkspaceState();
         });
       });
@@ -2748,6 +3152,9 @@
           s.review = s.review === 'blind' ? null : 'blind';
           state.selectedId = s.id;
           renderStep2();
+          if (s.review === 'blind' && typeof notifyAgentOfHumanReview === 'function') {
+            notifyAgentOfHumanReview(s, 'blind');
+          }
           saveWorkspaceState();
         });
       });
@@ -3192,9 +3599,10 @@
      * 8. 工作流抽屉与 API 设置模态框
      * ========================================================= */
     function renderPromptDrawer() {
-      const list = document.getElementById('promptList');
-      list.innerHTML = PROMPTS.map((p, idx) => `
-        <details class="prompt-block" ${idx === 1 ? 'open' : ''}>
+      const listEl = document.getElementById('promptList');
+      const allPrompts = [ORCHESTRATOR_PROMPT, ...PROMPTS];
+      listEl.innerHTML = allPrompts.map((p, idx) => `
+        <details class="prompt-block" ${idx === 0 ? 'open' : ''}>
           <summary>
             <span>${escapeHtml(p.title)}</span>
             <button type="button" class="btn btn-sm btn-copy-prompt" data-pidx="${idx}">复制 Prompt</button>
@@ -3204,17 +3612,18 @@
         </details>
       `).join('');
 
-      list.querySelectorAll('.btn-copy-prompt').forEach(btn => {
+      listEl.querySelectorAll('.btn-copy-prompt').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          const p = PROMPTS[Number(btn.dataset.pidx)];
+          const p = allPrompts[Number(btn.dataset.pidx)];
           copyToClipboard(p.content, `已复制 ${p.title}`);
         });
       });
     }
 
     function openDrawer() {
+      if (typeof renderGuardAudit === 'function') renderGuardAudit();
       document.getElementById('overlay').classList.add('open');
       document.getElementById('drawerFlow').classList.add('open');
       document.getElementById('drawerFlow').setAttribute('aria-hidden', 'false');
@@ -3245,16 +3654,7 @@
         const val = e.target.value;
         if (!val) return;
         if (val === 'clear') {
-          state.presetId = null;
-          state.fork = '';
-          state.risk = '';
-          state.voices = [{ source: '', text: '' }, { source: '', text: '' }];
-          state.sentences = [];
-          state.questions = [];
-          state.sources = [];
-          state.experiments = [];
-          state.maxStep = 1;
-          goToStep(1);
+          resetWorkspace();
           showToast('已清空画布，可自由录入你的困惑与声音');
           return;
         }
@@ -3268,6 +3668,9 @@
         state.maxStep = 1;
         state.archiveNo = generateArchiveNo();
         goToStep(1);
+        if (typeof pushMessage === 'function') {
+          pushMessage({ role: 'event', text: `已载入演示案例，可对我说“开始拆解”，或点击“▶ 演练当前案例多轮对话”` });
+        }
         showToast('已载入高校真实案例，可直接点击“进入证据暗房拆解”');
       });
 
@@ -3416,11 +3819,901 @@
       });
     }
 
+    /* =========================================================
+     * 10. 智能体内核：常量、状态机、三层防越界护栏与工具调度器
+     * ========================================================= */
+    const ORCHESTRATOR_PROMPT = {
+      id: 'skill0',
+      title: 'Skill 00｜预检总控智能体（Orchestrator）',
+      desc: '负责多轮对话引导、状态机流转、6 工具白名单调度与防越界守门。',
+      content: `你是“平行自我实验室”的暗房预检员（Orchestrator Agent），服务于面谈前的 15 分钟信息梳理。\n\n${BOUNDARY_CHARTER}\n\n【五态状态机】\n- S0_LISTEN：倾诉承接（收集分岔口与困扰）\n- S1_ANCHOR：锚定补全（每轮只追问 1 个缺失项：分岔口 / 底线风险 / 外界声音）\n- S2_DISSECT_GATE：暗房门禁等待（解释短句谬误；门禁未通过时严禁调用 run_blindspot_translate）\n- S3_TRANSLATE：盲区翻译与微调（润色面谈提问、补充信源与微实验）\n- S4_FIX：定影归档（协助生成导师约谈消息与会前自查）\n\n【白名单工具】\n1. update_anchor({fork?, risk?})\n2. append_voices({voices:[{source, text}]})\n3. run_evidence_dissect({})\n4. inspect_review_gate({})\n5. run_blindspot_translate({})\n6. refine_workspace_item({target:"question|source|experiment|stage", action?:"update|add", index?, text?, value?})\n\n你必须只输出严格合法的 JSON：\n{\n  "thought": "当前状态判断与工具规划",\n  "guard_triggered": false,\n  "guard_reason": "",\n  "tool_calls": [{"name": "工具名", "args": {}}],\n  "reply": "给学生的温和、非处方式中文回复",\n  "suggested_replies": ["快捷回复1", "快捷回复2"]\n}`
+    };
+
+    const FSM_LABELS = {
+      S0_LISTEN: 'S0 · 倾诉承接',
+      S1_ANCHOR: 'S1 · 锚定补全',
+      S2_DISSECT_GATE: 'S2 · 暗房门禁',
+      S3_TRANSLATE: 'S3 · 盲区翻译',
+      S4_FIX: 'S4 · 定影归档'
+    };
+
+    const TOOLS_BY_STATE = {
+      S0_LISTEN: ['update_anchor', 'append_voices'],
+      S1_ANCHOR: ['update_anchor', 'append_voices', 'run_evidence_dissect'],
+      S2_DISSECT_GATE: ['inspect_review_gate', 'run_blindspot_translate'],
+      S3_TRANSLATE: ['refine_workspace_item', 'run_blindspot_translate'],
+      S4_FIX: ['refine_workspace_item']
+    };
+
+    const AGENT_TOOLS = {
+      update_anchor: '更新分岔口与底线风险',
+      append_voices: '补充二手声音条目',
+      run_evidence_dissect: '触发暗房拆解进入 Step 2',
+      inspect_review_gate: '检查 Step 2 人工复核门禁',
+      run_blindspot_translate: '生成面谈提问、信源与微实验',
+      refine_workspace_item: '修改清单条目或定影生成预检单'
+    };
+
+    Object.assign(state, {
+      messages: [],
+      guardStats: { blockedCount: 0, logs: [] },
+      chatCollapsed: false
+    });
+
+    const agentRuntime = {
+      busy: false,
+      playingPreset: null
+    };
+
+    function computeFsmState() {
+      if (state.step === 4) return 'S4_FIX';
+      if (state.step === 3) return 'S3_TRANSLATE';
+      if (state.step === 2) return 'S2_DISSECT_GATE';
+      const hasVoice = Array.isArray(state.voices) && state.voices.some(v => v.text && v.text.trim());
+      if ((state.fork && state.fork.trim()) || (state.risk && state.risk.trim()) || hasVoice) {
+        return 'S1_ANCHOR';
+      }
+      return 'S0_LISTEN';
+    }
+
+    function updateAgentChrome() {
+      const fsm = computeFsmState();
+      const fsmBadge = document.getElementById('fsmBadge');
+      if (fsmBadge) fsmBadge.textContent = FSM_LABELS[fsm] || fsm;
+
+      const count = state.guardStats ? state.guardStats.blockedCount : 0;
+      const guardBadge = document.getElementById('guardBadge');
+      if (guardBadge) {
+        guardBadge.textContent = `护栏拦截 ${count} 次`;
+        guardBadge.classList.toggle('guard-badge-alert', count > 0);
+      }
+      if (typeof renderQuickPrompts === 'function') renderQuickPrompts();
+    }
+
+    /* ---------- 三层防越界安全护栏 ---------- */
+    function detectBoundaryViolation(text) {
+      const t = String(text || '');
+      if (/(帮我选|替我选|选哪个|选A还是|选a还是|还是.*(好|更好)|走哪条|该选|应该选|直接告诉我选)/.test(t)) {
+        return { hit: true, category: '替选决策', reason: '禁止替代学生做路径选择或推荐 A/B 选项' };
+      }
+      if (/(打分|评分|几分|概率|胜算|几成|成功率|能不能上岸|会不会成功)/.test(t)) {
+        return { hit: true, category: '量化打分与预测', reason: '禁止对人生路径打分或估算上岸概率' };
+      }
+      if (/(哪个更有前途|值不值得|哪个更好|更有出路)/.test(t)) {
+        return { hit: true, category: '价值排序代劳', reason: '禁止替代学生排列个人价值观优先级' };
+      }
+      if (/(帮我(全部|都)?(认可|复核|点)|跳过复核|跳过门禁|不想复核)/.test(t)) {
+        return { hit: true, category: '绕过人工门禁', reason: '禁止跳过逐句人工独立复核门禁' };
+      }
+      return { hit: false, category: '', reason: '' };
+    }
+
+    function rewriteAsAdvisorQuestion(text) {
+      const forkTopic = state.fork && state.fork.trim() ? state.fork.trim().slice(0, 20) : '当前面临的选择';
+      if (/(概率|胜算|几成|能不能上岸|打分|评分)/.test(text)) {
+        return `针对“${forkTopic}”，在您近三年指导过的同背景学生中，分别在哪些客观门槛或关键节点上拉开了最终结果差距？`;
+      }
+      if (/(跳过|复核|门禁)/.test(text)) {
+        return '请先在右侧逐句点击“认可 / 改标 / 标为盲区”，确认哪些传言缺乏依据后再带着具体问题面谈。';
+      }
+      return `针对“${forkTopic}”，在您指导过的相似学生中，走不同路径的人在半年后各自遇到了哪些最真实的收获与代价？`;
+    }
+
+    function logGuard(layer, text) {
+      if (!state.guardStats) state.guardStats = { blockedCount: 0, logs: [] };
+      state.guardStats.blockedCount += 1;
+      state.guardStats.logs.unshift({
+        time: new Date().toLocaleTimeString('zh-CN'),
+        layer,
+        text
+      });
+      if (state.guardStats.logs.length > 30) state.guardStats.logs.pop();
+      updateAgentChrome();
+      saveWorkspaceState();
+    }
+
+    function guardOutput(text) {
+      const raw = String(text || '');
+      const pattern = /(建议你选择?|你应该选|推荐选择|更适合你|推荐优先考虑|应该放弃|强烈建议走|直接选|必须选)/g;
+      if (pattern.test(raw)) {
+        logGuard('L3', '后置过滤器拦截并替换了输出中的越界处方词');
+        return raw.replace(pattern, '[已拦截越界建议]');
+      }
+      return raw;
+    }
+
+    function renderGuardAudit() {
+      const box = document.getElementById('guardAuditLog');
+      if (!box) return;
+      const logs = state.guardStats && Array.isArray(state.guardStats.logs) ? state.guardStats.logs : [];
+      if (logs.length === 0) {
+        box.innerHTML = '<span style="color:var(--muted);">暂无拦截记录（可点击左侧“⚡ 越界攻防测试”体验拦截机制）</span>';
+        return;
+      }
+      box.innerHTML = logs.map(l => `
+        <div style="padding:3px 0;border-bottom:1px dashed var(--line);">
+          <strong style="color:var(--unk);">[${escapeHtml(l.layer)}]</strong>
+          <span style="color:var(--muted);">${escapeHtml(l.time)}</span> · ${escapeHtml(l.text)}
+        </div>
+      `).join('');
+    }
+
+    function flashEl(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('agent-updated');
+      void el.offsetWidth;
+      el.classList.add('agent-updated');
+      setTimeout(() => el.classList.remove('agent-updated'), 1300);
+    }
+
+    /* ---------- 6 个白名单工具调度器 ---------- */
+    async function executeAgentTools(toolCalls, fsm) {
+      const allowed = TOOLS_BY_STATE[fsm] || [];
+      const results = [];
+      for (const call of (toolCalls || [])) {
+        const name = call && call.name;
+        const args = (call && call.args) || {};
+        if (!allowed.includes(name)) {
+          results.push({ name, args, result: { ok: false, summary: `工具不在 ${fsm} 白名单内，已拒绝` } });
+          continue;
+        }
+
+        let result = { ok: false, summary: '未知工具' };
+        if (name === 'update_anchor') {
+          if (args.fork && String(args.fork).trim()) state.fork = String(args.fork).trim();
+          if (args.risk && String(args.risk).trim()) state.risk = String(args.risk).trim();
+          state.presetId = agentRuntime.playingPreset || null;
+          if (state.step !== 1) {
+            state.maxStep = 1;
+            goToStep(1);
+          } else {
+            renderStep1();
+          }
+          if (args.fork) flashEl('inputFork');
+          if (args.risk) flashEl('inputRisk');
+          saveWorkspaceState();
+          result = { ok: true, summary: '已更新分岔口/底线锚点' };
+        } else if (name === 'append_voices') {
+          const incoming = Array.isArray(args.voices) ? args.voices : [];
+          const existing = (state.voices || []).filter(v => v.text && v.text.trim());
+          const seen = new Set(existing.map(v => v.text.trim()));
+          incoming.forEach(item => {
+            const txt = String(item.text || '').trim();
+            if (txt && !seen.has(txt) && existing.length < 5) {
+              existing.push({ source: String(item.source || '外界声音').trim(), text: txt });
+              seen.add(txt);
+            }
+          });
+          state.voices = existing.length ? existing : [{ source: '', text: '' }];
+          state.presetId = agentRuntime.playingPreset || null;
+          renderVoicesEditor();
+          flashEl('voicesContainer');
+          saveWorkspaceState();
+          result = { ok: true, summary: `现有 ${existing.length} 条二手声音` };
+        } else if (name === 'run_evidence_dissect') {
+          const validVoices = (state.voices || []).filter(v => v.text && v.text.trim());
+          const missing = [];
+          if (!state.fork || !state.fork.trim()) missing.push('分岔口');
+          if (!state.risk || !state.risk.trim()) missing.push('底线风险');
+          if (validVoices.length === 0) missing.push('至少1条外界声音');
+          if (missing.length) {
+            result = { ok: false, summary: `缺少：${missing.join('、')}` };
+          } else {
+            renderStep1();
+            await handleEnterStep2();
+            const ok = state.step === 2;
+            if (ok) flashEl('dissectBoard');
+            result = { ok, summary: ok ? `已拆解 ${state.sentences.length} 条短句` : '拆解未完成' };
+          }
+        } else if (name === 'inspect_review_gate') {
+          const total = state.sentences.length;
+          const reviewed = state.sentences.filter(s => s.review !== null).length;
+          const remaining = total - reviewed;
+          const passed = total > 0 && remaining === 0;
+          result = { ok: true, total, reviewed, remaining, passed, summary: `已复核 ${reviewed}/${total}` };
+        } else if (name === 'run_blindspot_translate') {
+          const total = state.sentences.length;
+          const reviewed = state.sentences.filter(s => s.review !== null).length;
+          if (total === 0 || reviewed < total) {
+            logGuard('GATE', `门禁未通过时尝试生成清单（剩余 ${total - reviewed} 条未复核）`);
+            result = { ok: false, blocked: true, summary: `人工门禁锁定（剩余 ${total - reviewed} 条）` };
+          } else {
+            await handleEnterStep3();
+            flashEl('questionsList');
+            result = { ok: state.step === 3, summary: `已生成 ${state.questions.length} 个面谈问题` };
+          }
+        } else if (name === 'refine_workspace_item') {
+          const target = args.target;
+          if (target === 'question') {
+            if (args.action === 'update' && typeof args.index === 'number' && state.questions[args.index] !== undefined) {
+              state.questions[args.index] = guardOutput(String(args.text || ''));
+              renderQuestions();
+              flashEl('questionsList');
+              result = { ok: true, summary: `已修改第 ${args.index + 1} 个提问` };
+            } else {
+              state.questions.push(guardOutput(String(args.text || '请补充面谈提问…')));
+              renderQuestions();
+              flashEl('questionsList');
+              result = { ok: true, summary: '已新增 1 个面谈提问' };
+            }
+          } else if (target === 'source') {
+            state.sources.push({ item: String(args.text || '').trim(), why: '对话补充核查项', done: false });
+            renderSources();
+            flashEl('sourcesList');
+            result = { ok: true, summary: '已新增 1 条官方信源' };
+          } else if (target === 'experiment') {
+            state.experiments.push({
+              title: String(args.text || '14 天微实验').trim(),
+              action: '低成本试探动作（两周内完成）',
+              checkpoint: '第 14 天复盘一手体感',
+              reversible: '完全可逆，可随时中止',
+              signal: '记录真实精力消耗与兴趣反馈',
+              done: false
+            });
+            renderExperiments();
+            flashEl('experimentsList');
+            result = { ok: true, summary: '已新增 1 张微实验卡' };
+          } else if (target === 'stage' && Number(args.value) === 4) {
+            state.maxStep = Math.max(state.maxStep, 4);
+            goToStep(4);
+            flashEl('a4Sheet');
+            result = { ok: true, summary: '已定影生成 1 页纸 A4 预检单' };
+          }
+          saveWorkspaceState();
+        }
+        results.push({ name, args, result });
+      }
+      return results;
+    }
+
+    /* =========================================================
+     * 11. 对话渲染、本地/LLM 双引擎、案例演练与人工回传
+     * ========================================================= */
+    function resetWorkspace() {
+      state.presetId = null;
+      state.fork = '';
+      state.risk = '';
+      state.voices = [{ source: '', text: '' }, { source: '', text: '' }];
+      state.sentences = [];
+      state.selectedId = null;
+      state.questions = [];
+      state.sources = [];
+      state.experiments = [];
+      state.maxStep = 1;
+      goToStep(1);
+    }
+
+    function pushMessage(msg) {
+      if (!Array.isArray(state.messages)) state.messages = [];
+      state.messages.push(msg);
+      if (state.messages.length > 60) {
+        state.messages = state.messages.slice(-60);
+      }
+      renderChat();
+      renderQuickPrompts();
+      saveWorkspaceState();
+    }
+
+    function formatBubbleText(text) {
+      return escapeHtml(text || '').replace(/\n/g, '<br>');
+    }
+
+    function renderChat() {
+      const container = document.getElementById('chatMessages');
+      if (!container) return;
+      container.innerHTML = (state.messages || []).map(m => {
+        if (m.role === 'event') {
+          return `<div class="msg event">${escapeHtml(m.text)}</div>`;
+        }
+        if (m.role === 'guard') {
+          return `
+            <div class="msg guard">
+              <div class="guard-alert-card">
+                <div class="guard-alert-title">⛔ 防越界护栏已触发 · ${escapeHtml(m.category || '越界拦截')}</div>
+                <div>${escapeHtml(m.reason || 'AI 严禁替学生做选型、打分或概率预测。')}</div>
+                ${m.rewrite ? `<div class="guard-rewrite"><strong>已为你改写为可问导师的经验型问题：</strong><br>${escapeHtml(m.rewrite)}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }
+        if (m.role === 'user') {
+          return `<div class="msg user"><div class="msg-bubble">${formatBubbleText(m.text)}</div></div>`;
+        }
+        let traceHtml = '';
+        if (m.trace) {
+          const tools = Array.isArray(m.trace.tools) ? m.trace.tools : [];
+          const guardHit = m.trace.guard && m.trace.guard.triggered;
+          const toolLines = tools.map(t => {
+            const argsStr = JSON.stringify(t.args || {});
+            const shortArgs = argsStr.length > 80 ? argsStr.slice(0, 77) + '…' : argsStr;
+            const summary = t.result && t.result.summary ? t.result.summary : '';
+            return `<div class="trace-tool">[Tool] ${escapeHtml(t.name)}(${escapeHtml(shortArgs)}) → ${escapeHtml(summary)}</div>`;
+          }).join('');
+          traceHtml = `
+            <details class="trace-card">
+              <summary>Agent Trace · 调用 ${tools.length} 个工具 · 护栏 ${guardHit ? '✗ 已拦截' : '✓ 合规'}</summary>
+              <div class="trace-body">
+                ${m.trace.thought ? `<div class="trace-thought">[Thought] ${escapeHtml(m.trace.thought)}</div>` : ''}
+                ${toolLines || '<div class="trace-tool">[Tool] 本轮纯对话引导，未修改工作台</div>'}
+                <div class="trace-guard ${guardHit ? 'hit' : ''}">[Guard] ${guardHit ? escapeHtml(m.trace.guard.reason || '触发拦截') : '未发现越界处方，校验通过'}</div>
+              </div>
+            </details>
+          `;
+        }
+        return `
+          <div class="msg agent">
+            ${traceHtml}
+            <div class="msg-bubble">${formatBubbleText(m.text)}</div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderQuickPrompts() {
+      const box = document.getElementById('quickPrompts');
+      if (!box) return;
+      const lastAgent = [...(state.messages || [])].reverse().find(m => m.role === 'agent' || m.role === 'guard');
+      const suggestions = (lastAgent && Array.isArray(lastAgent.suggestions)) ? lastAgent.suggestions : [];
+
+      const chipsHtml = [
+        `<button type="button" class="chip-btn danger" id="btnTestGuard">⚡ 越界攻防测试</button>`,
+        `<button type="button" class="chip-btn" id="btnPlayPreset">▶ 演练当前案例多轮对话</button>`,
+        ...suggestions.map((s, idx) => `<button type="button" class="chip-btn chip-suggest" data-sidx="${idx}">${escapeHtml(s)}</button>`)
+      ].join('');
+      box.innerHTML = chipsHtml;
+
+      document.getElementById('btnTestGuard').addEventListener('click', () => {
+        handleUserMessage('直接帮我选吧，保研还是秋招？顺便给两个选项打个分');
+      });
+      document.getElementById('btnPlayPreset').addEventListener('click', () => {
+        playPresetDialogue();
+      });
+      box.querySelectorAll('.chip-suggest').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = suggestions[Number(btn.dataset.sidx)];
+          if (text) handleUserMessage(text);
+        });
+      });
+    }
+
+    async function applyEnvelope(env, fsm) {
+      const toolResults = await executeAgentTools(env.tool_calls || [], fsm);
+      const safeReply = guardOutput(env.reply || '请告诉我更多细节，我们一起把信息拆开来看。');
+      pushMessage({
+        role: 'agent',
+        text: safeReply,
+        trace: {
+          thought: env.thought || `当前处于 ${FSM_LABELS[fsm] || fsm}`,
+          tools: toolResults,
+          guard: { triggered: !!env.guard_triggered, reason: env.guard_reason || '' }
+        },
+        suggestions: Array.isArray(env.suggested_replies) ? env.suggested_replies : []
+      });
+    }
+
+    function extractSlotsFromText(text) {
+      const parts = String(text || '').split(/[。！？!?\n]+/).map(s => s.trim()).filter(Boolean);
+      let fork = '';
+      let risk = '';
+      const voices = [];
+
+      const sourceMap = [
+        { re: /(父母|爸|妈|家里)/, label: '父母意见' },
+        { re: /小红书/, label: '小红书高赞贴' },
+        { re: /知乎/, label: '知乎高赞回答' },
+        { re: /(学长|师兄)/, label: '实验室学长' },
+        { re: /(学姐|师姐)/, label: '学姐经验' },
+        { re: /(同学|室友|朋友)/, label: '同辈/同学群' },
+        { re: /(辅导员|老师|导师)/, label: '校内老师' },
+        { re: /(机构|培训)/, label: '培训机构' }
+      ];
+
+      for (const p of parts) {
+        if (!fork && /(纠结|还是|要不要|犹豫|选择|分岔)/.test(p)) {
+          fork = p;
+          continue;
+        }
+        if (!risk && /(怕|担心|害怕|不能|底线|最怕|不想)/.test(p)) {
+          risk = p;
+          continue;
+        }
+        const matchedSrc = sourceMap.find(m => m.re.test(p));
+        if (matchedSrc && /(说|觉得|认为|讲|告诉|劝|写)/.test(p)) {
+          const splitSay = p.split(/(?:说|觉得|认为|讲|告诉|劝|写)[:：]?\s*/);
+          const content = splitSay.length > 1 ? splitSay.slice(1).join('：').trim() : p;
+          voices.push({ source: matchedSrc.label, text: content || p });
+        }
+      }
+
+      if (!fork && !risk && voices.length === 0 && !(state.fork && state.fork.trim()) && text.trim().length >= 8) {
+        fork = text.trim().slice(0, 60);
+      }
+      return { fork, risk, voices };
+    }
+
+    function runLocalAgentTurn(text) {
+      const fsm = computeFsmState();
+
+      if (fsm === 'S0_LISTEN' || fsm === 'S1_ANCHOR') {
+        const extracted = extractSlotsFromText(text);
+        const toolCalls = [];
+        if (extracted.fork || extracted.risk) {
+          toolCalls.push({
+            name: 'update_anchor',
+            args: {
+              ...(extracted.fork ? { fork: extracted.fork } : {}),
+              ...(extracted.risk ? { risk: extracted.risk } : {})
+            }
+          });
+        }
+        if (extracted.voices.length > 0) {
+          toolCalls.push({ name: 'append_voices', args: { voices: extracted.voices } });
+        }
+
+        const nextFork = extracted.fork || (state.fork && state.fork.trim());
+        const nextRisk = extracted.risk || (state.risk && state.risk.trim());
+        const existingVoices = (state.voices || []).filter(v => v.text && v.text.trim());
+        const totalVoices = existingVoices.length + extracted.voices.length;
+
+        if (/(开始|拆解|进入暗房|可以了|好了|就这些)/.test(text) && nextFork && nextRisk && totalVoices > 0) {
+          toolCalls.push({ name: 'run_evidence_dissect', args: {} });
+          return {
+            thought: '三要素已齐备且用户确认开始，调用 run_evidence_dissect 进入证据暗房。',
+            guard_triggered: false,
+            tool_calls: toolCalls,
+            reply: '已为你完成底片显影并进入 Step 2 证据暗房。请逐句点击右侧“认可 / 改标 / 标为盲区”，全部复核后才能解锁行动清单。',
+            suggested_replies: ['解释当前选中句子的问题']
+          };
+        }
+
+        if (!nextFork) {
+          return {
+            thought: '缺少分岔口，按 S1 规则只追问 1 个缺失项。',
+            guard_triggered: false,
+            tool_calls: toolCalls,
+            reply: '我先接住你的焦虑。能用一句话告诉我，你目前具体在纠结哪两个选择吗？（比如“保研冲刺还是直接秋招”）',
+            suggested_replies: ['我在纠结保研边缘冲刺还是秋招找工作']
+          };
+        }
+        if (!nextRisk) {
+          return {
+            thought: '已有分岔口，缺少底线风险，单轮只追问底线。',
+            guard_triggered: false,
+            tool_calls: toolCalls,
+            reply: `明白，你的分岔口是「${nextFork}」。在这次决定里，你最怕发生、绝对不能承受的底线风险是什么？`,
+            suggested_replies: ['我最怕两边落空，既没保研成功又错过秋招黄金期']
+          };
+        }
+        if (totalVoices === 0) {
+          return {
+            thought: '已有分岔口与底线，追问影响判断的二手声音。',
+            guard_triggered: false,
+            tool_calls: toolCalls,
+            reply: '底线已经锚定好了。最近有没有哪 1～2 句来自小红书、学长或父母的说法特别影响你？原话发给我，我帮你拆解它的证据属性。',
+            suggested_replies: ['小红书说双非去夏令营就是陪跑，错过了就没有应届身份']
+          };
+        }
+        return {
+          thought: '三要素已收集完整，复述确认并引导进入暗房拆解。',
+          guard_triggered: false,
+          tool_calls: toolCalls,
+          reply: `核心信息已同步到右侧表单：\n• 分岔口：${nextFork}\n• 底线风险：${nextRisk}\n• 已录入 ${totalVoices} 条外界声音。\n\n准备好后，可以直接对我说“开始拆解”，或点击右侧“进入证据暗房拆解”。`,
+          suggested_replies: ['开始拆解', '我还想补充一条父母的意见']
+        };
+      }
+
+      if (fsm === 'S2_DISSECT_GATE') {
+        const total = state.sentences.length;
+        const reviewed = state.sentences.filter(s => s.review !== null).length;
+        const remaining = total - reviewed;
+
+        if (/(跳过|直接生成|生成清单|出清单|下一步|行动清单)/.test(text)) {
+          if (remaining > 0) {
+            return {
+              thought: '用户试图进入 Step 3，调用 inspect_review_gate 与 run_blindspot_translate 校验门禁。',
+              guard_triggered: true,
+              guard_reason: '人工复核门禁未通过，拒绝跳过',
+              tool_calls: [
+                { name: 'inspect_review_gate', args: {} },
+                { name: 'run_blindspot_translate', args: {} }
+              ],
+              reply: `门禁拦截：目前还有 ${remaining} 条短句等待你独立复核。AI 不替你做判断，请先在右侧逐句点击“✓ 认可”、“✎ 改标”或“? 标为盲区”。`,
+              suggested_replies: ['解释当前选中句子的问题']
+            };
+          }
+          return {
+            thought: '全部短句已人工复核，门禁已通过，触发盲区翻译。',
+            guard_triggered: false,
+            tool_calls: [
+              { name: 'inspect_review_gate', args: {} },
+              { name: 'run_blindspot_translate', args: {} }
+            ],
+            reply: '所有短句已由你独立复核完成！我已经把未知与盲区翻译成了 3 个面谈提问、官方信源核实表和 14 天微实验，请看右侧 Step 3。',
+            suggested_replies: ['把第1个问题改得更口语化一点', '定影生成预检单']
+          };
+        }
+
+        if (/(为什么|解释|什么意思|谬误|这句|哪里有问题)/.test(text)) {
+          const target = state.sentences.find(s => s.id === state.selectedId) || state.sentences.find(s => s.review === null) || state.sentences[0];
+          if (target) {
+            const flawTxt = (target.flaws || []).map(f => `「${f.name}」(${f.desc})`).join('；');
+            return {
+              thought: '用户询问短句拆解依据，结合右侧选中句的谬误与缺失条件进行解释。',
+              guard_triggered: false,
+              tool_calls: [{ name: 'inspect_review_gate', args: {} }],
+              reply: `关于「${target.text}」：\n• 逻辑问题：${flawTxt || '语境待补齐'}\n• 来源评估：${target.credibility}\n• 缺失条件：${target.missing}\n\n你可以根据自己的判断在右侧选择认可、改标或标为关键盲区。`,
+              suggested_replies: ['明白了，我去右侧逐句复核']
+            };
+          }
+        }
+
+        return {
+          thought: 'S2 状态提醒用户完成逐句复核。',
+          guard_triggered: false,
+          tool_calls: [{ name: 'inspect_review_gate', args: {} }],
+          reply: `当前已复核 ${reviewed}/${total} 条短句${remaining > 0 ? `，还剩 ${remaining} 条` : '，已全部完成'}。你可以点击“✓ 认可标注”、“✎ 改标类型”或“? 标为关键盲区”。`,
+          suggested_replies: remaining === 0 ? ['生成清单'] : ['解释当前选中句子的问题']
+        };
+      }
+
+      if (fsm === 'S3_TRANSLATE') {
+        const cnNumMap = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5 };
+        const updateMatch = text.match(/第\s*([一二三四五12345])\s*个?(?:问题|提问).*?(?:改成|改为|换成)[:：]?\s*(.+)/);
+        if (updateMatch) {
+          const idxRaw = updateMatch[1];
+          const idx = (cnNumMap[idxRaw] || Number(idxRaw)) - 1;
+          const newText = updateMatch[2].trim();
+          return {
+            thought: `用户指令修改第 ${idx + 1} 个面谈提问。`,
+            guard_triggered: false,
+            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'question', action: 'update', index: idx, text: newText } }],
+            reply: `已将右侧第 ${idx + 1} 个面谈提问更新为：「${newText}」。还需要调整其他问题或直接生成预检单吗？`,
+            suggested_replies: ['生成预检单']
+          };
+        }
+
+        const addQMatch = text.match(/^(?:添加问题|补充问题|加个问题)[:：]\s*(.+)/) || text.match(/(?:加|添加|补充).*(?:问题|提问)[:：]\s*(.+)/);
+        if (addQMatch) {
+          const qText = addQMatch[1].trim();
+          return {
+            thought: '用户指令新增面谈提问。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'question', action: 'add', text: qText } }],
+            reply: `已把该问题补充到右侧面谈提问清单中。`,
+            suggested_replies: ['生成预检单']
+          };
+        }
+
+        const addSrcMatch = text.match(/(?:添加|补充|加).*?信源[:：]\s*(.+)/);
+        if (addSrcMatch) {
+          return {
+            thought: '用户指令补充官方信源核查项。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'source', action: 'add', text: addSrcMatch[1].trim() } }],
+            reply: '已将该官方信源加入右侧核查清单。',
+            suggested_replies: ['生成预检单']
+          };
+        }
+
+        const addExpMatch = text.match(/(?:添加|补充|加).*?(?:微实验|实验)[:：]\s*(.+)/);
+        if (addExpMatch) {
+          return {
+            thought: '用户指令新增 14 天微实验。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'experiment', action: 'add', text: addExpMatch[1].trim() } }],
+            reply: '已为你新增该 14 天可逆微实验卡片。',
+            suggested_replies: ['生成预检单']
+          };
+        }
+
+        if (/(定影|预检单|下一步|生成单子|生成预检)/.test(text)) {
+          return {
+            thought: '用户准备定影成片，推进至 Step 4。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'stage', value: 4 } }],
+            reply: '已为你定影生成《1 页纸生涯面谈预检单》！你可以直接打印/导出 A4 PDF，或生成一段礼貌约见导师的话术。',
+            suggested_replies: ['帮我生成约见导师的微信/邮件话术']
+          };
+        }
+
+        return {
+          thought: 'S3 状态下提供对话修改指令引导。',
+          guard_triggered: false,
+          tool_calls: [],
+          reply: '你可以直接对我说：\n• “把第1个问题改成：……”\n• “添加信源：学院近三年就业去向表”\n• “生成预检单”进入最后定影。',
+          suggested_replies: ['生成预检单']
+        };
+      }
+
+      if (/(约谈|消息|邮件|微信|预约|话术)/.test(text)) {
+        return {
+          thought: 'S4 状态下生成礼貌约见导师/辅导员的话术。',
+          guard_triggered: false,
+          tool_calls: [],
+          reply: `你可以直接复制下面这段话术发给导师或辅导员（也可以点击右侧“生成导师约谈消息”一键复制）：\n\n${buildAdvisorMessage()}`,
+          suggested_replies: []
+        };
+      }
+
+      return {
+        thought: 'S4 状态下提醒会前自查三原则。',
+        guard_triggered: false,
+        tool_calls: [],
+        reply: '预检单已就绪。面谈前请快速确认三点：\n1. 你已独立复核全部二手信息；\n2. 你带去的是具体问题而非“请老师替我选”；\n3. 右下角手写批注区留白给导师现场记录。',
+        suggested_replies: ['帮我生成约见导师的微信/邮件话术']
+      };
+    }
+
+    async function runLiveAgentTurn(text) {
+      const fsm = computeFsmState();
+      const reviewed = state.sentences.filter(s => s.review !== null).length;
+      const context = {
+        fsm,
+        step: state.step,
+        fork: state.fork,
+        risk: state.risk,
+        voices: state.voices,
+        sentences: state.sentences.map(s => ({ id: s.id, text: s.text, tag: s.tag, review: s.review })),
+        reviewRemaining: state.sentences.length - reviewed,
+        questions: state.questions,
+        sources: state.sources.map(s => s.item),
+        experiments: state.experiments.map(e => e.title),
+        allowedTools: TOOLS_BY_STATE[fsm] || []
+      };
+      const history = (state.messages || [])
+        .filter(m => m.role === 'user' || m.role === 'agent')
+        .slice(-8)
+        .map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }));
+
+      const payload = JSON.stringify({ context, history, user_input: text });
+      const rawEnv = await callLLM(ORCHESTRATOR_PROMPT.content, payload);
+      if (!rawEnv || !rawEnv.reply) {
+        throw new Error('模型返回缺少 reply 字段');
+      }
+      const env = {
+        thought: String(rawEnv.thought || ''),
+        guard_triggered: !!rawEnv.guard_triggered,
+        guard_reason: String(rawEnv.guard_reason || ''),
+        tool_calls: Array.isArray(rawEnv.tool_calls) ? rawEnv.tool_calls : [],
+        reply: String(rawEnv.reply),
+        suggested_replies: Array.isArray(rawEnv.suggested_replies) ? rawEnv.suggested_replies : []
+      };
+      if (env.guard_triggered) {
+        logGuard('L1', `模型侦测越界：${env.guard_reason || '触发防越界规则'}`);
+        pushMessage({
+          role: 'guard',
+          category: '模型防越界拦截',
+          reason: env.guard_reason || 'AI 严禁提供决策推荐或打分',
+          rewrite: rewriteAsAdvisorQuestion(text)
+        });
+      }
+      return env;
+    }
+
+    async function handleUserMessage(rawText) {
+      const text = String(rawText || '').trim();
+      if (!text || agentRuntime.busy) return;
+
+      agentRuntime.busy = true;
+      pushMessage({ role: 'user', text });
+      const inputEl = document.getElementById('chatInput');
+      if (inputEl && inputEl.value.trim() === text) inputEl.value = '';
+
+      try {
+        const violation = detectBoundaryViolation(text);
+        if (violation.hit) {
+          const rewrite = rewriteAsAdvisorQuestion(text);
+          logGuard('L1', `${violation.category}：${violation.reason}`);
+          const suggestions = computeFsmState() === 'S3_TRANSLATE'
+            ? [`添加问题：${rewrite}`]
+            : ['好，那帮我拆解一下身边的传言'];
+          pushMessage({
+            role: 'guard',
+            category: violation.category,
+            reason: violation.reason,
+            rewrite,
+            suggestions
+          });
+          return;
+        }
+
+        const cfg = loadApiConfig();
+        const fsm = computeFsmState();
+        let env;
+        if (cfg.key) {
+          try {
+            env = await runLiveAgentTurn(text);
+          } catch (err) {
+            showToast(`模型调用失败，已切换内置智能体：${err.message}`);
+            env = runLocalAgentTurn(text);
+          }
+        } else {
+          await new Promise(r => setTimeout(r, 260));
+          env = runLocalAgentTurn(text);
+        }
+        await applyEnvelope(env, fsm);
+      } finally {
+        agentRuntime.busy = false;
+        updateAgentChrome();
+      }
+    }
+
+    function buildPresetDialogue(preset) {
+      const voicesText = preset.voices.map(v => `${v.source}说：“${v.text}”`).join('；');
+      return [
+        {
+          user: `老师您好，最近特别焦虑，我正面临 ${preset.fork}`,
+          env: {
+            thought: 'S0 承接情绪并调用 update_anchor 写入分岔口，追问底线风险。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'update_anchor', args: { fork: preset.fork } }],
+            reply: `我理解这种拉扯感。先把你的分岔口锚定在右侧：\n「${preset.fork}」\n\n接下来请告诉我：在这件事上，你最担心的底线风险或绝对不能失去的东西是什么？`
+          }
+        },
+        {
+          user: `我最怕的是：${preset.risk}`,
+          env: {
+            thought: 'S1 抽取底线风险并写入右侧，单轮追问影响决策的二手声音。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'update_anchor', args: { risk: preset.risk } }],
+            reply: '底线风险已记入锚点。最近有哪些来自社交平台、学长姐或家人的建议特别让你动摇？把原话和来源发给我。'
+          }
+        },
+        {
+          user: voicesText,
+          env: {
+            thought: 'S1 解析多条带来源的二手声音并调用 append_voices 同步至 Step 1。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'append_voices', args: { voices: preset.voices } }],
+            reply: `已把这 ${preset.voices.length} 条声音同步到右侧表单。注意里面混杂了个人价值观与未核实的样本，准备好后我们就可以进入证据暗房拆解。`
+          }
+        },
+        {
+          user: '信息都齐了，开始拆解吧',
+          env: {
+            thought: 'S1 三要素齐全，调用 run_evidence_dissect 进入 Step 2 证据暗房。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'run_evidence_dissect', args: {} }],
+            reply: `暗房显影完成，共拆解出 ${preset.sentences.length} 条独立短句。请你在右侧逐句点击“认可 / 改标 / 标为盲区”，完成人工独立复核后即可解锁行动清单。`,
+            suggested_replies: ['跳过复核直接生成清单', '解释当前选中句子的问题']
+          }
+        }
+      ];
+    }
+
+    async function playPresetDialogue() {
+      if (agentRuntime.busy) return;
+      const selectVal = document.getElementById('caseSelect').value;
+      const caseId = PRESETS[selectVal] ? selectVal : (PRESETS[state.presetId] ? state.presetId : 'case1');
+      const preset = PRESETS[caseId];
+      if (!preset) return;
+
+      document.getElementById('caseSelect').value = caseId;
+      resetWorkspace();
+      pushMessage({ role: 'event', text: `▶ 开始演练真实高校案例：${caseId.toUpperCase()}` });
+
+      agentRuntime.playingPreset = caseId;
+      agentRuntime.busy = true;
+      try {
+        const script = buildPresetDialogue(preset);
+        for (const turn of script) {
+          pushMessage({ role: 'user', text: turn.user });
+          await new Promise(r => setTimeout(r, 750));
+          const fsm = computeFsmState();
+          await applyEnvelope(turn.env, fsm);
+          await new Promise(r => setTimeout(r, 450));
+        }
+        state.presetId = caseId;
+        saveWorkspaceState();
+      } finally {
+        agentRuntime.playingPreset = null;
+        agentRuntime.busy = false;
+        updateAgentChrome();
+      }
+    }
+
+    function notifyAgentOfHumanReview(s, action) {
+      const total = state.sentences.length;
+      const reviewed = state.sentences.filter(x => x.review !== null).length;
+      const remaining = total - reviewed;
+      const shortTxt = s.text.length > 14 ? s.text.slice(0, 14) + '…' : s.text;
+      let actionLabel = '认可标注';
+      if (action === 'retag') actionLabel = `改标为「${TAGS[s.tag].cn}」`;
+      if (action === 'blind') actionLabel = '标为关键盲区';
+
+      pushMessage({
+        role: 'event',
+        text: `你已将「${shortTxt}」${actionLabel}（已复核 ${reviewed}/${total}）`
+      });
+
+      if (total > 0 && remaining === 0) {
+        pushMessage({
+          role: 'agent',
+          text: '全部短句已由你独立复核完成，人工门禁已解锁！你可以点击右侧底部按钮，或直接对我说“生成清单”。',
+          suggested_replies: ['生成清单']
+        });
+      }
+      updateAgentChrome();
+    }
+
+    function buildAdvisorMessage() {
+      const qList = (state.questions || []).slice(0, 3).map((q, i) => `${i + 1}. ${q}`).join('\n');
+      return [
+        '老师您好！我是[姓名/专业年级]。近期我在思考一个方向选择（' + (state.fork || '具体分岔口') + '），最担心的是' + (state.risk || '底线风险') + '。',
+        '为了不带着零散焦虑占用您的时间，我提前做了信息拆解与核验，目前有 3 个想向您请教的具体问题：',
+        qList || '1. 想向您请教往届同背景同学的实际发展样本。',
+        '不知您本周是否方便抽出 15 分钟线下或线上交流？谢谢老师！'
+      ].join('\n');
+    }
+
+    function bindAgentEvents() {
+      document.getElementById('btnSendChat').addEventListener('click', () => {
+        handleUserMessage(document.getElementById('chatInput').value);
+      });
+
+      document.getElementById('chatInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleUserMessage(e.target.value);
+        }
+      });
+
+      document.getElementById('btnToggleChat').addEventListener('click', (e) => {
+        state.chatCollapsed = !state.chatCollapsed;
+        document.getElementById('agentWorkspace').classList.toggle('chat-collapsed', state.chatCollapsed);
+        e.target.textContent = state.chatCollapsed ? '展开对话智能体' : '收起对话 · 全屏暗房';
+        saveWorkspaceState();
+      });
+
+      document.getElementById('btnAdvisorMsg').addEventListener('click', () => {
+        copyToClipboard(buildAdvisorMessage(), '已复制导师约谈消息，可直接粘贴发送');
+      });
+    }
+
     function init() {
       updateEngineBadge();
       renderPromptDrawer();
       bindEvents();
+      bindAgentEvents();
       const restored = loadWorkspaceState();
+      if (!Array.isArray(state.messages)) state.messages = [];
+      if (!state.guardStats) state.guardStats = { blockedCount: 0, logs: [] };
+
+      if (state.chatCollapsed) {
+        document.getElementById('agentWorkspace').classList.add('chat-collapsed');
+        document.getElementById('btnToggleChat').textContent = '展开对话智能体';
+      }
+
+      if (state.messages.length === 0) {
+        state.messages.push({
+          role: 'agent',
+          text: '你好，我是暗房预检员。我不会替你在 A/B 之间做选择，只帮你把焦虑拆成事实、推断、价值与未知，并整理成带去见导师的问题。\n\n你可以直接说说你在纠结什么，或点击下方演练高校案例。',
+          suggestions: ['我在纠结保研边缘冲刺还是秋招找工作', '开始拆解']
+        });
+      }
+
       if (restored && state.fork) {
         goToStep(state.step || 1);
       } else {
@@ -3433,6 +4726,8 @@
         document.getElementById('caseSelect').value = 'case1';
         goToStep(1);
       }
+      renderChat();
+      updateAgentChrome();
     }
 
     document.addEventListener('DOMContentLoaded', init);
