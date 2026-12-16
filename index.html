@@ -6,28 +6,28 @@
   <title>平行自我实验室 3.0 —— 多视角生涯选择智能体工作台</title>
   <style>
     :root {
-      --paper: #F5F2EB;
-      --paper-deep: #ECE7DC;
+      --paper: #F7F8FA;
+      --paper-deep: #EEF0F4;
       --card: #FFFFFF;
-      --ink: #1C1C1A;
-      --muted: #6B675F;
-      --line: #DCD7CD;
-      --line-dark: #B9B2A5;
-      --fact: #1D4ED8;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --line: #E5E7EB;
+      --line-dark: #D1D5DB;
+      --fact: #2563EB;
       --fact-bg: #EFF6FF;
-      --inf: #B45309;
+      --inf: #D97706;
       --inf-bg: #FFFBEB;
-      --val: #15803D;
+      --val: #16A34A;
       --val-bg: #F0FDF4;
-      --unk: #B91C1C;
+      --unk: #DC2626;
       --unk-bg: #FEF2F2;
-      --darkroom: #262522;
+      --darkroom: #0F172A;
       --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", SimSun, Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --shadow-sm: 0 1px 2px rgba(28, 28, 26, 0.05);
-      --shadow-md: 0 6px 20px rgba(28, 28, 26, 0.08);
-      --radius: 6px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
     }
 
     *, *::before, *::after {
@@ -40,20 +40,28 @@
       color: var(--ink);
       font-family: var(--sans);
       font-size: 14px;
-      line-height: 1.65;
+      line-height: 1.6;
       background-color: var(--paper);
-      background-image:
-        radial-gradient(rgba(28, 28, 26, 0.035) 1px, transparent 0),
-        repeating-linear-gradient(0deg, rgba(28, 28, 26, 0.012) 0px, rgba(28, 28, 26, 0.012) 1px, transparent 1px, transparent 3px);
-      background-size: 16px 16px, 100% 3px;
+      background-image: none;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, h4, .serif {
-      font-family: var(--serif);
-      font-weight: 700;
-      letter-spacing: 0.02em;
+    h1, h2, h3, h4 {
+      font-family: var(--sans);
+      font-weight: 650;
+      letter-spacing: -0.015em;
       margin: 0;
+    }
+
+    .serif {
+      font-family: var(--sans);
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .sheet .serif, .sheet h1, .sheet h2, .sheet h3, .sheet .sheet-title, .sheet .sheet-sec-title {
+      font-family: var(--serif);
+      letter-spacing: 0.01em;
     }
 
     .mono {
@@ -2189,6 +2197,813 @@
       }
     }
 
+    /* =========================================================
+     * 3.0 现代极简白净风设计系统（Claude / Notion / Linear 风格）
+     * ========================================================= */
+    .topbar {
+      height: 56px;
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      flex-wrap: nowrap;
+      gap: 14px;
+    }
+
+    .brand {
+      flex-direction: row;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .brand-cn {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      gap: 8px;
+    }
+
+    .brand-ver {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+      letter-spacing: 0.03em;
+    }
+
+    .darkroom-dot {
+      width: 8px;
+      height: 8px;
+      background: #0F172A;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .topbar-center {
+      flex: 0 1 320px;
+      max-width: 340px;
+    }
+
+    .select-case {
+      padding: 6px 11px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 8px;
+      background: #F8FAFC;
+      font-size: 12.5px;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .select-case:hover, .select-case:focus {
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.25);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar-actions {
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .engine-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94A3B8;
+      transition: background 0.15s;
+    }
+
+    .engine-dot.live {
+      background: #16A34A;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 1px 1px rgba(15, 23, 42, 0.02);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #F8FAFC;
+      border-color: rgba(15, 23, 42, 0.2);
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: #F1F5F9;
+      border-color: transparent;
+    }
+
+    .btn-primary {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+      padding: 8px 16px;
+      font-weight: 500;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1E293B;
+      border-color: #1E293B;
+      color: #FFFFFF;
+      transform: translateY(-0.5px);
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    /* 双栏结构微调 */
+    .agent-workspace {
+      grid-template-columns: minmax(340px, 35%) minmax(0, 65%);
+    }
+
+    #agentPanel {
+      top: 56px;
+      height: calc(100vh - 56px);
+      background: #FFFFFF;
+      border-right: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .agent-workspace .app-shell {
+      padding: 20px 28px 56px;
+    }
+
+    .agent-workspace.chat-collapsed .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* 左侧对话顶栏极简 */
+    .agent-head {
+      padding: 12px 16px;
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      gap: 0;
+    }
+
+    .agent-head-title {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .agent-head-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fsm-tag {
+      border: none !important;
+      background: #F1F5F9 !important;
+      color: #475569 !important;
+      border-radius: 999px !important;
+      font-weight: 500 !important;
+      font-size: 11px !important;
+      padding: 2px 9px !important;
+    }
+
+    .guard-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #64748B;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .guard-pill.guard-badge-alert {
+      background: #FEF2F2;
+      color: #DC2626;
+      border-color: rgba(220, 38, 38, 0.22);
+      font-weight: 600;
+    }
+
+    /* 对话消息流极简柔化 */
+    #chatMessages {
+      background: #FFFFFF;
+      padding: 16px 16px 12px;
+      gap: 14px;
+    }
+
+    .msg.event {
+      background: #F8FAFC;
+      color: #64748B;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      font-size: 11.5px;
+      padding: 3px 11px;
+    }
+
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+
+    .msg.user .msg-bubble {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.agent .msg-bubble {
+      background: #F8FAFC;
+      color: var(--ink);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.agent.persona-reply .msg-bubble {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-left: 3px solid var(--p-color, #0F172A);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    .msg-speaker-tag {
+      border: none;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .guard-alert-card {
+      border: 1px solid rgba(220, 38, 38, 0.22);
+      outline: none;
+      border-radius: 12px;
+      background: #FFF8F8;
+      padding: 11px 13px;
+    }
+
+    .guard-rewrite {
+      border-radius: 8px;
+      border-left: 3px solid #DC2626;
+      background: #FFFFFF;
+      padding: 8px 10px;
+    }
+
+    .trace-card {
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-left: 2.5px solid #94A3B8;
+      border-radius: 9px;
+      color: #64748B;
+    }
+
+    .trace-card summary {
+      padding: 5px 10px;
+      font-weight: 500;
+    }
+
+    /* 底部一体化现代输入舱 */
+    .agent-composer {
+      padding: 8px 12px 12px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    #quickPrompts {
+      padding: 0;
+      border-top: none;
+      background: transparent;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 6px;
+    }
+
+    #quickPrompts::-webkit-scrollbar,
+    #personaChatBar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #FFFFFF;
+      color: #475569;
+    }
+
+    .chip-btn:hover {
+      background: #F1F5F9;
+      border-color: rgba(15, 23, 42, 0.2);
+      color: var(--ink);
+    }
+
+    .chip-btn.danger {
+      border-color: rgba(220, 38, 38, 0.25);
+      background: #FEF2F2;
+      color: #DC2626;
+      font-weight: 500;
+    }
+
+    #personaChatBar {
+      padding: 0;
+      border-top: none;
+      background: transparent;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 5px;
+    }
+
+    .persona-bar-label {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: #94A3B8;
+    }
+
+    .persona-chat-chip {
+      flex-shrink: 0;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: #F8FAFC;
+      color: #475569;
+    }
+
+    .persona-chat-chip:hover {
+      background: #EEF2F6;
+      color: var(--ink);
+    }
+
+    .persona-chat-chip.active {
+      background: var(--p-color, #0F172A);
+      border-color: var(--p-color, #0F172A);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .agent-input {
+      padding: 6px 6px 6px 12px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 12px;
+      background: #FFFFFF;
+      align-items: flex-end;
+      gap: 6px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .agent-input:focus-within {
+      border-color: rgba(15, 23, 42, 0.36);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .agent-input textarea {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      min-height: 36px;
+      max-height: 96px;
+      resize: none;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .agent-input textarea:focus {
+      border-color: transparent;
+    }
+
+    #btnSendChat {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    /* 极简纤细 5 步横向进度条 */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: #EEF0F4;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      box-shadow: none;
+      min-width: 0;
+    }
+
+    .step-item.unlocked:hover {
+      background: rgba(255, 255, 255, 0.6);
+      border-color: transparent;
+    }
+
+    .step-item.active {
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.06);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .step-item.locked {
+      opacity: 0.45;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      border-width: 1px;
+      border-color: #CBD5E1;
+      color: #64748B;
+      background: #FFFFFF;
+    }
+
+    .step-item.active .step-num {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .step-item.done .step-num {
+      background: #16A34A;
+      border-color: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .step-title {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .step-item.active .step-title {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* 通用卡片去噪点与圆角升级 */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 16px rgba(15, 23, 42, 0.02);
+      padding: 22px 24px;
+    }
+
+    .card-title {
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    /* Step 1 居中极简表单 */
+    .step1-clean {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .step1-lead {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .input-text, .textarea-text {
+      padding: 10px 13px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 10px;
+      background: #F8FAFC;
+      font-size: 13.5px;
+      transition: all 0.15s ease;
+    }
+
+    .input-text:focus, .textarea-text:focus {
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.35);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .voice-row {
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      margin-bottom: 10px;
+    }
+
+    .voice-idx {
+      background: #E2E8F0;
+      color: #475569;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .step-footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      margin-top: 22px;
+      padding-top: 16px;
+    }
+
+    /* Step 2 证据暗房柔化 */
+    .voice-group {
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+      overflow: hidden;
+    }
+
+    .voice-group-header {
+      background: #F8FAFC;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .sentence-card {
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 10px;
+    }
+
+    .sentence-card.selected {
+      border-color: #0F172A;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .lock-bar {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Step 3 多维棱镜：彻底去“框套框”，杂志级通透排版 */
+    .prism-toolbar {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .persona-toggle-chip {
+      padding: 5px 11px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #FFFFFF;
+      color: #64748B;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .persona-toggle-chip.active {
+      background: var(--chip-bg, #EFF6FF);
+      border-color: transparent;
+      color: var(--chip-color, #2563EB);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+      font-weight: 600;
+    }
+
+    .custom-persona-form {
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 10px;
+    }
+
+    .prism-summary {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-left: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prism-summary-cols {
+      gap: 12px;
+    }
+
+    .prism-summary-box {
+      background: #F8FAFC;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .prism-summary-box h4 {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .prism-grid {
+      gap: 14px;
+    }
+
+    .persona-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-top: 3px solid var(--p-color, #0F172A);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      gap: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .persona-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .persona-card.adopted {
+      border-color: rgba(22, 163, 74, 0.45);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.12);
+      background: #FFFFFF;
+    }
+
+    .persona-code {
+      border: none;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 10px;
+    }
+
+    .persona-name {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .stance-stamp {
+      border: none;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .persona-advice {
+      background: transparent;
+      border-left: none;
+      padding: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #1E293B;
+    }
+
+    .persona-tradeoff {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      font-size: 12.5px;
+    }
+
+    .tradeoff-box {
+      padding: 0;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: #475569;
+    }
+
+    .tradeoff-label {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-bottom: 0;
+    }
+
+    .tradeoff-label.premise {
+      background: #EFF6FF;
+      color: #2563EB;
+    }
+
+    .tradeoff-label.cost {
+      background: #FEF2F2;
+      color: #DC2626;
+    }
+
+    .persona-reminder {
+      background: transparent;
+      border: none;
+      border-left: 2px solid #CBD5E1;
+      border-radius: 0;
+      padding: 2px 0 2px 10px;
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.55;
+    }
+
+    .persona-actions {
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      padding-top: 10px;
+    }
+
+    .btn-adopt, .btn-ask-persona {
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+
+    /* Step 4 行动蓝图清爽化 */
+    .blind-summary, .adopted-banner {
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .adopted-banner {
+      background: #F0FDF4;
+      border-color: rgba(22, 163, 74, 0.22);
+      border-left: 1px solid rgba(22, 163, 74, 0.22);
+    }
+
+    .q-item, .check-item, .exp-card {
+      border-radius: 10px;
+      border-color: rgba(15, 23, 42, 0.08);
+      background: #F8FAFC;
+    }
+
+    /* 抽屉与弹窗圆角现代化 */
+    .drawer {
+      background: #FFFFFF;
+      border-left: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .modal {
+      border-radius: 16px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+    }
+
+    .tag {
+      border-width: 1px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      .topbar {
+        height: auto;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+      }
+      .stepper {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .step-item {
+        flex: 0 0 auto;
+      }
+    }
+
     @media print {
       #agentPanel, #btnToggleChat, #guardBadge, #btnAdvisorMsg {
         display: none !important;
@@ -2206,17 +3021,16 @@
   <!-- 顶部导航栏 -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-en">PARALLEL SELF LAB 3.0</div>
       <div class="brand-cn">
         <span class="darkroom-dot" aria-hidden="true"></span>
-        <span>平行自我实验室 3.0 · 多视角生涯选择智能体</span>
+        <span>平行自我实验室</span>
       </div>
+      <span class="brand-ver">3.0</span>
     </div>
 
     <div class="topbar-center">
-      <label for="caseSelect">场景快速切换</label>
-      <select id="caseSelect" class="select-case">
-        <option value="">选择高校真实演示案例…</option>
+      <select id="caseSelect" class="select-case" aria-label="场景快速切换">
+        <option value="">切换演示案例…</option>
         <option value="case1">案例 1：保研边缘 vs 跨方向实习求职</option>
         <option value="case2">案例 2：大二工科专业分流与进科研实验室</option>
         <option value="case3">案例 3：考研二战 vs 先入职中小厂积累经验</option>
@@ -2225,11 +3039,12 @@
     </div>
 
     <div class="topbar-actions">
-      <span id="engineBadge" class="engine-badge">内置解析引擎</span>
-      <span id="guardBadge" class="engine-badge">多视角碰撞 0 次</span>
-      <button type="button" id="btnToggleChat" class="btn">收起对话 · 全屏工作台</button>
-      <button type="button" id="btnOpenFlow" class="btn">透视 AI 工作流与提示词</button>
-      <button type="button" id="btnOpenApi" class="btn">API 接入设置</button>
+      <button type="button" id="btnToggleChat" class="btn btn-ghost">全屏工作台</button>
+      <button type="button" id="btnOpenFlow" class="btn btn-ghost">工作流</button>
+      <button type="button" id="btnOpenApi" class="btn">
+        <span id="engineDot" class="engine-dot" aria-hidden="true"></span>
+        <span id="engineBadge">内置引擎</span>
+      </button>
     </div>
   </header>
 
@@ -2238,134 +3053,96 @@
     <aside id="agentPanel" aria-label="多视角选择智能体">
       <div class="agent-head">
         <div class="agent-head-top">
-          <span class="agent-head-title">暗房主控 · 多视角选择智能体</span>
-          <span id="fsmBadge" class="tag fsm-tag">S0 · 倾诉承接</span>
+          <span class="agent-head-title">多视角智能体</span>
+          <div class="agent-head-badges">
+            <span id="guardBadge" class="guard-pill">多视角碰撞 0 次</span>
+            <span id="fsmBadge" class="tag fsm-tag">S0 · 倾诉承接</span>
+          </div>
         </div>
-        <div class="agent-head-sub">主控统筹 5 步流转，可随时 @任意身份视角 单独追问建议与代价</div>
       </div>
 
       <div id="chatMessages"></div>
-      <div id="quickPrompts"></div>
-      <div id="personaChatBar" aria-label="切换对话身份视角"></div>
 
-      <div class="agent-input">
-        <textarea id="chatInput" rows="2" placeholder="说说你在纠结什么，或输入 @导师 / @HR 向指定身份追问…（Enter 发送）"></textarea>
-        <button type="button" id="btnSendChat" class="btn btn-primary">发送</button>
+      <div class="agent-composer">
+        <div id="quickPrompts"></div>
+        <div id="personaChatBar" aria-label="切换对话身份视角"></div>
+        <div class="agent-input">
+          <textarea id="chatInput" rows="1" placeholder="说说你的纠结，或 @导师 / @HR 追问…"></textarea>
+          <button type="button" id="btnSendChat" class="btn btn-primary">发送</button>
+        </div>
       </div>
     </aside>
 
     <!-- 右栏：五步多视角选择工作台 -->
     <main class="app-shell" id="workspacePane">
-    <!-- 定位横幅 -->
-    <div class="sub-banner">
-      <div class="sub-banner-text">
-        <strong>多视角生涯选择智能体工作台</strong>：先用证据暗房剥离二手传言，再召唤多重身份顾问团碰撞方案、亮明前提与代价，输出 1 页纸决策与面谈预检单。
-      </div>
-      <span class="stamp stamp-flat">多维视角碰撞 · 严防单一答案盲从</span>
-    </div>
-
-    <!-- 五步导航条 -->
+    <!-- 极简五步导航条 -->
     <nav id="stepper" class="stepper" aria-label="多视角选择流水线">
       <button type="button" class="step-item active unlocked" data-step="1">
         <span class="step-num">1</span>
-        <span class="step-meta">
-          <div class="step-kicker">Step 1 · 显影入场</div>
-          <div class="step-title">困惑与二手声音</div>
-        </span>
+        <span class="step-title">困惑录入</span>
       </button>
       <button type="button" class="step-item locked" data-step="2">
         <span class="step-num">2</span>
-        <span class="step-meta">
-          <div class="step-kicker">Step 2 · 证据暗房</div>
-          <div class="step-title">三联屏信息祛魅</div>
-        </span>
+        <span class="step-title">证据暗房</span>
       </button>
       <button type="button" class="step-item locked" data-step="3">
         <span class="step-num">3</span>
-        <span class="step-meta">
-          <div class="step-kicker">Step 3 · 多维棱镜</div>
-          <div class="step-title">多重身份顾问团</div>
-        </span>
+        <span class="step-title">多维棱镜</span>
       </button>
       <button type="button" class="step-item locked" data-step="4">
         <span class="step-num">4</span>
-        <span class="step-meta">
-          <div class="step-kicker">Step 4 · 行动蓝图</div>
-          <div class="step-title">提问、信源与实验</div>
-        </span>
+        <span class="step-title">行动蓝图</span>
       </button>
       <button type="button" class="step-item locked" data-step="5">
         <span class="step-num">5</span>
-        <span class="step-meta">
-          <div class="step-kicker">Step 5 · 定影成片</div>
-          <div class="step-title">1 页纸决策预检单</div>
-        </span>
+        <span class="step-title">定影成片</span>
       </button>
     </nav>
 
     <!-- STEP 1: 入场显影 -->
     <section id="step1" class="step-panel active">
-      <div class="step1-grid">
-        <aside class="card">
-          <div class="card-title">
-            <span>暗房操作指南</span>
-            <span class="stamp">待导师面谈批注</span>
-          </div>
-          <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">
-            很多生涯焦虑并非源于“无路可走”，而是把<strong>未核实的传言、他人的价值观和单一幸存者样本</strong>混成了“客观事实”。
-          </p>
-          <ol class="guide-list">
-            <li><strong>先锚定分岔口与底线</strong>：明确你不能承受的真实风险，防止讨论被网络情绪带偏。</li>
-            <li><strong>证据暗房去伪存真</strong>：拆解二手传言中的事实、推断、价值立场与未知盲区。</li>
-            <li><strong>多维棱镜碰撞建议</strong>：召唤导师、HR、学长、父母、3 年后平行自己、风控师及自定义身份，亮明各自方案的前提与代价。</li>
-          </ol>
-          <div style="padding:10px 12px;background:var(--paper);border-radius:4px;font-size:12.5px;color:var(--muted);">
-            提示：可直接点击顶部<strong>“场景快速切换”</strong>一键载入高校典型案例体验完整流程。
-          </div>
-        </aside>
+      <div class="card step1-clean">
+        <div class="card-title">
+          <span>明确你的选择分岔口</span>
+        </div>
+        <p class="step1-lead">先写下分岔口、底线风险和影响你的外界声音，后续将自动拆解传言并召唤多重身份顾问团碰撞建议。</p>
 
-        <div class="card">
-          <div class="card-title">
-            <span>Step 1｜困惑锚定与“二手声音”录入</span>
-          </div>
+        <div class="form-group">
+          <label class="form-label" for="inputFork">
+            <span>当前面临的具体分岔口</span>
+            <span class="form-hint">写清前提条件与可选路径</span>
+          </label>
+          <input id="inputFork" type="text" class="input-text" placeholder="例：保研边缘（排名前18%），纠结全力冲刺夏令营还是直接秋招找跨方向岗位" />
+        </div>
 
-          <div class="form-group">
-            <label class="form-label" for="inputFork">
-              <span>1. 当前面临的具体分岔口</span>
-              <span class="form-hint">尽量写清前提条件与可选路径</span>
-            </label>
-            <input id="inputFork" type="text" class="input-text" placeholder="例：保研边缘（排名前18%），纠结全力冲刺夏令营还是直接秋招找跨方向岗位" />
-          </div>
+        <div class="form-group">
+          <label class="form-label" for="inputRisk">
+            <span>最担心的底线风险</span>
+            <span class="form-hint">不可妥协的保护边界</span>
+          </label>
+          <input id="inputRisk" type="text" class="input-text" placeholder="例：怕两边都没保底，最后既没上岸又错过秋招黄金期" />
+        </div>
 
-          <div class="form-group">
-            <label class="form-label" for="inputRisk">
-              <span>2. 最担心的底线风险 / 不能失去的东西</span>
-              <span class="form-hint">面谈时的核心保护边界</span>
-            </label>
-            <input id="inputRisk" type="text" class="input-text" placeholder="例：怕两边都没保底，最后既没上岸又错过秋招黄金期" />
+        <div class="form-group">
+          <div class="form-label">
+            <span>最近影响你的外界建议 / 传言</span>
+            <button type="button" id="btnAddVoice" class="btn btn-sm">+ 添加一条</button>
           </div>
+          <div id="voicesContainer"></div>
+          <datalist id="sourcePresets">
+            <option value="小红书高赞贴"></option>
+            <option value="知乎高赞回答"></option>
+            <option value="实验室学长"></option>
+            <option value="父母意见"></option>
+            <option value="同辈/同学群"></option>
+            <option value="辅导员年级大会"></option>
+            <option value="考研/求职机构老师"></option>
+          </datalist>
+        </div>
 
-          <div class="form-group">
-            <div class="form-label">
-              <span>3. 最近影响你的外界建议 / 传言（建议 2~3 条）</span>
-              <button type="button" id="btnAddVoice" class="btn btn-sm">+ 添加一条声音</button>
-            </div>
-            <div id="voicesContainer"></div>
-            <datalist id="sourcePresets">
-              <option value="小红书高赞贴"></option>
-              <option value="知乎高赞回答"></option>
-              <option value="实验室学长"></option>
-              <option value="父母意见"></option>
-              <option value="同辈/同学群"></option>
-              <option value="辅导员年级大会"></option>
-              <option value="考研/求职机构老师"></option>
-            </datalist>
-          </div>
-
-          <div class="step-footer">
-            <span class="form-hint">已填写完毕后，进入暗房进行逐句证据拆解与人工复核</span>
-            <button type="button" id="btnToStep2" class="btn btn-primary">进入证据暗房拆解 →</button>
-          </div>
+        <div class="step-footer">
+          <span class="form-hint">也可直接在左侧对话中倾诉，智能体会自动同步填写</span>
+          <button type="button" id="btnToStep2" class="btn btn-primary">进入证据暗房 →</button>
         </div>
       </div>
     </section>
@@ -2436,13 +3213,13 @@
       <div class="prism-toolbar">
         <div class="prism-toolbar-head">
           <div>
-            <strong class="serif" style="font-size:16px;">Step 3｜多维棱镜 · 多重身份视角顾问团</strong>
-            <div class="form-hint">勾选不同身份展开多角度方案碰撞，支持无限新增自定义身份，点击“采纳”或“向TA追问”联动决策</div>
+            <strong style="font-size:15.5px;font-weight:650;">多重身份视角顾问团</strong>
+            <span class="form-hint" style="margin-left:8px;">勾选身份或自由新增自定义视角，采纳心仪方案或直接追问</span>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="btnSelectAllPersonas" class="btn btn-sm">全选全部视角</button>
-            <button type="button" id="btnToggleCustomPersona" class="btn btn-sm">+ 新增自定义身份</button>
-            <button type="button" id="btnRegeneratePrism" class="btn btn-sm btn-primary">↻ 刷新多视角建议</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="btnSelectAllPersonas" class="btn btn-sm">全选视角</button>
+            <button type="button" id="btnToggleCustomPersona" class="btn btn-sm">+ 自定义身份</button>
+            <button type="button" id="btnRegeneratePrism" class="btn btn-sm btn-primary">↻ 刷新建议</button>
           </div>
         </div>
 
@@ -3665,12 +4442,13 @@
     function updateEngineBadge() {
       const cfg = loadApiConfig();
       const badge = document.getElementById('engineBadge');
+      const dot = document.getElementById('engineDot');
       if (cfg.key) {
-        badge.classList.add('live');
-        badge.textContent = `已接入 ${cfg.model || 'LLM'}`;
+        if (badge) badge.textContent = cfg.model || 'API 已连';
+        if (dot) dot.classList.add('live');
       } else {
-        badge.classList.remove('live');
-        badge.textContent = '内置解析引擎';
+        if (badge) badge.textContent = 'API · 内置';
+        if (dot) dot.classList.remove('live');
       }
     }
 
@@ -4357,43 +5135,32 @@
         });
       }
 
-      // 2. 共识与核心分歧总览
+      // 2. 共识与核心分歧总览（去冗余堆叠，双列清晰呈现）
       const summaryEl = document.getElementById('prismSummary');
       if (summaryEl) {
         const summary = state.prismSummary && state.prismSummary.consensus
           ? state.prismSummary
           : generateLocalPrismSummary(activePersonas, state.fork, state.risk);
-        const stancePills = activePersonas.map(p => {
-          const card = state.personaCards && state.personaCards[p.id];
-          const stanceText = card ? card.stance.replace(/^(倾向：|红队唱反调：|自定义视角：)/, '') : '待生成';
-          return `
-            <span class="stance-pill" style="border-color:${p.color};">
-              <strong style="color:${p.color};">${escapeHtml(p.short)}</strong>
-              <span>${escapeHtml(stanceText)}</span>
-            </span>
-          `;
-        }).join('');
 
         summaryEl.innerHTML = `
           <div class="prism-summary-head">
-            <strong class="serif" style="font-size:15px;">多方视角碰撞总览（当前启用 ${activePersonas.length} 个身份）</strong>
-            <span class="tag ${adoptedIds.length ? 'tag-value' : 'tag-fact'}">已采纳 ${adoptedIds.length} 条建议进入我的方案</span>
+            <strong style="font-size:14px;font-weight:600;">多方视角总览（已启用 ${activePersonas.length} 个身份）</strong>
+            <span class="tag ${adoptedIds.length ? 'tag-value' : 'tag-fact'}">已采纳 ${adoptedIds.length} 条建议</span>
           </div>
-          <div class="stance-strip">${stancePills}</div>
           <div class="prism-summary-cols">
             <div class="prism-summary-box">
-              <h4 style="color:var(--val);">✓ 多方共同底线 / 共识</h4>
+              <h4 style="color:var(--val);">✓ 多方共识</h4>
               <div>${escapeHtml(summary.consensus)}</div>
             </div>
             <div class="prism-summary-box">
-              <h4 style="color:var(--unk);">⚡ 核心分歧与取舍张力</h4>
+              <h4 style="color:var(--unk);">⚡ 核心分歧</h4>
               <div>${escapeHtml(summary.divergence)}</div>
             </div>
           </div>
         `;
       }
 
-      // 3. 结构化建议卡网格
+      // 3. 结构化建议卡网格（去框减负排版）
       const grid = document.getElementById('prismGrid');
       if (grid) {
         grid.innerHTML = activePersonas.map(p => {
@@ -4412,31 +5179,27 @@
                 <span class="stance-stamp">${escapeHtml(card.stance)}</span>
               </div>
 
-              <div class="persona-advice">
-                <strong>核心建议方案：</strong>${escapeHtml(card.advice)}
-              </div>
+              <div class="persona-advice">${escapeHtml(card.advice)}</div>
 
               <div class="persona-tradeoff">
                 <div class="tradeoff-box">
-                  <div class="tradeoff-label premise">成立前提</div>
-                  <div>${escapeHtml(card.premise)}</div>
+                  <span class="tradeoff-label premise">前提</span>
+                  <span>${escapeHtml(card.premise)}</span>
                 </div>
                 <div class="tradeoff-box">
-                  <div class="tradeoff-label cost">隐藏代价 / 风险</div>
-                  <div>${escapeHtml(card.cost)}</div>
+                  <span class="tradeoff-label cost">代价</span>
+                  <span>${escapeHtml(card.cost)}</span>
                 </div>
               </div>
 
-              <div class="persona-reminder">
-                <strong>关键提醒：</strong>${escapeHtml(card.reminder)}
-              </div>
+              <div class="persona-reminder">${escapeHtml(card.reminder)}</div>
 
               <div class="persona-actions">
                 <button type="button" class="btn btn-sm btn-adopt ${isAdopted ? 'active' : ''}" data-adopt-pid="${escapeHtml(p.id)}">
-                  ${isAdopted ? '✓ 已采纳进方案' : '⭐ 采纳进我的方案'}
+                  ${isAdopted ? '✓ 已采纳' : '⭐ 采纳建议'}
                 </button>
                 <button type="button" class="btn btn-sm btn-ask-persona" data-ask-pid="${escapeHtml(p.id)}">
-                  💬 向TA追问
+                  💬 追问
                 </button>
               </div>
             </article>
@@ -5471,10 +6234,10 @@
       const inputEl = document.getElementById('chatInput');
       if (inputEl) {
         if (cur === 'orchestrator') {
-          inputEl.placeholder = '说说你在纠结什么，或输入 @导师 / @HR 向指定身份追问…（Enter 发送）';
+          inputEl.placeholder = '说说你的纠结，或 @导师 / @HR 追问…';
         } else {
           const p = getPersonaById(cur);
-          inputEl.placeholder = `正在向【${p ? p.name : cur}】单独追问…（Enter 发送，点“主控协调者”切回）`;
+          inputEl.placeholder = `向【${p ? p.short : cur}】单独追问…（Enter 发送）`;
         }
       }
     }
@@ -5487,7 +6250,7 @@
         state.chatCollapsed = false;
         document.getElementById('agentWorkspace').classList.remove('chat-collapsed');
         const toggleBtn = document.getElementById('btnToggleChat');
-        if (toggleBtn) toggleBtn.textContent = '收起对话 · 全屏工作台';
+        if (toggleBtn) toggleBtn.textContent = '全屏工作台';
       }
       state.activeChatPersona = personaId;
       renderPersonaChatBar();
@@ -5497,7 +6260,7 @@
       });
       const inputEl = document.getElementById('chatInput');
       if (inputEl) {
-        inputEl.placeholder = `正在向【${p.name}】单独追问…（Enter 发送，点“主控协调者”切回）`;
+        inputEl.placeholder = `向【${p.short}】单独追问…（Enter 发送）`;
         inputEl.focus();
       }
       saveWorkspaceState();
@@ -6043,7 +6806,7 @@
         const inputEl = document.getElementById('chatInput');
         if (inputEl) {
           inputEl.value = '';
-          inputEl.placeholder = '说说你在纠结什么，或输入 @导师 / @HR 向指定身份追问…（Enter 发送）';
+          inputEl.placeholder = '说说你的纠结，或 @导师 / @HR 追问…';
         }
         return;
       }
@@ -6284,7 +7047,7 @@
       document.getElementById('btnToggleChat').addEventListener('click', (e) => {
         state.chatCollapsed = !state.chatCollapsed;
         document.getElementById('agentWorkspace').classList.toggle('chat-collapsed', state.chatCollapsed);
-        e.target.textContent = state.chatCollapsed ? '展开对话智能体' : '收起对话 · 全屏工作台';
+        e.target.textContent = state.chatCollapsed ? '展开对话' : '全屏工作台';
         saveWorkspaceState();
       });
 
@@ -6312,13 +7075,13 @@
 
       if (state.chatCollapsed) {
         document.getElementById('agentWorkspace').classList.add('chat-collapsed');
-        document.getElementById('btnToggleChat').textContent = '展开对话智能体';
+        document.getElementById('btnToggleChat').textContent = '展开对话';
       }
 
       if (state.messages.length === 0) {
         state.messages.push({
           role: 'agent',
-          text: '你好，我是「平行自我实验室 3.0」多视角选择智能体总控。\n\n我会先陪你把二手传言拆解祛魅，再为你召唤【专业导师 / 企业HR / 过来人学长 / 父母长辈 / 3年后的平行自己 / 冷静风控师】以及你任意自定义的新身份，从多重角度碰撞建议、亮明前提与代价。\n\n你可以直接说说纠结，或点下方演练高校案例 / 测试“单一答案”拦截。',
+          text: '你好，我是平行自我实验室 3.0 智能体。\n\n直接说出你的选择纠结，或点下方演练案例 / 召唤多重身份顾问团，一起看清每个选择的前提与代价。',
           suggestions: ['开始拆解', '召唤多视角顾问团']
         });
       }
