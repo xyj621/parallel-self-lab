@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>平行自我实验室 2.0 —— AI 生涯面谈预检与信息祛魅工作台</title>
+  <title>平行自我实验室 3.0 —— 多视角生涯选择智能体工作台</title>
   <style>
     :root {
       --paper: #F5F2EB;
@@ -306,8 +306,8 @@
 
     .stepper {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
       margin-bottom: 20px;
     }
 
@@ -1066,6 +1066,75 @@
       gap: 10px;
     }
 
+    /* 3.0 屏幕与打印统一单页 A4 紧凑模式（确保严守 <= 297mm / 1122px） */
+    .sheet.compact {
+      padding: 9mm 12mm;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .sheet.compact .sheet-header {
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+      padding-right: 170px;
+    }
+
+    .sheet.compact .sheet-title {
+      font-size: 17.5px;
+      margin: 2px 0 4px;
+    }
+
+    .sheet.compact .sheet-meta {
+      font-size: 10px;
+      gap: 12px;
+    }
+
+    .sheet.compact .sheet-section {
+      margin-bottom: 6px;
+    }
+
+    .sheet.compact .sheet-sec-title {
+      font-size: 12.5px;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+
+    .sheet.compact .sheet-box {
+      padding: 5px 8px;
+    }
+
+    .sheet.compact .sheet-box h4 {
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .sheet.compact .sheet-list li,
+    .sheet.compact .sheet-plain-list li {
+      margin-bottom: 2px;
+    }
+
+    .sheet.compact .sign-grid {
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .sheet.compact .sign-left,
+    .sheet.compact .sign-right {
+      padding: 6px 9px;
+      min-height: 27mm;
+    }
+
+    .sheet.compact .sign-line {
+      margin-top: 6px;
+      font-size: 10px;
+    }
+
+    .sheet.compact .sheet-footer {
+      margin-top: 6px;
+      padding-top: 4px;
+      font-size: 9.8px;
+    }
+
     /* 抽屉与模态框 */
     .overlay {
       position: fixed;
@@ -1318,7 +1387,7 @@
       }
 
       .topbar, .sub-banner, .stepper, .step4-toolbar,
-      #step1, #step2, #step3,
+      #step1, #step2, #step3, #step4,
       .overlay, .drawer, .modal, .loading-mask, .toast {
         display: none !important;
       }
@@ -1329,7 +1398,7 @@
         margin: 0 !important;
       }
 
-      #step4 {
+      #step5 {
         display: block !important;
       }
 
@@ -1659,8 +1728,421 @@
       grid-template-columns: 1fr 1fr;
     }
 
-    #step4 {
+    #step5 {
       overflow-x: auto;
+    }
+
+    /* =========================================================
+     * 3.0 多维棱镜（Multi-Persona）与 @身份 追问样式
+     * ========================================================= */
+    .agent-workspace:not(.chat-collapsed) .step-title {
+      font-size: 12.5px;
+    }
+
+    .agent-workspace:not(.chat-collapsed) .step-item {
+      padding: 8px 9px;
+      gap: 7px;
+    }
+
+    .prism-toolbar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prism-toolbar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .persona-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .persona-toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-dark);
+      background: #FAF8F4;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .persona-toggle-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .persona-toggle-chip.active {
+      background: var(--chip-bg, var(--fact-bg));
+      border-color: var(--chip-color, var(--fact));
+      color: var(--chip-color, var(--fact));
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .persona-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--chip-color, var(--muted));
+      flex-shrink: 0;
+    }
+
+    .persona-del-x {
+      margin-left: 2px;
+      font-size: 11px;
+      opacity: 0.7;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    .persona-del-x:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .custom-persona-form {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #FAF8F3;
+      border: 1px dashed var(--line-dark);
+      border-radius: var(--radius);
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .custom-persona-form.open {
+      display: flex;
+    }
+
+    .custom-persona-field {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .custom-persona-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .prism-summary {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF7F0 100%);
+      border: 1px solid var(--line-dark);
+      border-left: 4px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prism-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stance-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stance-pill {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .prism-summary-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .prism-summary-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .prism-summary-box h4 {
+      margin: 0 0 4px;
+      font-size: 12.5px;
+      font-family: var(--serif);
+    }
+
+    .prism-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .agent-workspace.chat-collapsed .prism-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .persona-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3.5px solid var(--p-color, var(--ink));
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .persona-card:hover {
+      box-shadow: 0 4px 14px rgba(28, 28, 26, 0.08);
+    }
+
+    .persona-card.adopted {
+      border-color: var(--val);
+      box-shadow: 0 0 0 1px var(--val), 0 4px 12px rgba(21, 128, 61, 0.1);
+      background: #FCFFFD;
+    }
+
+    .persona-card-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .persona-id-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .persona-code {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: var(--p-bg, var(--paper));
+      color: var(--p-color, var(--ink));
+      border: 1px solid var(--p-color, var(--line-dark));
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .persona-name {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .persona-focus {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .stance-stamp {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--p-color, var(--ink));
+      color: var(--p-color, var(--ink));
+      background: var(--p-bg, var(--paper));
+      line-height: 1.4;
+      white-space: normal;
+      align-self: flex-start;
+    }
+
+    .persona-advice {
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink);
+      background: #FAF8F4;
+      padding: 9px 11px;
+      border-radius: 4px;
+      border-left: 2.5px solid var(--p-color, var(--ink));
+    }
+
+    .persona-tradeoff {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .tradeoff-box {
+      padding: 7px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+
+    .tradeoff-label {
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .tradeoff-label.premise { color: var(--fact); }
+    .tradeoff-label.cost { color: var(--unk); }
+
+    .persona-reminder {
+      font-size: 12px;
+      color: #44403C;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 4px;
+      padding: 6px 9px;
+      line-height: 1.5;
+    }
+
+    .persona-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-adopt.active {
+      background: var(--val);
+      color: #FFFFFF;
+      border-color: var(--val);
+    }
+
+    /* 左侧对话栏：角色点名切换条与多角色气泡 */
+    #personaChatBar {
+      padding: 6px 14px;
+      border-top: 1px solid var(--line);
+      background: #F6F3EC;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .persona-bar-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .persona-chat-chip {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      background: var(--card);
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .persona-chat-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .persona-chat-chip.active {
+      background: var(--p-color, var(--ink));
+      border-color: var(--p-color, var(--ink));
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .msg.agent.persona-reply .msg-bubble {
+      border-left: 3.5px solid var(--p-color, var(--ink));
+      background: #FFFFFF;
+    }
+
+    .msg-speaker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 3px;
+      background: var(--p-bg, var(--paper));
+      color: var(--p-color, var(--ink));
+      border: 1px solid var(--p-color, var(--line-dark));
+      margin-bottom: 4px;
+    }
+
+    .adopted-banner {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid var(--val);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .adopted-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .adopted-chip {
+      background: #FFFFFF;
+      border: 1px solid #86EFAC;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 12px;
+      color: #14532D;
+    }
+
+    @media (max-width: 1024px) {
+      .prism-grid, .agent-workspace.chat-collapsed .prism-grid, .prism-summary-cols, .persona-tradeoff {
+        grid-template-columns: 1fr;
+      }
     }
 
     .tools-table {
@@ -1724,10 +2206,10 @@
   <!-- 顶部导航栏 -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-en">PARALLEL SELF LAB 2.0</div>
+      <div class="brand-en">PARALLEL SELF LAB 3.0</div>
       <div class="brand-cn">
         <span class="darkroom-dot" aria-hidden="true"></span>
-        <span>平行自我实验室 · 生涯面谈预检台</span>
+        <span>平行自我实验室 3.0 · 多视角生涯选择智能体</span>
       </div>
     </div>
 
@@ -1744,50 +2226,51 @@
 
     <div class="topbar-actions">
       <span id="engineBadge" class="engine-badge">内置解析引擎</span>
-      <span id="guardBadge" class="engine-badge">护栏拦截 0 次</span>
-      <button type="button" id="btnToggleChat" class="btn">收起对话 · 全屏暗房</button>
+      <span id="guardBadge" class="engine-badge">多视角碰撞 0 次</span>
+      <button type="button" id="btnToggleChat" class="btn">收起对话 · 全屏工作台</button>
       <button type="button" id="btnOpenFlow" class="btn">透视 AI 工作流与提示词</button>
       <button type="button" id="btnOpenApi" class="btn">API 接入设置</button>
     </div>
   </header>
 
   <div class="agent-workspace" id="agentWorkspace">
-    <!-- 左栏：预检智能体对话面板 -->
-    <aside id="agentPanel" aria-label="暗房预检智能体">
+    <!-- 左栏：多视角选择智能体对话面板 -->
+    <aside id="agentPanel" aria-label="多视角选择智能体">
       <div class="agent-head">
         <div class="agent-head-top">
-          <span class="agent-head-title">暗房预检员 · 对话引导</span>
+          <span class="agent-head-title">暗房主控 · 多视角选择智能体</span>
           <span id="fsmBadge" class="tag fsm-tag">S0 · 倾诉承接</span>
         </div>
-        <div class="agent-head-sub">AI 只拆解信息与暴露盲区，绝不替你做选型决定</div>
+        <div class="agent-head-sub">主控统筹 5 步流转，可随时 @任意身份视角 单独追问建议与代价</div>
       </div>
 
       <div id="chatMessages"></div>
       <div id="quickPrompts"></div>
+      <div id="personaChatBar" aria-label="切换对话身份视角"></div>
 
       <div class="agent-input">
-        <textarea id="chatInput" rows="2" placeholder="说说你在纠结什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <textarea id="chatInput" rows="2" placeholder="说说你在纠结什么，或输入 @导师 / @HR 向指定身份追问…（Enter 发送）"></textarea>
         <button type="button" id="btnSendChat" class="btn btn-primary">发送</button>
       </div>
     </aside>
 
-    <!-- 右栏：四步证据暗房工作台 -->
+    <!-- 右栏：五步多视角选择工作台 -->
     <main class="app-shell" id="workspacePane">
     <!-- 定位横幅 -->
     <div class="sub-banner">
       <div class="sub-banner-text">
-        <strong>面谈前 15 分钟信息预检台</strong>：拆解焦虑情绪、区分事实与推断、暴露信息盲区，带着精准问题走进导师 / 辅导员 / 咨询师面谈室。
+        <strong>多视角生涯选择智能体工作台</strong>：先用证据暗房剥离二手传言，再召唤多重身份顾问团碰撞方案、亮明前提与代价，输出 1 页纸决策与面谈预检单。
       </div>
-      <span class="stamp stamp-flat">AI 仅作信息拆解 · 不提供人生建议</span>
+      <span class="stamp stamp-flat">多维视角碰撞 · 严防单一答案盲从</span>
     </div>
 
-    <!-- 四步导航条 -->
-    <nav id="stepper" class="stepper" aria-label="预检流水线">
+    <!-- 五步导航条 -->
+    <nav id="stepper" class="stepper" aria-label="多视角选择流水线">
       <button type="button" class="step-item active unlocked" data-step="1">
         <span class="step-num">1</span>
         <span class="step-meta">
           <div class="step-kicker">Step 1 · 显影入场</div>
-          <div class="step-title">困惑锚定与二手声音</div>
+          <div class="step-title">困惑与二手声音</div>
         </span>
       </button>
       <button type="button" class="step-item locked" data-step="2">
@@ -1800,15 +2283,22 @@
       <button type="button" class="step-item locked" data-step="3">
         <span class="step-num">3</span>
         <span class="step-meta">
-          <div class="step-kicker">Step 3 · 盲区翻译</div>
-          <div class="step-title">提问、信源与微实验</div>
+          <div class="step-kicker">Step 3 · 多维棱镜</div>
+          <div class="step-title">多重身份顾问团</div>
         </span>
       </button>
       <button type="button" class="step-item locked" data-step="4">
         <span class="step-num">4</span>
         <span class="step-meta">
-          <div class="step-kicker">Step 4 · 定影成片</div>
-          <div class="step-title">1 页纸面谈预检单</div>
+          <div class="step-kicker">Step 4 · 行动蓝图</div>
+          <div class="step-title">提问、信源与实验</div>
+        </span>
+      </button>
+      <button type="button" class="step-item locked" data-step="5">
+        <span class="step-num">5</span>
+        <span class="step-meta">
+          <div class="step-kicker">Step 5 · 定影成片</div>
+          <div class="step-title">1 页纸决策预检单</div>
         </span>
       </button>
     </nav>
@@ -1826,8 +2316,8 @@
           </p>
           <ol class="guide-list">
             <li><strong>先锚定分岔口与底线</strong>：明确你不能承受的真实风险，防止讨论被网络情绪带偏。</li>
-            <li><strong>录入 2~3 句影响你的外界声音</strong>：无论是小红书热帖、学长经验还是父母期待，原样贴入即可。</li>
-            <li><strong>AI 只做底片显影</strong>：系统不会告诉你“选 A 还是选 B”，只负责切分语义并标注证据属性，由你亲自复核。</li>
+            <li><strong>证据暗房去伪存真</strong>：拆解二手传言中的事实、推断、价值立场与未知盲区。</li>
+            <li><strong>多维棱镜碰撞建议</strong>：召唤导师、HR、学长、父母、3 年后平行自己、风控师及自定义身份，亮明各自方案的前提与代价。</li>
           </ol>
           <div style="padding:10px 12px;background:var(--paper);border-radius:4px;font-size:12.5px;color:var(--muted);">
             提示：可直接点击顶部<strong>“场景快速切换”</strong>一键载入高校典型案例体验完整流程。
@@ -1885,7 +2375,7 @@
       <div class="step2-grid">
         <!-- 左栏：问题锚点与进度 -->
         <aside class="card sticky-col">
-          <div class="card-title" style="font-size:15px;">问题锚点与复核门禁</div>
+          <div class="card-title" style="font-size:15px;">问题锚点与核验进度</div>
           <div class="anchor-box">
             <div class="anchor-label">当前分岔口</div>
             <div id="anchorFork" class="anchor-val">-</div>
@@ -1911,7 +2401,7 @@
           <div style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);">
             <div><strong>操作说明：</strong></div>
             <div>1. 点击任意句子查看右侧核验分析。</div>
-            <div>2. 必须逐句点击 <code>认可</code> / <code>改标</code> / <code>标为盲区</code> 后才能解锁下一步。</div>
+            <div>2. 建议点击 <code>认可</code> / <code>改标</code> / <code>标为盲区</code> 沉淀证据判断，也可随时进入 Step 3 多维棱镜听取多方建议。</div>
           </div>
         </aside>
 
@@ -1935,14 +2425,61 @@
           <button type="button" id="btnBackTo1" class="btn">← 返回修改输入</button>
         </div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <span id="lockHint" class="lock-hint">请先完成所有句子的独立复核，AI 不替你做判断</span>
-          <button type="button" id="btnToStep3" class="btn btn-primary" disabled>生成现实行动与面谈清单 →</button>
+          <span id="lockHint" class="lock-hint ready">建议完成逐句核验以沉淀精准盲区，也可直接进入多维棱镜听取多身份建议</span>
+          <button type="button" id="btnToStep3" class="btn btn-primary">召唤多身份顾问团（多维棱镜） →</button>
         </div>
       </div>
     </section>
 
-    <!-- STEP 3: 盲区翻译 -->
+    <!-- STEP 3: 多维棱镜（多重身份视角顾问团） -->
     <section id="step3" class="step-panel">
+      <div class="prism-toolbar">
+        <div class="prism-toolbar-head">
+          <div>
+            <strong class="serif" style="font-size:16px;">Step 3｜多维棱镜 · 多重身份视角顾问团</strong>
+            <div class="form-hint">勾选不同身份展开多角度方案碰撞，支持无限新增自定义身份，点击“采纳”或“向TA追问”联动决策</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnSelectAllPersonas" class="btn btn-sm">全选全部视角</button>
+            <button type="button" id="btnToggleCustomPersona" class="btn btn-sm">+ 新增自定义身份</button>
+            <button type="button" id="btnRegeneratePrism" class="btn btn-sm btn-primary">↻ 刷新多视角建议</button>
+          </div>
+        </div>
+
+        <div id="personaSelectorBar" class="persona-selector-bar"></div>
+
+        <div id="customPersonaForm" class="custom-persona-form">
+          <div class="custom-persona-field">
+            <label for="inputCustomName">新身份名称（例：留学规划顾问 / 创业合伙人 / 理性经济学家）</label>
+            <input id="inputCustomName" type="text" class="input-text" placeholder="输入你想引入的新角色名称…" />
+          </div>
+          <div class="custom-persona-field">
+            <label for="inputCustomFocus">该身份最看重的评判立场 / 关注维度</label>
+            <input id="inputCustomFocus" type="text" class="input-text" placeholder="例：看重海外申请ROI、语言时间窗与长期全球化竞争力" />
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="btnAddCustomPersona" class="btn btn-primary">确认加入并生成建议</button>
+            <button type="button" id="btnCancelCustomPersona" class="btn">取消</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 顶部多方共识与分歧总览 -->
+      <div id="prismSummary" class="prism-summary"></div>
+
+      <!-- 多视角结构化建议卡片网格 -->
+      <div id="prismGrid" class="prism-grid"></div>
+
+      <div class="step-footer">
+        <button type="button" id="btnBackTo2" class="btn">← 返回证据暗房</button>
+        <button type="button" id="btnToStep4" class="btn btn-primary">整合已采纳建议 · 生成行动蓝图 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: 行动蓝图（原 Step 3 盲区翻译升级） -->
+    <section id="step4" class="step-panel">
+      <div id="adoptedBanner" class="adopted-banner" style="display:none;"></div>
+
       <div class="blind-summary">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <strong class="serif" style="font-size:15px;">已汇集的“未知 / 关键盲区 / 缺依据推断”条目</strong>
@@ -1955,10 +2492,10 @@
         <!-- 模块 1：面谈提问 -->
         <div class="card">
           <div class="card-title">
-            <span>1. 带去见导师的 3 个高价值提问</span>
+            <span>1. 带去见导师/前辈的高价值提问</span>
             <button type="button" id="btnAddQuestion" class="btn btn-sm">+ 添加</button>
           </div>
-          <p class="form-hint" style="margin:0 0 10px;">已将“我该选什么”改写为调动老师经验的具体问题，点击文字可直接修改。</p>
+          <p class="form-hint" style="margin:0 0 10px;">结合多视角分歧与盲区生成的具体提问，点击文字可直接修改。</p>
           <div id="questionsList"></div>
         </div>
 
@@ -1968,7 +2505,7 @@
             <span>2. 官方一手信源核实清单</span>
             <button type="button" id="btnAddSource" class="btn btn-sm">+ 添加</button>
           </div>
-          <p class="form-hint" style="margin:0 0 10px;">把社交平台传言还原为可查证的学校文件、往年数据与岗位 JD。</p>
+          <p class="form-hint" style="margin:0 0 10px;">把社交平台传言与各方前提还原为可查证的学校文件、往年数据与岗位 JD。</p>
           <div id="sourcesList"></div>
         </div>
 
@@ -1978,22 +2515,22 @@
             <span>3. 14 天可逆微实验卡</span>
             <button type="button" id="btnAddExp" class="btn btn-sm">+ 添加</button>
           </div>
-          <p class="form-hint" style="margin:0 0 10px;">用低成本、完全可逆的两周小动作获取真实体感，替代空想内耗。</p>
+          <p class="form-hint" style="margin:0 0 10px;">用低成本、完全可逆的两周小动作验证已采纳的多方建议，替代空想内耗。</p>
           <div id="experimentsList"></div>
         </div>
       </div>
 
       <div class="step-footer">
-        <button type="button" id="btnBackTo2" class="btn">← 返回证据暗房</button>
-        <button type="button" id="btnToStep4" class="btn btn-primary">定影成片 · 生成 1 页纸面谈预检单 →</button>
+        <button type="button" id="btnBackTo3" class="btn">← 返回多维棱镜</button>
+        <button type="button" id="btnToStep5" class="btn btn-primary">定影成片 · 生成 1 页纸决策预检单 →</button>
       </div>
     </section>
 
-    <!-- STEP 4: 定影成片 -->
-    <section id="step4" class="step-panel">
+    <!-- STEP 5: 定影成片（1 页纸 A4） -->
+    <section id="step5" class="step-panel">
       <div class="step4-toolbar">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btnBackTo3" class="btn">← 返回修改清单</button>
+          <button type="button" id="btnBackTo4" class="btn">← 返回行动蓝图</button>
           <button type="button" id="btnRestart" class="btn">重新开始</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -2015,56 +2552,60 @@
   <aside id="drawerFlow" class="drawer" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <div class="brand-en">WORKFLOW &amp; SYSTEM PROMPTS</div>
-        <h3 style="font-size:17px;">AI 四阶段串联工作流与防越界提示词工程</h3>
+        <div class="brand-en">WORKFLOW &amp; MULTI-PERSONA SYSTEM PROMPTS · V3.0</div>
+        <h3 style="font-size:17px;">3.0 多视角智能体串联工作流与反单一答案提示词工程</h3>
       </div>
       <button type="button" id="btnCloseFlow" class="btn btn-sm">关闭 ✕</button>
     </div>
     <div class="drawer-body">
       <p style="margin-top:0;color:var(--muted);font-size:13px;">
-        本项目采用“四阶段 Skill 管道 + 人工强制门禁”架构，确保 AI 仅承担信息显影与结构化翻译工作，严禁替代学生做价值排序与路径决策。
+        3.0 采用“主控编排器（Orchestrator）× 五阶段 Skill 管道 × 多重身份子智能体（Multi-Persona）”架构：先拆解传言祛魅，再通过多角色立场碰撞提供带前提与代价的建议，严防单一答案盲从。
       </p>
 
       <div class="flow-diagram">
         <div class="flow-node" style="grid-column:1/-1;border-color:var(--fact);background:var(--fact-bg);">
-          <div class="flow-node-id">SKILL 00 · ORCHESTRATOR</div>
-          <div class="flow-node-title">预检总控智能体（五态 FSM + 6 工具白名单调度 + 三层防越界护栏）</div>
-          <div style="color:var(--muted);">输入：多轮自然倾诉 + 右侧实时状态 → 输出：Structured Agent Envelope（Thought / Tool Calls / Reply）</div>
+          <div class="flow-node-id">SKILL 00 · MULTI-AGENT ORCHESTRATOR</div>
+          <div class="flow-node-title">暗房总控与子角色路由器（六态 FSM + 8 工具白名单 + 反单一答案护栏 + @身份路由）</div>
+          <div style="color:var(--muted);">输入：多轮自然倾诉 / @身份追问 + 右侧状态 → 输出：Structured Agent Envelope 与子智能体第一人称应答</div>
         </div>
         <div class="flow-node">
           <div class="flow-node-id">SKILL 01 · ANCHOR</div>
-          <div class="flow-node-title">情绪锚定重述</div>
-          <div style="color:var(--muted);">输入：分岔口+底线<br />输出：中性问题陈述</div>
+          <div class="flow-node-title">困惑与底线锚定</div>
+          <div style="color:var(--muted);">输入：分岔口+底线+声音<br />输出：结构化议题锚点</div>
         </div>
         <div class="flow-node">
           <div class="flow-node-id">SKILL 02 · DISSECT</div>
-          <div class="flow-node-title">证据拆解标注</div>
+          <div class="flow-node-title">证据暗房拆解</div>
           <div style="color:var(--muted);">输入：二手声音文本<br />输出：四类标签+谬误 JSON</div>
         </div>
-        <div class="flow-node">
-          <div class="flow-node-id">SKILL 03 · TRANSLATE</div>
-          <div class="flow-node-title">盲区行动翻译</div>
-          <div style="color:var(--muted);">输入：未知+人工盲区<br />输出：3问+信源+微实验</div>
+        <div class="flow-node" style="border-color:#6D28D9;background:#F5F3FF;">
+          <div class="flow-node-id" style="color:#6D28D9;">SKILL 03 · PRISM (NEW)</div>
+          <div class="flow-node-title">多维棱镜顾问团</div>
+          <div style="color:var(--muted);">输入：6+自定义身份视角<br />输出：立场/建议/前提/代价/分歧</div>
         </div>
         <div class="flow-node">
-          <div class="flow-node-id">SKILL 04 · FIX</div>
-          <div class="flow-node-title">定影预检归档</div>
-          <div style="color:var(--muted);">输入：全流程确认数据<br />输出：A4 面谈预检单</div>
+          <div class="flow-node-id">SKILL 04 · BLUEPRINT</div>
+          <div class="flow-node-title">盲区与采纳转化</div>
+          <div style="color:var(--muted);">输入：盲区+已采纳建议<br />输出：提问+信源+微实验</div>
+        </div>
+        <div class="flow-node" style="grid-column:1/-1;">
+          <div class="flow-node-id">SKILL 05 · FIX</div>
+          <div class="flow-node-title">定影成片 · 1 页纸 A4 多视角生涯决策与面谈预检单（附导师手写批注区）</div>
         </div>
         <div class="flow-gate">
-          ▲ 强制人工门禁（Human-in-the-Loop）：Skill 02 与 Skill 03 之间必须由学生逐句完成“认可 / 改标 / 标为盲区”复核
+          ⚡ 反单一答案护栏：当用户索要“唯一标准答案/直接拍板”时，系统拒绝单一处方，自动召唤多身份顾问团展开立场碰撞并亮明前提与代价
         </div>
       </div>
 
-      <h4 style="font-size:14.5px;margin-bottom:8px;">系统级防越界约束规则</h4>
+      <h4 style="font-size:14.5px;margin-bottom:8px;">3.0 反单一答案与多视角约束规则</h4>
       <ul style="font-size:13px;color:#363530;padding-left:18px;margin-top:0;margin-bottom:14px;">
-        <li>严禁输出“建议选 A/B”“推荐走哪条路”“更适合你”等任何决策处方。</li>
-        <li>严禁对路径打分、估算“上岸概率”或替用户排列价值优先级。</li>
-        <li>若用户直接追问“老师您看我该怎么选”，须提示将其改写为可与真人导师讨论的事实/经验型问题。</li>
-        <li>程序后置过滤器会自动拦截大模型偶发生成的越界建议语句。</li>
+        <li>允许各身份视角基于自身专业与立场自由给出行动处方与方案建议，角度越多、碰撞越充分越好。</li>
+        <li>每一条身份建议必须同步披露<strong>成立前提</strong>与<strong>隐藏代价</strong>，禁止只报喜不报忧。</li>
+        <li>当用户追问“别废话直接帮我选一个/打分”时，主控拒绝武断拍板，自动触发多身份圆桌会诊。</li>
+        <li>支持用户随时增选或自定义任意新身份，并通过 <code>@身份</code> 在左侧与对应子视角多轮深度追问。</li>
       </ul>
 
-      <h4 style="font-size:14.5px;margin-bottom:6px;">智能体白名单工具声明（6 Tools）</h4>
+      <h4 style="font-size:14.5px;margin-bottom:6px;">智能体白名单工具声明（8 Tools）</h4>
       <table class="tools-table">
         <thead>
           <tr><th>工具名称</th><th>作用说明</th><th>可用状态</th></tr>
@@ -2073,16 +2614,18 @@
           <tr><td><code>update_anchor</code></td><td>抽取并更新右侧“分岔口”与“底线风险”</td><td>S0, S1</td></tr>
           <tr><td><code>append_voices</code></td><td>提取带来源标签的二手建议写入 Step 1</td><td>S0, S1</td></tr>
           <tr><td><code>run_evidence_dissect</code></td><td>校验三要素齐备后触发暗房拆解进入 Step 2</td><td>S1</td></tr>
-          <tr><td><code>inspect_review_gate</code></td><td>检查 Step 2 人工复核进度与门禁状态</td><td>S2</td></tr>
-          <tr><td><code>run_blindspot_translate</code></td><td>门禁通过后生成提问、信源与 14 天微实验</td><td>S2, S3</td></tr>
-          <tr><td><code>refine_workspace_item</code></td><td>通过对话修改提问、增补清单或推进至 Step 4</td><td>S3, S4</td></tr>
+          <tr><td><code>summon_personas</code></td><td>召唤多身份顾问团并行碰撞，进入 Step 3 多维棱镜</td><td>S1, S2, S3</td></tr>
+          <tr><td><code>add_custom_persona</code></td><td>动态新增任意自定义身份视角并即时生成结构化建议</td><td>S2, S3, S4</td></tr>
+          <tr><td><code>ask_persona</code></td><td>将问题路由至指定身份子智能体进行第一人称深度追问</td><td>S3, S4, S5</td></tr>
+          <tr><td><code>run_action_blueprint</code></td><td>整合盲区与已采纳建议，生成 Step 4 行动蓝图</td><td>S2, S3, S4</td></tr>
+          <tr><td><code>refine_workspace_item</code></td><td>修改行动清单条目或推进至 Step 5 定影生成 A4 单</td><td>S4, S5</td></tr>
         </tbody>
       </table>
 
-      <h4 style="font-size:14.5px;margin-bottom:6px;">本次会话护栏审计日志</h4>
-      <div id="guardAuditLog" class="audit-list">暂无拦截记录</div>
+      <h4 style="font-size:14.5px;margin-bottom:6px;">本次会话多视角调度与防盲从审计日志</h4>
+      <div id="guardAuditLog" class="audit-list">暂无触发记录</div>
 
-      <h4 style="font-size:14.5px;margin-bottom:8px;">四阶段完整 System Prompt（可一键复制复现）</h4>
+      <h4 style="font-size:14.5px;margin-bottom:8px;">3.0 完整 System Prompt（可一键复制复现）</h4>
       <div id="promptList"></div>
     </div>
   </aside>
@@ -2148,39 +2691,274 @@
     };
 
     const BOUNDARY_CHARTER = [
-      '【系统级防越界宪章】',
-      '1. 严禁给出“建议选 A 还是选 B”“推荐走哪条路”或任何倾向性结论。',
-      '2. 严禁对选项打分、估算成功概率或替代用户排序价值观。',
-      '3. 严禁使用“你应该”“必须”“最好选择”等处方式措辞。',
-      '4. 若输入中隐含索要决策建议的诉求，须明确提示：“这需要你与导师面谈后自行判断。”'
+      '【3.0 反单一答案与多视角原则】',
+      '1. 允许各身份视角基于自身立场自由给出明确方案建议与行动处方，角度越多元越有价值。',
+      '2. 每条身份建议必须同步说明“成立前提”与“隐藏代价”，不得隐瞒风险或制造盲目乐观。',
+      '3. 严禁总控以“唯一标准答案”替用户一锤定音；当用户强求“直接选一个”时，须召唤多身份视角展开立场碰撞。',
+      '4. 最终选择权始终归属于学生本人，多视角建议应帮助其看清取舍并形成可执行的现实检验动作。'
     ].join('\n');
 
     const PROMPTS = [
       {
         id: 'skill1',
-        title: 'Skill 01｜情绪锚定与问题重述（Anchor）',
-        desc: '将学生的焦虑表达改写为中性分岔口与底线约束，剥离情绪放大词。',
-        content: `你是“平行自我实验室 2.0”的情绪锚定助手。你的任务是把学生输入的分岔口与底线风险提炼为客观、中立的议题摘要，帮助后续面谈不跑偏。\n\n${BOUNDARY_CHARTER}\n\n输出要求：用简洁中文重述“核心决策边界”与“不可妥协的底线约束”，不超过 120 字，不评价选项优劣。`
+        title: 'Skill 01｜困惑锚定与问题重述（Anchor）',
+        desc: '将学生的焦虑表达提炼为清晰的分岔口、底线约束与二手声音清单。',
+        content: `你是“平行自我实验室 3.0”的困惑锚定助手。你的任务是把学生输入的分岔口与底线风险提炼为结构化、无情绪放大的议题锚点，为后续证据拆解与多视角碰撞打好基础。\n\n${BOUNDARY_CHARTER}\n\n输出要求：用简洁中文重述“核心决策分岔口”与“不可妥协的底线约束”，不超过 120 字。`
       },
       {
         id: 'skill2',
         title: 'Skill 02｜证据暗房拆解与标注（Dissect）',
         desc: '将每条外界声音切分为独立语义短句，标注四类证据标签并识别逻辑谬误。',
-        content: `你是“平行自我实验室 2.0”的证据拆解引擎。请将用户提供的每条“外界建议/传言”拆解为 2~4 个独立语义短句，并严格按以下四类属性标注：\n- fact（事实）：可被官方文件、统计数据、时间节点直接核验的陈述。\n- inference（推断）：基于部分信息做出的因果推论或概括。\n- value（价值）：个人偏好、社会评价标准或“应该/才有出路”类立场。\n- unknown（未知）：缺乏样本依据的预测、传闻或关键条件缺失的说法。\n\n同时识别每句可能存在的逻辑问题（如：幸存者偏差、缺乏样本量与统计口径、将个人价值观包装成客观规律、以偏概全、时间条件缺失、利益相关方信源、绝对化表述）。\n\n${BOUNDARY_CHARTER}\n\n必须严格输出合法 JSON，格式如下：\n{\n  "sentences": [\n    {\n      "voiceIdx": 0,\n      "text": "拆解后的短句",\n      "tag": "fact|inference|value|unknown",\n      "flaws": [{"name": "谬误名称", "desc": "简短说明"}],\n      "credibility": "来源可信度分析（结合来源角色与样本局限）",\n      "missing": "缺失的样本/时间/前提条件",\n      "guard": "防越界提示（说明该句为何不能直接替代个人判断）"\n    }\n  ]\n}`
-      },
-      {
-        id: 'skill3',
-        title: 'Skill 03｜盲区翻译与行动抓手生成（Translate）',
-        desc: '将人工复核后的未知项与盲区转化为面谈提问、官方信源清单与 14 天可逆微实验。',
-        content: `你是“平行自我实验室 2.0”的盲区翻译引擎。基于学生分岔口、底线风险以及经人工确认的“未知/关键盲区/缺依据推断”条目，生成三类面谈前准备抓手：\n1. 3 个带去见导师/辅导员的高价值提问：必须把“我该选什么”改写为能调动老师专业经验与一线视角的问题（例如“在您指导过的学生中……”）。\n2. 3~4 项官方一手信源核实清单：指向学校教务处、就业中心、学院推免细则、招聘一手 JD 等可核查资料。\n3. 2 个 14 天可逆微实验：低成本、两周内可完成、完全可逆的试探性动作。\n\n${BOUNDARY_CHARTER}\n\n必须严格输出合法 JSON，格式如下：\n{\n  "questions": ["问题1", "问题2", "问题3"],\n  "sources": [{"item": "信源名称", "why": "核实目的"}],\n  "experiments": [\n    {\n      "title": "实验标题",\n      "action": "具体可执行动作",\n      "checkpoint": "第7天/第14天检查节点",\n      "reversible": "为何完全可逆",\n      "signal": "需要记录的一手观察指标"\n    }\n  ]\n}`
+        content: `你是“平行自我实验室 3.0”的证据拆解引擎。请将用户提供的每条“外界建议/传言”拆解为 2~4 个独立语义短句，并严格按以下四类属性标注：\n- fact（事实）：可被官方文件、统计数据、时间节点直接核验的陈述。\n- inference（推断）：基于部分信息做出的因果推论或概括。\n- value（价值）：个人偏好、社会评价标准或“应该/才有出路”类立场。\n- unknown（未知）：缺乏样本依据的预测、传闻或关键条件缺失的说法。\n\n同时识别每句可能存在的逻辑问题（如：幸存者偏差、缺乏样本量与统计口径、将个人价值观包装成客观规律、以偏概全、时间条件缺失、利益相关方信源、绝对化表述）。\n\n必须严格输出合法 JSON，格式如下：\n{\n  "sentences": [\n    {\n      "voiceIdx": 0,\n      "text": "拆解后的短句",\n      "tag": "fact|inference|value|unknown",\n      "flaws": [{"name": "谬误名称", "desc": "简短说明"}],\n      "credibility": "来源可信度分析（结合来源角色与样本局限）",\n      "missing": "缺失的样本/时间/前提条件",\n      "guard": "审视提示（说明为何需交叉核验）"\n    }\n  ]\n}`
       },
       {
         id: 'skill4',
-        title: 'Skill 04｜定影成片与预检归档（Fix）',
-        desc: '将已确认事实、剥离的偏见、面谈问题与微实验排版为 1 页纸 A4 面谈预检单。',
-        content: `你是“平行自我实验室 2.0”的档案定影汇编器。请将前端人工复核通过的事实、偏见剥离记录、3 个面谈提问与微实验计划整合为结构化《1 页纸生涯面谈预检单》。\n\n${BOUNDARY_CHARTER}\n\n输出中必须保留“AI 仅作信息梳理 · 严禁替代决策”声明与“导师/咨询师面谈手写批注区”。`
+        title: 'Skill 04｜行动蓝图转化（Blueprint）',
+        desc: '将证据盲区与已采纳的多视角建议转化为面谈提问、官方信源清单与 14 天可逆微实验。',
+        content: `你是“平行自我实验室 3.0”的行动蓝图引擎。基于学生分岔口、底线风险、待澄清盲区以及用户在多维棱镜中已采纳的身份建议，生成三类可落地行动抓手：\n1. 3 个带去见导师/行业前辈的高价值提问：直指多方分歧核心与关键前提条件。\n2. 3~4 项官方一手信源核实清单：指向学校教务处、就业中心、学院推免细则、招聘一手 JD 等可核查资料。\n3. 2 个 14 天可逆微实验：低成本、两周内可完成、用来验证已采纳建议的试探动作。\n\n必须严格输出合法 JSON，格式如下：\n{\n  "questions": ["问题1", "问题2", "问题3"],\n  "sources": [{"item": "信源名称", "why": "核实目的"}],\n  "experiments": [\n    {\n      "title": "实验标题",\n      "action": "具体可执行动作",\n      "checkpoint": "第7天/第14天检查节点",\n      "reversible": "为何完全可逆",\n      "signal": "需要记录的一手观察指标"\n    }\n  ]\n}`
+      },
+      {
+        id: 'skill5',
+        title: 'Skill 05｜定影成片与决策归档（Fix）',
+        desc: '将事实核验、多视角碰撞与已采纳建议、面谈问题与微实验浓缩排版为 1 页纸 A4 预检单。',
+        content: `你是“平行自我实验室 3.0”的档案定影汇编器。请将前端沉淀的事实/偏见摘要、多维视角分歧与已采纳建议、3 个核心提问与微实验计划整合为紧凑的《1 页纸多视角生涯决策与面谈预检单》。\n\n输出中必须保留“多维视角碰撞 · 严防单一答案盲从”声明与“导师/咨询师面谈手写批注区”。`
       }
     ];
+
+    const PRISM_PROMPT = {
+      id: 'skill3',
+      title: 'Skill 03｜多维棱镜顾问团引擎（Multi-Persona Prism）',
+      desc: '并行调度 6 大内置身份与任意自定义身份，从多元立场给出带前提与代价的方案建议，并提炼共识与核心分歧。',
+      content: `你是“平行自我实验室 3.0”的多维棱镜顾问团调度引擎。请针对学生的分岔口、底线风险与证据盲区，分别严格站在指定的每个身份视角下给出差异化、可执行的建议方案。\n\n${BOUNDARY_CHARTER}\n\n要求：\n- 不同身份之间必须形成真实视角张力（不要千篇一律说一样的话）；\n- 每个身份必须明确给出：stance（简短立场倾向，8~14字）、advice（具体建议方案，60~100字）、premise（该方案成立的前提条件）、cost（需要承担的隐藏代价）、reminder（一句话犀利提醒/反问）；\n- 同时总结 consensus（各方共识底线）与 divergence（最核心的分歧焦点）。\n\n必须严格输出合法 JSON：\n{\n  "consensus": "各方一致认定的底线或前置核查动作",\n  "divergence": "最核心的立场冲突与取舍张力",\n  "cards": [\n    {\n      "personaId": "身份ID",\n      "stance": "立场倾向",\n      "advice": "具体建议方案",\n      "premise": "成立前提",\n      "cost": "隐藏代价",\n      "reminder": "关键提醒或犀利反问"\n    }\n  ]\n}`
+    };
+
+    const PERSONA_CHAT_PROMPT = {
+      id: 'skill3b',
+      title: 'Skill 03B｜@身份 第一人称子智能体追问（Persona Sub-Agent）',
+      desc: '当用户在左侧点名 @某身份 追问时，以该角色第一人称视角展开深度辩论与细节拆解。',
+      content: `你现在完全代入指定身份视角（由输入 JSON 中的 persona 字段定义），以该角色真实、专业、鲜明的第一人称口吻回答学生追问。你可以给出明确的行动建议和取舍判断，但务必同时说清你的前提假设与潜在风险，不要假装自己是无所不知的唯一标准答案。输出严格 JSON：{"thought":"角色内部分析","reply":"第一人称中文回复","suggested_replies":["后续追问1","后续追问2"]}`
+    };
+
+    /* =========================================================
+     * 1.5 多重身份角色库（6 大内置高频身份 + 无限自定义扩展）
+     * ========================================================= */
+    const BUILTIN_PERSONAS = [
+      {
+        id: 'advisor',
+        code: 'ADV',
+        short: '专业导师',
+        name: '高校专业导师',
+        focus: '学术壁垒 · 科研潜力 · 长期深造路径',
+        color: '#1D4ED8',
+        bg: '#EFF6FF',
+        builtin: true
+      },
+      {
+        id: 'hr',
+        code: 'HR',
+        short: '企业HR',
+        name: '企业校招 HR',
+        focus: '简历硬门槛 · 校招窗口 · 技能市场变现',
+        color: '#15803D',
+        bg: '#F0FDF4',
+        builtin: true
+      },
+      {
+        id: 'senior',
+        code: 'SNR',
+        short: '过来人学长',
+        name: '过来人学长 / 学姐',
+        focus: '真实踩坑成本 · 执行节奏 · 隐性门槛',
+        color: '#B45309',
+        bg: '#FFFBEB',
+        builtin: true
+      },
+      {
+        id: 'parent',
+        code: 'FAM',
+        short: '父母长辈',
+        name: '父母 / 家庭长辈',
+        focus: '安全底线 · 经济成本 · 家庭容错率',
+        color: '#9A3412',
+        bg: '#FFF7ED',
+        builtin: true
+      },
+      {
+        id: 'future_self',
+        code: '3YR',
+        short: '3年后平行自己',
+        name: '3 年后的平行自己',
+        focus: '长期不后悔检验 · 内在热爱 · 自我认同',
+        color: '#6D28D9',
+        bg: '#F5F3FF',
+        builtin: true
+      },
+      {
+        id: 'risk_ctrl',
+        code: 'RED',
+        short: '冷静风控师',
+        name: '冷静风控师（红队）',
+        focus: '专门唱反调 · 最坏情况压测 · 保底退路',
+        color: '#B91C1C',
+        bg: '#FEF2F2',
+        builtin: true
+      }
+    ];
+
+    const CUSTOM_PALETTE = [
+      { color: '#0F766E', bg: '#F0FDFA' },
+      { color: '#0369A1', bg: '#F0F9FF' },
+      { color: '#A21CAF', bg: '#FDF4FF' },
+      { color: '#4D7C0F', bg: '#F7FEE7' },
+      { color: '#BE123C', bg: '#FFF1F2' }
+    ];
+
+    const PRESET_PRISMS = {
+      case1: {
+        consensus: '所有身份一致同意：切忌“盲目单押”，必须先向学院核实近三年 15%~20% 排名段的真实替补率，并划定 9 月推免名单公示作为明确止损线。',
+        divergence: '「专业导师 / 父母」更看重研究生学历的长期门槛与科研背书；「企业 HR / 风控师」则更警惕秋招黄金窗口流逝，主张立即按产品/数据岗 JD 准备实习与作品集保底。',
+        cards: {
+          advisor: {
+            stance: '倾向：有限度冲刺预推免，主攻对口导师',
+            advice: '建议把 60% 精力放在“精准套磁 + 9 月预推免”而非海投夏令营。筛选 5~8 所往年接收过本校边缘排名的中游 985/强 211 课题组，用你最扎实的一段课程/科研项目写一页研究设想直接联系导师。',
+            premise: '你的排名距离推免线仅差 2~3%，且具备可讲清细节的科研/竞赛素材，今年学院有合理替补机会。',
+            cost: '7~8 月需投入大量精力改文书与面试，可能错失大厂秋招提前批的第一轮投递。',
+            reminder: '别被“985内卷”吓退，也别靠运气盲投——先拿往届录取名单算清你的真实入营区间。'
+          },
+          hr: {
+            stance: '倾向：立即启动秋招准备，用作品集保底',
+            advice: '建议现在立刻把产品/数据岗简历和 1~2 个可展示的数据分析/需求文档作品集做出来，8 月同步投递秋招提前批与中大厂日常实习。秋招核心看岗位匹配度与项目产出，不会因为你准备过保研就给你加分。',
+            premise: '你对跨方向产品/数据岗有真实意愿，且能在 30 天内补齐 SQL/Python 或产品拆解作品。',
+            cost: '同时准备笔面试和推免材料会让 8~9 月非常高强度，且如果拿到满意 Offer 可能需要果断放弃保研执念。',
+            reminder: '企业最看重“现在就能上手干活的证据”，而不是“我差点就能保研”。'
+          },
+          senior: {
+            stance: '倾向：分阶段双线并行，设硬截止日期',
+            advice: '按过来人经验，两边同时死磕极易崩溃，最好做“时间切片”：6~7 月主攻夏令营 + 周末打磨一份求职简历；8 月底一旦预估拿不到本校推免资格，9 月 1 日立刻全切秋招，绝不拖到 10 月。',
+            premise: '你能严格执行自己定下的止损日期，不被“万一有人放弃名额”的侥幸心理拖住。',
+            cost: '这两个月几乎没有娱乐放松时间，且前中期在两条线上都不是最顶尖投入状态。',
+            reminder: '真正两边落空的人，往往不是能力差，而是 9 月中旬还在犹豫“要不要再等等”。'
+          },
+          parent: {
+            stance: '倾向：优先争取保研，但必须有稳妥兜底',
+            advice: '站在家庭长远稳妥角度，建议先全力摸清保研到底有没有戏，哪怕冲本校或稳妥一点的 211 读研，学历平台会更抗风险；同时不要赌气裸辞或空窗，若没拿到资格就稳稳签一个秋招保底 Offer。',
+            premise: '家庭能支持读研期间的学费与生活费，且你读研后能顺利毕业并提升就业起点。',
+            cost: '可能为了“学历稳妥”选择了一个自己并不算热爱的细分研究方向，延迟 2~3 年进入职场。',
+            reminder: '家里支持你往上走，但最怕你为了面子硬扛，最后把自己熬垮又没留退路。'
+          },
+          future_self: {
+            stance: '倾向：追问内心驱动力，别为逃避求职读研',
+            advice: '3 年后的你回头看，不会纠结“当时是不是 985”，而会问：我选读研是因为真的想深造科研，还是只是害怕现在找工作？如果你对产品/数据业务更有兴奋感，建议先用 2 周真实拆解一个行业产品来验证内心答案。',
+            premise: '你愿意诚实面对自己真实的兴趣和工作方式偏好，而不是只活在同学群的攀比坐标系里。',
+            cost: '打破“高排名就必须保研”的惯性脚本，短期内需要承受来自父母和同辈的质疑压力。',
+            reminder: '如果是为了逃避求职焦虑去读研，三年后你只是带着更大的沉没成本再面对同一道题。'
+          },
+          risk_ctrl: {
+            stance: '红队唱反调：先堵死“两边落空”最坏剧本',
+            advice: '反向推演最坏情况：9 月 20 日公示没拿到名额，同时手里 0 份简历 0 场面试。因此强制建议：现在就按“假设确定保不上研”为基准准备秋招保底线，把保研当成意外惊喜而不是唯一救命稻草。',
+            premise: '你把“绝不两边落空”设为第一铁律，宁可放弃极小概率的奇迹，也要守住基本盘。',
+            cost: '心态上会偏保守，可能因为过早分配精力给秋招，在顶级夏令营的极限冲刺中少了一点破釜沉舟的劲头。',
+            reminder: '永远不要把你无法控制的“前面同学是否放弃名额”当作人生计划的核心前提。'
+          }
+        }
+      },
+      case2: {
+        consensus: '所有身份一致同意：切勿仅凭网络“天坑”标签或群聊吐槽做专业分流，必须先核实培养方案与核心课程表，并用 2 周旁听组会获取一手体感。',
+        divergence: '「专业导师 / 3 年后平行自己」主张尽早借硬核工科与课题组建立复利壁垒；「企业 HR / 学长 / 父母」则提醒警惕“工具人式打杂”和绩点滑坡对大三保研/转行容错率的破坏。',
+        cards: {
+          advisor: {
+            stance: '倾向：选有扎实基础课的方向 + 带着问题进组',
+            advice: '大二进实验室的价值不在于立刻发论文，而在于提前建立工程与科研方法论。建议挑一个方向扎实、导师愿意亲自指导的小课题组，进组前和导师/博士生明确“前 3 个月熟悉工具、第 4 个月承接独立小模块”的成长节奏。',
+            premise: '你愿意在大二投入每周 8~10 小时打基础，且能找到指导规范、并非只把本科生当廉价劳动力的课题组。',
+            cost: '初期确实会经历一段清洗数据、搭环境、读文献的枯燥爬坡期，短期看不到简历亮点。',
+            reminder: '没有所谓“绝对天坑”，只有只学皮毛不建硬核能力的学生——基础学科+工程实践反而最抗周期。'
+          },
+          hr: {
+            stance: '倾向：看就业出口选分流，进组要能产项目成果',
+            advice: '校招看的是你的“课程硬技能 + 可量化项目经历”。分流时先拉 20 份你心仪行业的校招 JD，看哪条专业方向覆盖的硬技能最多；进实验室前先看该组往届本科生毕业去向，若全是纯杂活且无法写进简历，宁可做开源/竞赛项目。',
+            premise: '你大概率本科或硕士毕业后走向工业界，而非纯粹高校学术教职路径。',
+            cost: '过度追逐当下热门岗位标签，可能在 3 年后遭遇细分赛道过热或基础不牢的瓶颈。',
+            reminder: '简历上写“在实验室打杂一年”没有加分，能说清“你独立优化了什么指标”才值钱。'
+          },
+          senior: {
+            stance: '倾向：先试水旁听 2 周，切忌盲目签长期卖身契',
+            advice: '千万别一上来就答应“一定跟到毕业”！建议先以“旁听组会 + 跟学长跑通一个现成实验代码”的方式试水 2~4 周。重点观察三件事：导师脾气与反馈速度、师兄师姐愿不愿意带你、组里本科生绩点有没有崩。',
+            premise: '目标课题组允许大二学生先短期观摩试水，你可以低成本考察组内真实氛围。',
+            cost: '需要自己主动发邮件套磁和跑实验室沟通，比直接听室友吐槽多花一点社交精力。',
+            reminder: '选组比选方向更重要——同一个“热门方向”里，好组带你起飞，差组让你怀疑人生。'
+          },
+          parent: {
+            stance: '倾向：先稳住绩点底盘，选就业面更宽的方向',
+            advice: '大二最重要的是把核心课绩点稳住，这关系到后面保研、转专业甚至奖学金的退路。专业分流优先看“进可攻研、退可就业”的宽口径方向，进实验室量力而行，绝不能本末倒置把主课挂科。',
+            premise: '你希望大三大四仍保有保研、跨考或直接就业的多重退路。',
+            cost: '过于稳妥可能会错过一些早期高强度科研竞赛的爆发性成长机会。',
+            reminder: '大二才刚起步，别被网络焦虑催着提前透支健康和成绩底盘。'
+          },
+          future_self: {
+            stance: '倾向：测试真实动手兴趣，远离人云亦云',
+            advice: '3 年后的你每天要面对的是这个方向的真实工作内容，而不是别人嘴里的“体面程度”。建议把两个候选方向最核心的专业课和实验课各体验一节，选那个“哪怕遇到 Bug 也愿意钻进去弄懂”的方向。',
+            premise: '你愿意相信自己亲手做过后的体感，而不是用知乎高赞帖代替自己的大脑。',
+            cost: '你喜欢且擅长的方向，未必是当下社交媒体吹得最火的那个词。',
+            reminder: '跟着别人嘴里的“红利”走，往往进去刚好接盘；跟着自己愿意深挖的领域走，才走得远。'
+          },
+          risk_ctrl: {
+            stance: '红队唱反调：提前设好“进组退出机制”',
+            advice: '最坏情况是选了不适合的方向，又在低效实验室白耗一年导致绩点下滑。建议进组前就在心里写好“90 天审计清单”：如果 3 个月后只做重复杂活、无导师反馈且影响主课成绩，立刻礼貌退出止损，绝不因不好意思硬撑。',
+            premise: '你能顶住人情压力，在发现预期不符时礼貌、果断地结束低价值投入。',
+            cost: '如果中途退组，可能损失该位导师的推荐信资源，需要重新寻找下家。',
+            reminder: '大二最大的优势就是试错成本极低，唯一致命错误是“明知踩坑还因为不好意思而一直待着”。'
+          }
+        }
+      },
+      case3: {
+        consensus: '所有身份一致同意：先用 7 天逐题复盘一战失分试卷，同时核实该中小厂真实技术栈与加班强度，绝不听信考研机构“在职绝不可能”或“二战必上岸”的单一话术。',
+        divergence: '「专业导师 / 父母」更看重全日制硕士的学历门槛与差 8 分的冲刺可行性；「企业 HR / 风控师 / 3 年后平行自己」则更重视先拿到经济独立与一线工程经验，警惕二战沉没成本与应届身份流失。',
+        cards: {
+          advisor: {
+            stance: '倾向：若失分属可弥补短板，可冲二战但须改方法',
+            advice: '一战仅差 8 分说明基础已在门槛边缘，但前提是做精准归因：如果差在专业课背诵或数学计算失误，脱产半年针对性提分可行性较高；如果是英语/核心课长期薄弱且重刷极度排斥，建议谨慎评估二战或考虑相近稳妥院校。',
+            premise: '失分试卷复盘显示存在明确、可量化的 15~25 分提分空间，且你心理上未对刷题产生严重倦怠。',
+            cost: '目标院校可能存在大小年波动或明年缩招，即使比今年多考 10 分仍存在不确定性。',
+            reminder: '二战最怕“用一战的原方法和原心态再重复一年”，没有结构性提分方案就不要盲目二战。'
+          },
+          hr: {
+            stance: '倾向：优先接中小厂 Offer，积累真实项目再择机跃迁',
+            advice: '如果该中小厂能让你写核心业务代码而非纯打杂外包，强烈建议先入职！企业更看重 1~2 年完整项目交付经验；带着工作经验和经济积蓄，未来无论是跳槽大厂还是考非全/脱产深造，你的筹码都比“空窗二战失败”高得多。',
+            premise: '已通过面试官/在职前辈核实，该岗位技术栈主流、团队有代码评审和真实业务迭代。',
+            cost: '会失去今年首次应届生校招身份，后续走社招需要更硬的项目成果与系统设计能力来证明自己。',
+            reminder: '简历上“空窗一年二战未果”比“在中小厂扎实干了一年核心开发”难解释十倍。'
+          },
+          senior: {
+            stance: '倾向：核实工作强度，保留“先入职再评估”中间路',
+            advice: '别被机构“在职绝对考不上”吓唬住，也别把中小厂想象得太完美。先约未来组长聊 15 分钟确认是否 955、试用期学什么。如果工作可控，先入职攒半年工资并保持英语/专业课手感，实在想深造明年也能底气十足地冲刺。',
+            premise: '中小厂作息相对规范，没有到每天 996 榨干全部个人精力的程度。',
+            cost: '一边适应职场一边保持学习自律难度很高，容易在工作半年后彻底放弃考研念头（不过这本身也是一种答案）。',
+            reminder: '全职二战最折磨人的往往不是题难，而是 9 月看到同龄人发工资、自己却在家伸手要钱的孤独感。'
+          },
+          parent: {
+            stance: '倾向：经济可承受则支持二战，但要约定底线',
+            advice: '如果家里经济压力可控，且你铁了心想要研究生学历这张长远入场券，家人可以再支持一年；但建议一家人把账算清、把话说透：最多只冲这一次，若明年未达预期就坦然工作，不陷入三战循环。',
+            premise: '家庭对二战的经济支持是自愿且可控的，不会因此引发持续的家庭情绪内耗与道德绑架。',
+            cost: '全家需再承担一年经济支出与结果不确定性的焦虑。',
+            reminder: '父母嘴上说“砸锅卖铁”，其实更怕你因为背负愧疚感把心态考崩了。'
+          },
+          future_self: {
+            stance: '倾向：辨清“想要学历”还是“害怕步入职场”',
+            advice: '3 年后的你回头看今天，最核心的区别在于：你是否掌控了自己的人生节奏。先问自己：假如现在不看父母和同学眼光，明天是去中小厂敲代码解决真实问题让你更有干劲，还是在自习室再啃一年真题让你更踏实？',
+            premise: '你愿意把父母期待与同辈比较先静音一天，诚实倾听自己的真实能量消耗方向。',
+            cost: '如果违背父母期待先工作，短期需要耐心沟通；如果违背自己意愿硬二战，未来半年每天都会极其痛苦。',
+            reminder: '千万不要为了“向别人证明我差 8 分很可惜”，拿自己最宝贵的一年青春去赌一口气。'
+          },
+          risk_ctrl: {
+            stance: '红队唱反调：用“最坏结果对比表”做冷静压测',
+            advice: '对比两种最坏结果：① 拒 Offer 全职二战且明年再差 5 分 → 无工作、无存款、失应届身份、心态受创；② 先入职中小厂且一年后发现岗位一般 → 至少有 1 年社保/工资/真实代码经验，仍可跳槽或备考。从下行风险看，选项②抗打击能力明显更强。',
+            premise: '你当前最核心的约束是“不能承受二战再失利后的经济与心理崩盘”。',
+            cost: '先入职大概率会削弱你再次脱产冲刺名校全日制硕士的决心与时间窗口。',
+            reminder: '做重大人生选择时，不要只比“最好情况有多爽”，要比“最坏情况你能不能兜得住”。'
+          }
+        }
+      }
+    };
 
     /* =========================================================
      * 2. 三组高校真实预设案例（含高质量预置拆解结果）
@@ -2493,10 +3271,10 @@
     };
 
     /* =========================================================
-     * 3. 应用状态与持久化
+     * 3. 应用状态与持久化（3.0 五步多视角状态模型）
      * ========================================================= */
     const STORAGE_API_KEY = 'psl2_api_config';
-    const STORAGE_STATE_KEY = 'psl2_workspace_state';
+    const STORAGE_STATE_KEY = 'psl3_workspace_state';
 
     const DEFAULT_API = {
       url: 'https://api.deepseek.com/chat/completions',
@@ -2516,9 +3294,18 @@
       ],
       sentences: [],
       selectedId: null,
+      // 3.0 Step 3 多维棱镜状态
+      activePersonaIds: BUILTIN_PERSONAS.map(p => p.id),
+      customPersonas: [],
+      personaCards: {},
+      prismSummary: { consensus: '', divergence: '' },
+      adoptedPersonaIds: [],
+      activeChatPersona: 'orchestrator',
+      // Step 4 行动蓝图状态
       questions: [],
       sources: [],
       experiments: [],
+      // Step 5 定影归档
       archiveNo: '',
       createdDate: ''
     };
@@ -2589,12 +3376,7 @@
     }
 
     function sanitizeAdvice(text) {
-      if (!text) return '';
-      const forbidden = /(建议你选|你应该选|推荐选择|强烈建议走|直接选|必须选)/g;
-      if (forbidden.test(text)) {
-        return text.replace(forbidden, '[已拦截越界建议]');
-      }
-      return text;
+      return text ? String(text) : '';
     }
 
     function showToast(msg) {
@@ -2911,8 +3693,9 @@
 
       if (stepNum === 1) renderStep1();
       if (stepNum === 2) renderStep2();
-      if (stepNum === 3) renderStep3();
-      if (stepNum === 4) renderStep4();
+      if (stepNum === 3) renderStep3Prism();
+      if (stepNum === 4) renderStep4Blueprint();
+      if (stepNum === 5) renderStep5Sheet();
 
       if (typeof updateAgentChrome === 'function') updateAgentChrome();
       saveWorkspaceState();
@@ -3069,18 +3852,16 @@
         </div>
       `).join('');
 
-      // 解锁控制
+      // 3.0 放宽 Step 2 核验为可选不锁死，鼓励核验但随时可进入 Step 3 多维棱镜
       const btnNext = document.getElementById('btnToStep3');
       const lockHint = document.getElementById('lockHint');
       const remain = total - done;
+      btnNext.disabled = false;
+      lockHint.classList.add('ready');
       if (total > 0 && remain === 0) {
-        btnNext.disabled = false;
-        lockHint.classList.add('ready');
-        lockHint.textContent = '✓ 全部句子已完成独立复核，可以翻译盲区与行动清单';
+        lockHint.textContent = '✓ 全部短句已完成核验，可以带着精准盲区召唤多身份顾问团';
       } else {
-        btnNext.disabled = true;
-        lockHint.classList.remove('ready');
-        lockHint.textContent = `请先完成所有句子的独立复核，AI 不替你做判断（剩余 ${remain} 条）`;
+        lockHint.textContent = `已核验 ${done}/${total} 条（可选复核、不锁死，随时可点击右侧按钮进入多维棱镜听取多方建议）`;
       }
     }
 
@@ -3256,20 +4037,460 @@
       );
     }
 
-    async function handleEnterStep3() {
+    /* ---------- Step 3 多维棱镜：多重身份顾问团引擎与渲染 ---------- */
+    function getAllPersonas() {
+      return [...BUILTIN_PERSONAS, ...(Array.isArray(state.customPersonas) ? state.customPersonas : [])];
+    }
+
+    function getPersonaById(id) {
+      return getAllPersonas().find(p => p.id === id) || null;
+    }
+
+    function extractForkOptions(fork) {
+      const f = String(fork || '').trim();
+      const vsMatch = f.match(/([^，。；,;]+?)\s*(?:vs|VS|还是|抑或|或者|与)\s*([^，。；,;]+)/);
+      if (vsMatch) {
+        return { optA: vsMatch[1].replace(/^纠结|^犹豫|^面临/, '').trim().slice(0, 18), optB: vsMatch[2].trim().slice(0, 18) };
+      }
+      return { optA: '路径 A（稳健深造/原定主线）', optB: '路径 B（跨界试探/务实备选）' };
+    }
+
+    function generateLocalPersonaCard(persona, fork, risk) {
+      const { optA, optB } = extractForkOptions(fork);
+      const riskBrief = (risk || '核心底线受损').slice(0, 26);
+
+      if (persona.id === 'advisor') {
+        return {
+          stance: `倾向：围绕「${optA.slice(0, 10)}」看长期壁垒`,
+          advice: `从专业成长周期看，建议优先评估「${optA}」能否为你建立 3~5 年难以替代的专业护城河。不要只看当下热闹度，建议列出你近一年最拿得出手的硬核成果，直接找熟悉该领域的导师核对真实门槛后再冲刺。`,
+          premise: `你对「${optA}」的核心能力积累有持续投入意愿，且能承受前期爬坡期的枯燥感。`,
+          cost: `短期内见效慢，可能需要推迟或压缩「${optB}」方向的时间与机会窗口。`,
+          reminder: `做学术或专业路线选择时，问自己：这条路 3 年后沉淀下来的能力，是别人很难快速复制的吗？`
+        };
+      }
+      if (persona.id === 'hr') {
+        return {
+          stance: `倾向：用市场硬门槛倒推「${optB.slice(0, 10)}」`,
+          advice: `站在招聘与市场回报角度，建议你立刻找 15 份目标方向的一手岗位 JD，用真实招聘标准倒推「${optA}」与「${optB}」哪条路能更快产出可写入简历的量化项目成果。如果「${optB}」窗口期更短，必须立刻准备好简历和作品集保底。`,
+          premise: `你最终目标是进入市场竞争岗位，且希望在 1~2 年内拿到可见的职业回报与履历背书。`,
+          cost: `偏重当下市场需求容易随行业周期波动，且快速上手可能挤占系统性理论深造时间。`,
+          reminder: `简历筛选只认“你做成了什么可验证成果”，不认你当时有多努力或多纠结。`
+        };
+      }
+      if (persona.id === 'senior') {
+        return {
+          stance: '倾向：时间切片双线试探，设死止损线',
+          advice: `按过来人踩坑经验，千万别在焦虑中干等。建议未来 30 天做“主副双线切片”：70% 精力推进当前时间节点最紧的那条线，30% 精力把另一条线的最低保底材料准备好；同时写死一个截止日期，到期未达预期立刻果断切换。`,
+          premise: `你有足够的自控力在截止日到来时果断止损，不被沉没成本和侥幸心理拖垮。`,
+          cost: `短期双线并行精力消耗极大，两条线前中期都难以做到百分百放松。`,
+          reminder: `绝大多数人触发「${riskBrief}」，都不是能力不够，而是临门一脚舍不得放弃另一个幻想。`
+        };
+      }
+      if (persona.id === 'parent') {
+        return {
+          stance: '倾向：守住安全底盘，先有保底再冲高',
+          advice: `从家庭长期稳妥与容错率出发，建议无论你更心动哪一边，都必须先把“最差也能体面落地”的保底方案拿到手里，绝对不能裸奔硬赌。在经济与心理都能承受的范围内向上争取，才是对自己和家人最负责的选择。`,
+          premise: `家庭与个人把“稳住基本盘、避免触发「${riskBrief}」”排在最高优先级。`,
+          cost: `为了稳妥兜底，可能会在激进博弈中主动放弃一部分高风险高回报的极限机会。`,
+          reminder: `真正成熟的勇敢不是孤注一掷，而是算清底线、留好退路之后的全力以赴。`
+        };
+      }
+      if (persona.id === 'future_self') {
+        return {
+          stance: '倾向：剥离外界噪音，按内在能量选路',
+          advice: `站在 3 年后的平行时间线回看，你会发现周围人的议论很快就会散去，真正每天承受这份选择后果的只有你自己。建议把父母期待与同辈比较静音 24 小时，优先选择那个“哪怕遇到困难你也愿意主动钻研”的方向。`,
+          premise: `你愿意诚实面对自己真实的兴趣与工作方式偏好，而不是按“别人觉得体面”的模板生活。`,
+          cost: `忠于自我意愿的选择，短期内往往需要独自扛住外界不理解或不符合主流脚本的压力。`,
+          reminder: `不要为了逃避眼前的焦虑去选一条看似安全、但你内心早已排斥的路。`
+        };
+      }
+      if (persona.id === 'risk_ctrl') {
+        return {
+          stance: '红队唱反调：按最坏剧本反推保底策略',
+          advice: `我专门来唱反调：先假设你最担心的「${riskBrief}」真的发生了，哪一条路径的下行损失你完全兜不住？建议立刻把“假设最不确定的那条路失败”作为默认前提，先把另一条可掌控的保底方案跑通，再把高风险选项当作锦上添花。`,
+          premise: `你优先追求“最坏情况也能扛得住”的抗脆弱结构，而非赌单一小概率高回报。`,
+          cost: `防御姿态会让你在需要破釜沉舟的赛道上显得略微保守，可能错失孤注一掷的奇迹。`,
+          reminder: `做选择别只看成功时有多光鲜，先问问最坏结果发生那天你拿什么接盘。`
+        };
+      }
+
+      // 自定义任意身份动态生成引擎
+      const focusTxt = persona.focus || '独特专业与长远利益视角';
+      return {
+        stance: `视角：聚焦「${focusTxt.slice(0, 10)}」`,
+        advice: `站在【${persona.name}】的立场上（重点关注：${focusTxt}），我认为你不必把「${optA}」和「${optB}」看成非黑即白的死局。建议立刻围绕“${focusTxt}”拆解出 2 个可量化判断指标，用这两周的一手数据对比两者的长期回报与执行阻力，优先推进在核心指标上明显占优的那一侧。`,
+        premise: `你认同【${persona.name}】所代表的“${focusTxt}”在当前人生阶段占据核心权重。`,
+        cost: `过度单一遵循该视角，可能忽略短期情绪损耗或「${riskBrief}」带来的现实约束。`,
+        reminder: `如果按【${persona.name}】的标准来打分，你现在最缺的一手验证证据到底是什么？`
+      };
+    }
+
+    function generateLocalPrismSummary(personas, fork, risk) {
+      const riskBrief = (risk || '底线风险').slice(0, 28);
+      const hasCustom = personas.some(p => !p.builtin);
+      return {
+        consensus: `已启用的 ${personas.length} 个身份一致认同：绝不能在信息不全时单押冒险，必须先围绕底线「${riskBrief}」做好保底预案，并在 14 天内用一手事实/微实验验证关键前提。`,
+        divergence: hasCustom
+          ? `内在视角（专业导师 / 3年后平行自己）看重长期壁垒与内在驱动；现实市场视角（HR / 风控师）强调机会窗口与下行兜底；新引入的自定义身份则从补充维度提供了第三种破局坐标。`
+          : `长期成长视角（专业导师 / 3年后平行自己）与现实变现风控视角（企业 HR / 冷静风控师）存在明显张力——核心取舍在于“为长期上限多扛多少短期不确定性”。`
+      };
+    }
+
+    async function ensurePrismData(forceRegenerate = false) {
+      const allPersonas = getAllPersonas();
+      const activeIds = (state.activePersonaIds && state.activePersonaIds.length)
+        ? state.activePersonaIds
+        : allPersonas.map(p => p.id);
+      state.activePersonaIds = activeIds;
+
+      const activePersonas = allPersonas.filter(p => activeIds.includes(p.id));
+      const missingPersonas = forceRegenerate
+        ? activePersonas
+        : activePersonas.filter(p => !state.personaCards || !state.personaCards[p.id]);
+
+      if (!state.personaCards) state.personaCards = {};
+
+      // 优先填入预置案例的高质量 6 身份数据（未强制刷新时）
+      if (!forceRegenerate && state.presetId && PRESET_PRISMS[state.presetId]) {
+        const presetPrism = PRESET_PRISMS[state.presetId];
+        if (!state.prismSummary || !state.prismSummary.consensus) {
+          state.prismSummary = { consensus: presetPrism.consensus, divergence: presetPrism.divergence };
+        }
+        activePersonas.forEach(p => {
+          if (!state.personaCards[p.id] && presetPrism.cards[p.id]) {
+            state.personaCards[p.id] = { ...presetPrism.cards[p.id] };
+          }
+        });
+      }
+
+      const stillMissing = forceRegenerate
+        ? activePersonas
+        : activePersonas.filter(p => !state.personaCards[p.id]);
+
+      if (stillMissing.length === 0) {
+        if (!state.prismSummary || !state.prismSummary.consensus) {
+          state.prismSummary = generateLocalPrismSummary(activePersonas, state.fork, state.risk);
+        }
+        return;
+      }
+
+      const cfg = loadApiConfig();
+      setLoading(true, cfg.key ? `正在并行调度 ${stillMissing.length} 个身份视角大模型生成建议…` : `正在召唤 ${stillMissing.length} 个身份视角展开方案碰撞…`);
+      try {
+        if (cfg.key) {
+          try {
+            const payload = JSON.stringify({
+              fork: state.fork,
+              risk: state.risk,
+              blindItems: collectBlindItems().map(b => b.text).slice(0, 6),
+              personas: stillMissing.map(p => ({ id: p.id, name: p.name, focus: p.focus }))
+            });
+            const json = await callLLM(PRISM_PROMPT.content, payload);
+            if (json && Array.isArray(json.cards)) {
+              json.cards.forEach(c => {
+                if (c && c.personaId) {
+                  state.personaCards[c.personaId] = {
+                    stance: String(c.stance || '多维建议'),
+                    advice: String(c.advice || ''),
+                    premise: String(c.premise || '需核实前置条件'),
+                    cost: String(c.cost || '存在机会成本'),
+                    reminder: String(c.reminder || '请结合现实核验')
+                  };
+                }
+              });
+            }
+            if (json && (json.consensus || json.divergence)) {
+              state.prismSummary = {
+                consensus: String(json.consensus || state.prismSummary.consensus || ''),
+                divergence: String(json.divergence || state.prismSummary.divergence || '')
+              };
+            }
+            // 对 API 未覆盖到的角色做兜底补齐
+            stillMissing.forEach(p => {
+              if (!state.personaCards[p.id]) {
+                state.personaCards[p.id] = generateLocalPersonaCard(p, state.fork, state.risk);
+              }
+            });
+          } catch (err) {
+            showToast(`多视角 API 调用失败，已平滑切换内置顾问引擎：${err.message}`);
+            stillMissing.forEach(p => {
+              state.personaCards[p.id] = generateLocalPersonaCard(p, state.fork, state.risk);
+            });
+            state.prismSummary = generateLocalPrismSummary(activePersonas, state.fork, state.risk);
+          }
+        } else {
+          await new Promise(r => setTimeout(r, 380));
+          stillMissing.forEach(p => {
+            state.personaCards[p.id] = generateLocalPersonaCard(p, state.fork, state.risk);
+          });
+          if (forceRegenerate || !state.prismSummary || !state.prismSummary.consensus) {
+            state.prismSummary = generateLocalPrismSummary(activePersonas, state.fork, state.risk);
+          }
+        }
+      } finally {
+        setLoading(false);
+        saveWorkspaceState();
+      }
+    }
+
+    async function handleEnterStep3Prism(forceRegenerate = false) {
+      if (!state.fork || !state.fork.trim()) {
+        showToast('请先在 Step 1 填写你的分岔口，或选择顶部演示案例');
+        goToStep(1);
+        return;
+      }
+      await ensurePrismData(forceRegenerate);
+      state.maxStep = Math.max(state.maxStep, 3);
+      goToStep(3);
+    }
+
+    function togglePersonaSelection(personaId) {
+      if (!Array.isArray(state.activePersonaIds)) state.activePersonaIds = [];
+      const idx = state.activePersonaIds.indexOf(personaId);
+      if (idx >= 0) {
+        if (state.activePersonaIds.length <= 1) {
+          showToast('请至少保留 1 个身份视角');
+          return;
+        }
+        state.activePersonaIds.splice(idx, 1);
+      } else {
+        state.activePersonaIds.push(personaId);
+      }
+      ensurePrismData(false).then(() => {
+        renderStep3Prism();
+        if (typeof renderPersonaChatBar === 'function') renderPersonaChatBar();
+        saveWorkspaceState();
+      });
+    }
+
+    function toggleAdoptPersona(personaId) {
+      if (!Array.isArray(state.adoptedPersonaIds)) state.adoptedPersonaIds = [];
+      const idx = state.adoptedPersonaIds.indexOf(personaId);
+      const p = getPersonaById(personaId);
+      if (idx >= 0) {
+        state.adoptedPersonaIds.splice(idx, 1);
+        showToast(`已取消采纳【${p ? p.short : personaId}】的建议`);
+      } else {
+        state.adoptedPersonaIds.push(personaId);
+        showToast(`已采纳【${p ? p.short : personaId}】的建议，将同步写入行动蓝图与 A4 预检单`);
+      }
+      renderStep3Prism();
+      saveWorkspaceState();
+    }
+
+    async function addCustomPersona(name, focus) {
+      const cleanName = String(name || '').trim();
+      const cleanFocus = String(focus || '').trim() || '独特补充视角与可行性评估';
+      if (!cleanName) {
+        showToast('请填写新身份名称');
+        return null;
+      }
+      if (!Array.isArray(state.customPersonas)) state.customPersonas = [];
+      const pal = CUSTOM_PALETTE[state.customPersonas.length % CUSTOM_PALETTE.length];
+      const newPersona = {
+        id: `custom_${Date.now()}_${Math.floor(Math.random() * 100)}`,
+        code: 'EXT',
+        short: cleanName.slice(0, 8),
+        name: cleanName,
+        focus: cleanFocus,
+        color: pal.color,
+        bg: pal.bg,
+        builtin: false
+      };
+      state.customPersonas.push(newPersona);
+      if (!Array.isArray(state.activePersonaIds)) state.activePersonaIds = [];
+      state.activePersonaIds.push(newPersona.id);
+      await ensurePrismData(false);
+      // 刷新总览体现新增自定义视角
+      const activePersonas = getAllPersonas().filter(p => state.activePersonaIds.includes(p.id));
+      state.prismSummary = generateLocalPrismSummary(activePersonas, state.fork, state.risk);
+      if (state.step === 3) renderStep3Prism();
+      if (typeof renderPersonaChatBar === 'function') renderPersonaChatBar();
+      saveWorkspaceState();
+      return newPersona;
+    }
+
+    function deleteCustomPersona(personaId) {
+      state.customPersonas = (state.customPersonas || []).filter(p => p.id !== personaId);
+      state.activePersonaIds = (state.activePersonaIds || []).filter(id => id !== personaId);
+      state.adoptedPersonaIds = (state.adoptedPersonaIds || []).filter(id => id !== personaId);
+      if (state.personaCards) delete state.personaCards[personaId];
+      if (state.activeChatPersona === personaId) state.activeChatPersona = 'orchestrator';
+      renderStep3Prism();
+      if (typeof renderPersonaChatBar === 'function') renderPersonaChatBar();
+      saveWorkspaceState();
+      showToast('已移除该自定义身份');
+    }
+
+    function renderStep3Prism() {
+      const allPersonas = getAllPersonas();
+      const activeIds = Array.isArray(state.activePersonaIds) ? state.activePersonaIds : allPersonas.map(p => p.id);
+      const adoptedIds = Array.isArray(state.adoptedPersonaIds) ? state.adoptedPersonaIds : [];
+      const activePersonas = allPersonas.filter(p => activeIds.includes(p.id));
+
+      // 1. 顶部身份切换芯片条
+      const bar = document.getElementById('personaSelectorBar');
+      if (bar) {
+        bar.innerHTML = allPersonas.map(p => {
+          const isActive = activeIds.includes(p.id);
+          return `
+            <button type="button" class="persona-toggle-chip ${isActive ? 'active' : ''}"
+              data-pid="${escapeHtml(p.id)}"
+              style="--chip-color:${p.color};--chip-bg:${p.bg};">
+              <span class="persona-dot"></span>
+              <span>${isActive ? '✓ ' : '+ '}${escapeHtml(p.short)}</span>
+              ${!p.builtin ? `<span class="persona-del-x" data-del-pid="${escapeHtml(p.id)}" title="移除自定义身份">✕</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        bar.querySelectorAll('.persona-toggle-chip').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const delTarget = e.target.closest('.persona-del-x');
+            if (delTarget) {
+              e.stopPropagation();
+              deleteCustomPersona(delTarget.dataset.delPid);
+              return;
+            }
+            togglePersonaSelection(btn.dataset.pid);
+          });
+        });
+      }
+
+      // 2. 共识与核心分歧总览
+      const summaryEl = document.getElementById('prismSummary');
+      if (summaryEl) {
+        const summary = state.prismSummary && state.prismSummary.consensus
+          ? state.prismSummary
+          : generateLocalPrismSummary(activePersonas, state.fork, state.risk);
+        const stancePills = activePersonas.map(p => {
+          const card = state.personaCards && state.personaCards[p.id];
+          const stanceText = card ? card.stance.replace(/^(倾向：|红队唱反调：|自定义视角：)/, '') : '待生成';
+          return `
+            <span class="stance-pill" style="border-color:${p.color};">
+              <strong style="color:${p.color};">${escapeHtml(p.short)}</strong>
+              <span>${escapeHtml(stanceText)}</span>
+            </span>
+          `;
+        }).join('');
+
+        summaryEl.innerHTML = `
+          <div class="prism-summary-head">
+            <strong class="serif" style="font-size:15px;">多方视角碰撞总览（当前启用 ${activePersonas.length} 个身份）</strong>
+            <span class="tag ${adoptedIds.length ? 'tag-value' : 'tag-fact'}">已采纳 ${adoptedIds.length} 条建议进入我的方案</span>
+          </div>
+          <div class="stance-strip">${stancePills}</div>
+          <div class="prism-summary-cols">
+            <div class="prism-summary-box">
+              <h4 style="color:var(--val);">✓ 多方共同底线 / 共识</h4>
+              <div>${escapeHtml(summary.consensus)}</div>
+            </div>
+            <div class="prism-summary-box">
+              <h4 style="color:var(--unk);">⚡ 核心分歧与取舍张力</h4>
+              <div>${escapeHtml(summary.divergence)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. 结构化建议卡网格
+      const grid = document.getElementById('prismGrid');
+      if (grid) {
+        grid.innerHTML = activePersonas.map(p => {
+          const card = (state.personaCards && state.personaCards[p.id]) || generateLocalPersonaCard(p, state.fork, state.risk);
+          const isAdopted = adoptedIds.includes(p.id);
+          return `
+            <article class="persona-card ${isAdopted ? 'adopted' : ''}" style="--p-color:${p.color};--p-bg:${p.bg};">
+              <div class="persona-card-head">
+                <div class="persona-id-wrap">
+                  <span class="persona-code">${escapeHtml(p.code)}</span>
+                  <div>
+                    <div class="persona-name">${escapeHtml(p.name)}</div>
+                    <div class="persona-focus">${escapeHtml(p.focus)}</div>
+                  </div>
+                </div>
+                <span class="stance-stamp">${escapeHtml(card.stance)}</span>
+              </div>
+
+              <div class="persona-advice">
+                <strong>核心建议方案：</strong>${escapeHtml(card.advice)}
+              </div>
+
+              <div class="persona-tradeoff">
+                <div class="tradeoff-box">
+                  <div class="tradeoff-label premise">成立前提</div>
+                  <div>${escapeHtml(card.premise)}</div>
+                </div>
+                <div class="tradeoff-box">
+                  <div class="tradeoff-label cost">隐藏代价 / 风险</div>
+                  <div>${escapeHtml(card.cost)}</div>
+                </div>
+              </div>
+
+              <div class="persona-reminder">
+                <strong>关键提醒：</strong>${escapeHtml(card.reminder)}
+              </div>
+
+              <div class="persona-actions">
+                <button type="button" class="btn btn-sm btn-adopt ${isAdopted ? 'active' : ''}" data-adopt-pid="${escapeHtml(p.id)}">
+                  ${isAdopted ? '✓ 已采纳进方案' : '⭐ 采纳进我的方案'}
+                </button>
+                <button type="button" class="btn btn-sm btn-ask-persona" data-ask-pid="${escapeHtml(p.id)}">
+                  💬 向TA追问
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.btn-adopt').forEach(btn => {
+          btn.addEventListener('click', () => toggleAdoptPersona(btn.dataset.adoptPid));
+        });
+
+        grid.querySelectorAll('.btn-ask-persona').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pid = btn.dataset.askPid;
+            if (typeof focusChatOnPersona === 'function') {
+              focusChatOnPersona(pid);
+            }
+          });
+        });
+      }
+      if (typeof renderPersonaChatBar === 'function') renderPersonaChatBar();
+    }
+
+    function getAdoptedItems() {
+      const ids = Array.isArray(state.adoptedPersonaIds) ? state.adoptedPersonaIds : [];
+      return ids.map(id => {
+        const p = getPersonaById(id);
+        const c = state.personaCards && state.personaCards[id];
+        if (!p || !c) return null;
+        return { persona: p, card: c };
+      }).filter(Boolean);
+    }
+
+    async function handleEnterStep4Blueprint() {
       const blindItems = collectBlindItems();
+      const adopted = getAdoptedItems();
       if (state.presetId && PRESETS[state.presetId]) {
         const preset = PRESETS[state.presetId];
         state.questions = [...preset.questions];
         state.sources = preset.sources.map(x => ({ ...x, done: false }));
         state.experiments = preset.experiments.map(x => ({ ...x, done: false }));
-        state.maxStep = Math.max(state.maxStep, 3);
-        goToStep(3);
+        if (adopted.length > 0) {
+          const first = adopted[0];
+          const extraQ = `结合【${first.persona.short}】视角提到的“${first.card.premise.slice(0, 26)}…”，在现实中该如何低成本验证这一前提是否成立？`;
+          if (!state.questions.some(q => q.includes(first.persona.short))) {
+            state.questions.push(extraQ);
+          }
+        }
+        state.maxStep = Math.max(state.maxStep, 4);
+        goToStep(4);
         return;
       }
 
       const cfg = loadApiConfig();
-      setLoading(true, cfg.key ? '正在调用大模型翻译盲区为面谈问题与微实验…' : '正在生成面谈提问、官方信源与 14 天微实验…');
+      setLoading(true, cfg.key ? '正在结合多视角已采纳建议与盲区生成行动蓝图…' : '正在生成面谈提问、官方信源与 14 天微实验…');
       try {
         let translated;
         if (cfg.key) {
@@ -3277,22 +4498,23 @@
             const payload = JSON.stringify({
               fork: state.fork,
               risk: state.risk,
-              blindItems: blindItems.map(b => ({ source: b.source, text: b.text, tag: b.tag, missing: b.missing }))
+              blindItems: blindItems.map(b => ({ source: b.source, text: b.text, tag: b.tag, missing: b.missing })),
+              adoptedAdvice: adopted.map(a => ({ role: a.persona.name, stance: a.card.stance, advice: a.card.advice, premise: a.card.premise }))
             });
             const json = await callLLM(PROMPTS[2].content, payload);
             translated = {
-              questions: (Array.isArray(json.questions) ? json.questions : []).slice(0, 5).map(q => sanitizeAdvice(String(q))),
+              questions: (Array.isArray(json.questions) ? json.questions : []).slice(0, 5).map(q => String(q)),
               sources: (Array.isArray(json.sources) ? json.sources : []).map(s => ({
-                item: sanitizeAdvice(String(s.item || '')),
-                why: sanitizeAdvice(String(s.why || '')),
+                item: String(s.item || ''),
+                why: String(s.why || ''),
                 done: false
               })),
               experiments: (Array.isArray(json.experiments) ? json.experiments : []).map(e => ({
-                title: sanitizeAdvice(String(e.title || '14 天微实验')),
-                action: sanitizeAdvice(String(e.action || '')),
-                checkpoint: sanitizeAdvice(String(e.checkpoint || '')),
-                reversible: sanitizeAdvice(String(e.reversible || '完全可逆')),
-                signal: sanitizeAdvice(String(e.signal || '')),
+                title: String(e.title || '14 天微实验'),
+                action: String(e.action || ''),
+                checkpoint: String(e.checkpoint || ''),
+                reversible: String(e.reversible || '完全可逆'),
+                signal: String(e.signal || ''),
                 done: false
               }))
             };
@@ -3307,32 +4529,52 @@
             };
           }
         } else {
-          await new Promise(r => setTimeout(r, 550));
+          await new Promise(r => setTimeout(r, 450));
           const loc = localTranslate(state.fork, state.risk, blindItems);
           translated = {
             questions: loc.questions,
             sources: loc.sources.map(s => ({ ...s, done: false })),
             experiments: loc.experiments.map(e => ({ ...e, done: false }))
           };
+          if (adopted.length > 0) {
+            const first = adopted[0];
+            translated.questions.push(`针对【${first.persona.short}】建议的前提（${first.card.premise.slice(0, 28)}），实际操作中有哪些最容易踩的隐性门槛？`);
+          }
         }
 
         state.questions = translated.questions;
         state.sources = translated.sources;
         state.experiments = translated.experiments;
-        state.maxStep = Math.max(state.maxStep, 3);
-        goToStep(3);
+        state.maxStep = Math.max(state.maxStep, 4);
+        goToStep(4);
       } finally {
         setLoading(false);
       }
     }
 
-    /* ---------- Step 3 渲染与编辑 ---------- */
-    function renderStep3() {
+    /* ---------- Step 4 行动蓝图渲染与编辑 ---------- */
+    function renderStep4Blueprint() {
+      const adopted = getAdoptedItems();
+      const banner = document.getElementById('adoptedBanner');
+      if (banner) {
+        if (adopted.length > 0) {
+          banner.style.display = 'block';
+          banner.innerHTML = `
+            <div><strong>⭐ 已从多维棱镜采纳 ${adopted.length} 条身份建议</strong>（将同步浓缩写入 Step 5 一页纸 A4 预检单）：</div>
+            <div class="adopted-chips">
+              ${adopted.map(a => `<span class="adopted-chip"><strong>[${escapeHtml(a.persona.short)}]</strong> ${escapeHtml(a.card.stance)}</span>`).join('')}
+            </div>
+          `;
+        } else {
+          banner.style.display = 'none';
+        }
+      }
+
       const blindItems = collectBlindItems();
       document.getElementById('blindCountBadge').textContent = `${blindItems.length} 条待澄清`;
       document.getElementById('blindChips').innerHTML = blindItems.length
         ? blindItems.map(b => `<span class="blind-chip"><strong>[${escapeHtml(TAGS[b.tag].cn)}]</strong> ${escapeHtml(b.text)}</span>`).join('')
-        : '<span class="form-hint">当前所有陈述均已确认为可核查事实，仍建议带以下清单与导师交叉确认。</span>';
+        : '<span class="form-hint">当前所有陈述均已确认为可核查事实，仍建议结合多视角分歧与导师交叉确认。</span>';
 
       renderQuestions();
       renderSources();
@@ -3413,52 +4655,66 @@
       });
     }
 
-    /* ---------- Step 4 A4 预检单定影 ---------- */
-    function renderStep4() {
+    /* ---------- Step 5 A4 预检单定影（严守 1 页 A4 排版） ---------- */
+    function renderStep5Sheet() {
       if (!state.archiveNo) state.archiveNo = generateArchiveNo();
       if (!state.createdDate) state.createdDate = new Date().toLocaleDateString('zh-CN');
 
-      const facts = state.sentences.filter(s => s.tag === 'fact').slice(0, 5);
-      const biases = state.sentences.filter(s => s.tag !== 'fact' || s.review === 'blind').slice(0, 5);
+      const facts = state.sentences.filter(s => s.tag === 'fact').slice(0, 2);
+      const biases = state.sentences.filter(s => s.tag !== 'fact' || s.review === 'blind').slice(0, 2);
+
+      // 优先展示用户采纳的多视角建议（最多 2 条精炼呈现，确保严守 1 页 A4）；若未采纳，自动选取最具代表性的 2 条视角碰撞展示
+      const adopted = getAdoptedItems();
+      const allPersonas = getAllPersonas();
+      const activePersonas = allPersonas.filter(p => (state.activePersonaIds || []).includes(p.id));
+      const sheetPerspectives = adopted.length > 0
+        ? adopted.slice(0, 2)
+        : activePersonas.slice(0, 2).map(p => ({
+            persona: p,
+            card: (state.personaCards && state.personaCards[p.id]) || generateLocalPersonaCard(p, state.fork, state.risk)
+          }));
+      const summary = state.prismSummary && state.prismSummary.consensus
+        ? state.prismSummary
+        : generateLocalPrismSummary(activePersonas, state.fork, state.risk);
 
       const sheet = document.getElementById('a4Sheet');
       sheet.classList.remove('compact');
       sheet.innerHTML = `
         <header class="sheet-header">
-          <div class="sheet-kicker">PARALLEL SELF LAB 2.0 · PRE-ADVISING BRIEF</div>
-          <h1 class="sheet-title">平行自我实验室 · 生涯面谈预检单</h1>
+          <div class="sheet-kicker">PARALLEL SELF LAB 3.0 · MULTI-PERSPECTIVE DECISION BRIEF</div>
+          <h1 class="sheet-title">平行自我实验室 3.0 · 多视角生涯决策与面谈预检单</h1>
           <div class="sheet-meta">
             <span>档案编号：${escapeHtml(state.archiveNo)}</span>
             <span>生成日期：${escapeHtml(state.createdDate)}</span>
-            <span>用途：导师 / 辅导员 / 咨询师 15 分钟面谈前预检</span>
+            <span>参与视角：${activePersonas.length} 个身份 · 已采纳 ${adopted.length} 条</span>
           </div>
-          <span class="stamp sheet-stamp">AI 仅作信息梳理 · 严禁替代决策</span>
+          <span class="stamp sheet-stamp">多维视角碰撞 · 严防单一答案盲从</span>
         </header>
 
         <section class="sheet-section">
           <div class="sheet-sec-title">
             <span>一、核心议题与底线约束</span>
-            <span class="sheet-sec-sub">面谈锚定边界</span>
+            <span class="sheet-sec-sub">锚定决策边界</span>
           </div>
           <div class="sheet-box">
             <div><strong>当前分岔口：</strong>${escapeHtml(state.fork)}</div>
-            <div style="margin-top:4px;"><strong>底线风险约束：</strong>${escapeHtml(state.risk)}</div>
+            <div style="margin-top:3px;"><strong>底线风险约束：</strong>${escapeHtml(state.risk)}</div>
           </div>
         </section>
 
         <section class="sheet-section">
           <div class="sheet-sec-title">
-            <span>二、二手信息核验摘要</span>
-            <span class="sheet-sec-sub">已确认事实 vs 已剥离的偏见与盲区</span>
+            <span>二、二手信息祛魅摘要</span>
+            <span class="sheet-sec-sub">已确认事实 vs 已剥离偏见与盲区</span>
           </div>
           <div class="sheet-two-col">
             <div class="sheet-box">
-              <h4 style="color:var(--fact);">✓ 已确认客观事实（FACT）</h4>
+              <h4 style="color:var(--fact);">✓ 可核验客观事实（FACT）</h4>
               ${facts.length ? `
                 <ul class="sheet-list">
                   ${facts.map(f => `<li>${escapeHtml(f.text)} <span style="color:var(--muted);">（${escapeHtml(f.source)}）</span></li>`).join('')}
                 </ul>
-              ` : '<div style="color:var(--muted);">本次录入的二手声音中暂未发现可直接核验的客观事实，需重点补查官方信源。</div>'}
+              ` : '<div style="color:var(--muted);">暂未发现可直接核验的客观事实，需重点补查官方信源。</div>'}
             </div>
             <div class="sheet-box">
               <h4 style="color:var(--unk);">⚠ 已剥离偏见与待澄清盲区</h4>
@@ -3477,30 +4733,41 @@
 
         <section class="sheet-section">
           <div class="sheet-sec-title">
-            <span>三、面谈必问清单</span>
-            <span class="sheet-sec-sub">用经验型提问替代“我该选什么”</span>
+            <span>三、多维视角碰撞与已采纳建议摘要</span>
+            <span class="sheet-sec-sub">${adopted.length > 0 ? '已优先汇入你点选采纳的身份建议' : '共识底线 + 代表性立场对照'}</span>
           </div>
-          <ol class="sheet-list">
-            ${state.questions.map(q => `<li>${escapeHtml(q)}</li>`).join('')}
-          </ol>
+          <div class="sheet-box" style="margin-bottom:6px;background:#FCFBF7;">
+            <div><strong>多方共识：</strong>${escapeHtml(summary.consensus)}</div>
+            <div style="margin-top:2px;"><strong>核心分歧：</strong>${escapeHtml(summary.divergence)}</div>
+          </div>
+          <ul class="sheet-list" style="margin-top:4px;">
+            ${sheetPerspectives.map(item => `
+              <li>
+                <strong style="color:${item.persona.color};">[${escapeHtml(item.persona.short)}]</strong>
+                <strong>${escapeHtml(item.card.stance)}</strong>：${escapeHtml(item.card.advice.slice(0, 74))}${item.card.advice.length > 74 ? '…' : ''}
+                <span style="color:var(--muted);">（代价：${escapeHtml(item.card.cost.slice(0, 32))}${item.card.cost.length > 32 ? '…' : ''}）</span>
+              </li>
+            `).join('')}
+          </ul>
         </section>
 
         <section class="sheet-section">
           <div class="sheet-sec-title">
-            <span>四、会前官方核查与 14 天微实验计划</span>
-            <span class="sheet-sec-sub">低成本试探 · 拿回真实体感</span>
+            <span>四、面谈必问清单、官方核查与 14 天微实验</span>
+            <span class="sheet-sec-sub">低成本试探 · 验证多方前提</span>
           </div>
           <div class="sheet-two-col">
             <div class="sheet-box">
-              <h4>官方一手信源核查</h4>
-              <ul class="sheet-plain-list">
-                ${state.sources.map(s => `<li>${s.done ? '☑' : '☐'} ${escapeHtml(s.item)}</li>`).join('')}
-              </ul>
+              <h4>带去面谈的高价值提问</h4>
+              <ol class="sheet-list">
+                ${(state.questions || []).slice(0, 3).map(q => `<li>${escapeHtml(q)}</li>`).join('')}
+              </ol>
             </div>
             <div class="sheet-box">
-              <h4>14 天可逆微实验</h4>
+              <h4>官方核查与 14 天可逆微实验</h4>
               <ul class="sheet-plain-list">
-                ${state.experiments.map(e => `<li>${e.done ? '☑' : '☐'} <strong>${escapeHtml(e.title)}</strong>：${escapeHtml(e.checkpoint)}</li>`).join('')}
+                ${(state.sources || []).slice(0, 2).map(s => `<li>${s.done ? '☑' : '☐'} <strong>信源：</strong>${escapeHtml(s.item)}</li>`).join('')}
+                ${(state.experiments || []).slice(0, 2).map(e => `<li>${e.done ? '☑' : '☐'} <strong>实验：</strong>${escapeHtml(e.title)}</li>`).join('')}
               </ul>
             </div>
           </div>
@@ -3508,17 +4775,17 @@
 
         <section class="sheet-section">
           <div class="sheet-sec-title">
-            <span>五、面谈确认与手写批注区</span>
-            <span class="sheet-sec-sub">人为主 · AI 辅</span>
+            <span>五、学生决策自查与导师手写批注区</span>
+            <span class="sheet-sec-sub">多元视角启发 · 自主承担选择</span>
           </div>
           <div class="sign-grid">
             <div class="sign-left">
               <div>
-                <div style="font-weight:700;margin-bottom:5px;">【学生会前自查确认】</div>
-                <ul class="sheet-plain-list" style="font-size:11.5px;">
-                  <li>☐ 我已逐句独立复核全部二手声音标注</li>
-                  <li>☐ 我理解 AI 未提供任何倾向性选型建议</li>
-                  <li>☐ 我将带着事实清单与问题而非答案去面谈</li>
+                <div style="font-weight:700;margin-bottom:4px;">【学生决策自查确认】</div>
+                <ul class="sheet-plain-list" style="font-size:11px;">
+                  <li>☐ 我已对照至少 3 个不同身份视角并看清各自代价</li>
+                  <li>☐ 我不盲从单一答案，将用官方信源与微实验检验前提</li>
+                  <li>☐ 我已准备好向导师/前辈请教关键分歧问题</li>
                 </ul>
               </div>
               <div class="sign-line">
@@ -3538,14 +4805,17 @@
         </section>
 
         <footer class="sheet-footer">
-          <span>本单由 Parallel Self Lab 2.0 生成 · AI 仅负责信息拆解与盲区标注</span>
-          <span>最终路径判断由学生与真人导师共同作出</span>
+          <span>本单由 Parallel Self Lab 3.0 生成 · 多重身份视角顾问团协同输出</span>
+          <span>看清前提与代价，自主作出负责任的选择</span>
         </footer>
       `;
 
-      // 自适应检测：若高度接近或超出 A4，自动启用紧凑排版
+      // 自适应检测：若高度超出标准 A4（297mm ≈ 1122px），自动启用紧凑排版确保严守 1 页 A4
+      if (sheet.scrollHeight > 1110) {
+        sheet.classList.add('compact');
+      }
       requestAnimationFrame(() => {
-        if (sheet.scrollHeight > 1105) {
+        if (sheet.scrollHeight > 1110) {
           sheet.classList.add('compact');
         }
       });
@@ -3554,27 +4824,36 @@
     function buildPlainSummary() {
       const facts = state.sentences.filter(s => s.tag === 'fact');
       const biases = state.sentences.filter(s => s.tag !== 'fact' || s.review === 'blind');
+      const adopted = getAdoptedItems();
+      const summary = state.prismSummary || {};
       return [
-        `【平行自我实验室 2.0 · 生涯面谈预检单】`,
+        `【平行自我实验室 3.0 · 多视角生涯决策与面谈预检单】`,
         `档案编号：${state.archiveNo}    日期：${state.createdDate}`,
-        `声明：AI 仅作信息梳理 · 严禁替代决策`,
+        `原则：多维视角碰撞 · 严防单一答案盲从`,
         ``,
         `一、核心议题与底线约束`,
         `- 分岔口：${state.fork}`,
         `- 底线风险：${state.risk}`,
         ``,
-        `二、二手信息核验摘要`,
-        `[已确认事实]`,
+        `二、二手信息祛魅摘要`,
+        `[可核验事实]`,
         ...(facts.length ? facts.map(f => `  * ${f.text}（${f.source}）`) : ['  * 暂无可直接核验的客观事实']),
         `[已剥离偏见与盲区]`,
         ...biases.map(b => `  * [${TAGS[b.tag].cn}] ${b.text}`),
         ``,
-        `三、面谈必问清单`,
-        ...state.questions.map((q, i) => `  ${i + 1}. ${q}`),
+        `三、多维视角碰撞与已采纳建议`,
+        `- 共识：${summary.consensus || '先守底线再试探'}`,
+        `- 分歧：${summary.divergence || '长期壁垒 vs 短期现实窗口'}`,
+        ...(adopted.length
+          ? adopted.map(a => `  ★ [${a.persona.name}] ${a.card.stance} — ${a.card.advice}（代价：${a.card.cost}）`)
+          : ['  * 暂未手动标记采纳，可在 Step 3 勾选采纳对应身份建议']),
         ``,
-        `四、官方信源核查与 14 天微实验`,
-        ...state.sources.map(s => `  ${s.done ? '[x]' : '[ ]'} 信源：${s.item}`),
-        ...state.experiments.map(e => `  ${e.done ? '[x]' : '[ ]'} 实验：${e.title}（${e.checkpoint}）`)
+        `四、面谈必问清单`,
+        ...(state.questions || []).map((q, i) => `  ${i + 1}. ${q}`),
+        ``,
+        `五、官方信源核查与 14 天微实验`,
+        ...(state.sources || []).map(s => `  ${s.done ? '[x]' : '[ ]'} 信源：${s.item}`),
+        ...(state.experiments || []).map(e => `  ${e.done ? '[x]' : '[ ]'} 实验：${e.title}（${e.checkpoint}）`)
       ].join('\n');
     }
 
@@ -3600,7 +4879,7 @@
      * ========================================================= */
     function renderPromptDrawer() {
       const listEl = document.getElementById('promptList');
-      const allPrompts = [ORCHESTRATOR_PROMPT, ...PROMPTS];
+      const allPrompts = [ORCHESTRATOR_PROMPT, PROMPTS[0], PROMPTS[1], PRISM_PROMPT, PERSONA_CHAT_PROMPT, PROMPTS[2], PROMPTS[3]];
       listEl.innerHTML = allPrompts.map((p, idx) => `
         <details class="prompt-block" ${idx === 0 ? 'open' : ''}>
           <summary>
@@ -3665,13 +4944,17 @@
         state.risk = preset.risk;
         state.voices = JSON.parse(JSON.stringify(preset.voices));
         state.sentences = [];
+        state.personaCards = {};
+        state.prismSummary = { consensus: '', divergence: '' };
+        state.adoptedPersonaIds = [];
+        state.activeChatPersona = 'orchestrator';
         state.maxStep = 1;
         state.archiveNo = generateArchiveNo();
         goToStep(1);
         if (typeof pushMessage === 'function') {
-          pushMessage({ role: 'event', text: `已载入演示案例，可对我说“开始拆解”，或点击“▶ 演练当前案例多轮对话”` });
+          pushMessage({ role: 'event', text: `已载入演示案例，可说“开始拆解”/“召唤多视角”，或点击“▶ 演练当前案例多轮对话”` });
         }
-        showToast('已载入高校真实案例，可直接点击“进入证据暗房拆解”');
+        showToast('已载入高校真实案例，可进入证据暗房或一键召唤多视角顾问团');
       });
 
       // Step 1 表单绑定
@@ -3695,29 +4978,63 @@
         renderVoicesEditor();
       });
 
-      // 步骤流转按钮
+      // 五步流转按钮
       document.getElementById('btnToStep2').addEventListener('click', handleEnterStep2);
       document.getElementById('btnBackTo1').addEventListener('click', () => goToStep(1));
-      document.getElementById('btnToStep3').addEventListener('click', handleEnterStep3);
+      document.getElementById('btnToStep3').addEventListener('click', () => handleEnterStep3Prism(false));
       document.getElementById('btnBackTo2').addEventListener('click', () => goToStep(2));
-      document.getElementById('btnToStep4').addEventListener('click', () => {
-        state.maxStep = Math.max(state.maxStep, 4);
-        goToStep(4);
-      });
+      document.getElementById('btnToStep4').addEventListener('click', handleEnterStep4Blueprint);
       document.getElementById('btnBackTo3').addEventListener('click', () => goToStep(3));
+      document.getElementById('btnToStep5').addEventListener('click', () => {
+        state.maxStep = Math.max(state.maxStep, 5);
+        goToStep(5);
+      });
+      document.getElementById('btnBackTo4').addEventListener('click', () => goToStep(4));
       document.getElementById('btnRestart').addEventListener('click', () => {
         document.getElementById('caseSelect').value = 'clear';
         document.getElementById('caseSelect').dispatchEvent(new Event('change'));
       });
 
-      // 顶部步骤条点击回退
+      // Step 3 多维棱镜工具栏交互
+      document.getElementById('btnSelectAllPersonas').addEventListener('click', async () => {
+        state.activePersonaIds = getAllPersonas().map(p => p.id);
+        await ensurePrismData(false);
+        renderStep3Prism();
+        showToast(`已启用全部 ${state.activePersonaIds.length} 个身份视角`);
+      });
+      document.getElementById('btnToggleCustomPersona').addEventListener('click', () => {
+        const form = document.getElementById('customPersonaForm');
+        form.classList.toggle('open');
+        if (form.classList.contains('open')) {
+          document.getElementById('inputCustomName').focus();
+        }
+      });
+      document.getElementById('btnCancelCustomPersona').addEventListener('click', () => {
+        document.getElementById('customPersonaForm').classList.remove('open');
+      });
+      document.getElementById('btnAddCustomPersona').addEventListener('click', async () => {
+        const nameEl = document.getElementById('inputCustomName');
+        const focusEl = document.getElementById('inputCustomFocus');
+        const created = await addCustomPersona(nameEl.value, focusEl.value);
+        if (created) {
+          nameEl.value = '';
+          focusEl.value = '';
+          document.getElementById('customPersonaForm').classList.remove('open');
+          showToast(`已引入新视角【${created.name}】并生成专属建议`);
+        }
+      });
+      document.getElementById('btnRegeneratePrism').addEventListener('click', () => {
+        handleEnterStep3Prism(true);
+      });
+
+      // 顶部步骤条点击跳转
       document.querySelectorAll('#stepper .step-item').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = Number(btn.dataset.step);
           if (target <= state.maxStep) {
             goToStep(target);
           } else {
-            showToast('请按流水线顺序完成前置步骤与人工复核');
+            showToast('请按顺序推进到当前步骤后再访问后续阶段');
           }
         });
       });
@@ -3820,38 +5137,42 @@
     }
 
     /* =========================================================
-     * 10. 智能体内核：常量、状态机、三层防越界护栏与工具调度器
+     * 10. 3.0 多视角智能体内核：六态 FSM、反单一答案机制与 8 工具调度器
      * ========================================================= */
     const ORCHESTRATOR_PROMPT = {
       id: 'skill0',
-      title: 'Skill 00｜预检总控智能体（Orchestrator）',
-      desc: '负责多轮对话引导、状态机流转、6 工具白名单调度与防越界守门。',
-      content: `你是“平行自我实验室”的暗房预检员（Orchestrator Agent），服务于面谈前的 15 分钟信息梳理。\n\n${BOUNDARY_CHARTER}\n\n【五态状态机】\n- S0_LISTEN：倾诉承接（收集分岔口与困扰）\n- S1_ANCHOR：锚定补全（每轮只追问 1 个缺失项：分岔口 / 底线风险 / 外界声音）\n- S2_DISSECT_GATE：暗房门禁等待（解释短句谬误；门禁未通过时严禁调用 run_blindspot_translate）\n- S3_TRANSLATE：盲区翻译与微调（润色面谈提问、补充信源与微实验）\n- S4_FIX：定影归档（协助生成导师约谈消息与会前自查）\n\n【白名单工具】\n1. update_anchor({fork?, risk?})\n2. append_voices({voices:[{source, text}]})\n3. run_evidence_dissect({})\n4. inspect_review_gate({})\n5. run_blindspot_translate({})\n6. refine_workspace_item({target:"question|source|experiment|stage", action?:"update|add", index?, text?, value?})\n\n你必须只输出严格合法的 JSON：\n{\n  "thought": "当前状态判断与工具规划",\n  "guard_triggered": false,\n  "guard_reason": "",\n  "tool_calls": [{"name": "工具名", "args": {}}],\n  "reply": "给学生的温和、非处方式中文回复",\n  "suggested_replies": ["快捷回复1", "快捷回复2"]\n}`
+      title: 'Skill 00｜多视角总控与子角色路由器（Orchestrator · V3.0）',
+      desc: '统筹六态 FSM、8 工具白名单调度、反单一答案触发多视角碰撞与 @身份 子智能体路由。',
+      content: `你是“平行自我实验室 3.0”的总控协调智能体（Orchestrator Agent）。\n\n${BOUNDARY_CHARTER}\n\n【六态状态机】\n- S0_LISTEN：倾诉承接（收集分岔口与困扰）\n- S1_ANCHOR：锚定补全（补齐分岔口 / 底线风险 / 二手声音）\n- S2_DISSECT：证据暗房（拆解二手传言；复核为可选，不强锁死）\n- S3_PRISM：多维棱镜（调度 6+ 自定义身份顾问团，支持 @身份 第一人称追问与采纳）\n- S4_ACTION：行动蓝图（结合盲区与已采纳建议微调提问、信源与 14 天微实验）\n- S5_FIX：定影归档（输出 1 页纸 A4 多视角决策与面谈预检单及约谈话术）\n\n【8 个白名单工具】\n1. update_anchor({fork?, risk?})\n2. append_voices({voices:[{source, text}]})\n3. run_evidence_dissect({})\n4. summon_personas({force?})\n5. add_custom_persona({name, focus?})\n6. ask_persona({personaId, question})\n7. run_action_blueprint({})\n8. refine_workspace_item({target:"question|source|experiment|stage", action?:"update|add", index?, text?, value?})\n\n你必须只输出严格合法的 JSON：\n{\n  "thought": "当前状态判断与多视角调度规划",\n  "guard_triggered": false,\n  "guard_reason": "",\n  "tool_calls": [{"name": "工具名", "args": {}}],\n  "reply": "给学生的清晰、有洞察的中文回复",\n  "suggested_replies": ["快捷回复1", "快捷回复2"]\n}`
     };
 
     const FSM_LABELS = {
       S0_LISTEN: 'S0 · 倾诉承接',
       S1_ANCHOR: 'S1 · 锚定补全',
-      S2_DISSECT_GATE: 'S2 · 暗房门禁',
-      S3_TRANSLATE: 'S3 · 盲区翻译',
-      S4_FIX: 'S4 · 定影归档'
+      S2_DISSECT: 'S2 · 证据暗房',
+      S3_PRISM: 'S3 · 多维棱镜',
+      S4_ACTION: 'S4 · 行动蓝图',
+      S5_FIX: 'S5 · 定影归档'
     };
 
     const TOOLS_BY_STATE = {
-      S0_LISTEN: ['update_anchor', 'append_voices'],
-      S1_ANCHOR: ['update_anchor', 'append_voices', 'run_evidence_dissect'],
-      S2_DISSECT_GATE: ['inspect_review_gate', 'run_blindspot_translate'],
-      S3_TRANSLATE: ['refine_workspace_item', 'run_blindspot_translate'],
-      S4_FIX: ['refine_workspace_item']
+      S0_LISTEN: ['update_anchor', 'append_voices', 'summon_personas'],
+      S1_ANCHOR: ['update_anchor', 'append_voices', 'run_evidence_dissect', 'summon_personas'],
+      S2_DISSECT: ['summon_personas', 'add_custom_persona', 'run_action_blueprint'],
+      S3_PRISM: ['summon_personas', 'add_custom_persona', 'ask_persona', 'run_action_blueprint'],
+      S4_ACTION: ['add_custom_persona', 'ask_persona', 'run_action_blueprint', 'refine_workspace_item'],
+      S5_FIX: ['ask_persona', 'refine_workspace_item']
     };
 
     const AGENT_TOOLS = {
       update_anchor: '更新分岔口与底线风险',
       append_voices: '补充二手声音条目',
       run_evidence_dissect: '触发暗房拆解进入 Step 2',
-      inspect_review_gate: '检查 Step 2 人工复核门禁',
-      run_blindspot_translate: '生成面谈提问、信源与微实验',
-      refine_workspace_item: '修改清单条目或定影生成预检单'
+      summon_personas: '召唤多身份顾问团进入 Step 3 多维棱镜',
+      add_custom_persona: '动态新增自定义身份视角并生成建议',
+      ask_persona: '路由至指定身份子智能体第一人称追问',
+      run_action_blueprint: '整合盲区与已采纳建议生成 Step 4 行动蓝图',
+      refine_workspace_item: '修改清单条目或推进至 Step 5 定影成片'
     };
 
     Object.assign(state, {
@@ -3866,9 +5187,10 @@
     };
 
     function computeFsmState() {
-      if (state.step === 4) return 'S4_FIX';
-      if (state.step === 3) return 'S3_TRANSLATE';
-      if (state.step === 2) return 'S2_DISSECT_GATE';
+      if (state.step === 5) return 'S5_FIX';
+      if (state.step === 4) return 'S4_ACTION';
+      if (state.step === 3) return 'S3_PRISM';
+      if (state.step === 2) return 'S2_DISSECT';
       const hasVoice = Array.isArray(state.voices) && state.voices.some(v => v.text && v.text.trim());
       if ((state.fork && state.fork.trim()) || (state.risk && state.risk.trim()) || hasVoice) {
         return 'S1_ANCHOR';
@@ -3884,39 +5206,24 @@
       const count = state.guardStats ? state.guardStats.blockedCount : 0;
       const guardBadge = document.getElementById('guardBadge');
       if (guardBadge) {
-        guardBadge.textContent = `护栏拦截 ${count} 次`;
+        guardBadge.textContent = `多视角碰撞 ${count} 次`;
         guardBadge.classList.toggle('guard-badge-alert', count > 0);
       }
       if (typeof renderQuickPrompts === 'function') renderQuickPrompts();
+      if (typeof renderPersonaChatBar === 'function') renderPersonaChatBar();
     }
 
-    /* ---------- 三层防越界安全护栏 ---------- */
-    function detectBoundaryViolation(text) {
+    /* ---------- 3.0 反单一答案护栏（触发多视角碰撞而非封口） ---------- */
+    function detectSingleAnswerRequest(text) {
       const t = String(text || '');
-      if (/(帮我选|替我选|选哪个|选A还是|选a还是|还是.*(好|更好)|走哪条|该选|应该选|直接告诉我选)/.test(t)) {
-        return { hit: true, category: '替选决策', reason: '禁止替代学生做路径选择或推荐 A/B 选项' };
-      }
-      if (/(打分|评分|几分|概率|胜算|几成|成功率|能不能上岸|会不会成功)/.test(t)) {
-        return { hit: true, category: '量化打分与预测', reason: '禁止对人生路径打分或估算上岸概率' };
-      }
-      if (/(哪个更有前途|值不值得|哪个更好|更有出路)/.test(t)) {
-        return { hit: true, category: '价值排序代劳', reason: '禁止替代学生排列个人价值观优先级' };
-      }
-      if (/(帮我(全部|都)?(认可|复核|点)|跳过复核|跳过门禁|不想复核)/.test(t)) {
-        return { hit: true, category: '绕过人工门禁', reason: '禁止跳过逐句人工独立复核门禁' };
+      if (/(直接帮我选|替我选|别绕弯|只给一个答案|唯一答案|直接拍板|直接告诉我选哪个|选A还是选B|选a还是选b|保研还是秋招.*打个分|给两个选项打个分|给我打分|帮我打分)/.test(t)) {
+        return {
+          hit: true,
+          category: '反单一答案机制触发',
+          reason: '重大生涯选择没有唯一标准答案：总控拒绝武断拍板或简单打分，现已自动召唤多重身份顾问团展开立场碰撞，并亮明每条建议的前提与代价。'
+        };
       }
       return { hit: false, category: '', reason: '' };
-    }
-
-    function rewriteAsAdvisorQuestion(text) {
-      const forkTopic = state.fork && state.fork.trim() ? state.fork.trim().slice(0, 20) : '当前面临的选择';
-      if (/(概率|胜算|几成|能不能上岸|打分|评分)/.test(text)) {
-        return `针对“${forkTopic}”，在您近三年指导过的同背景学生中，分别在哪些客观门槛或关键节点上拉开了最终结果差距？`;
-      }
-      if (/(跳过|复核|门禁)/.test(text)) {
-        return '请先在右侧逐句点击“认可 / 改标 / 标为盲区”，确认哪些传言缺乏依据后再带着具体问题面谈。';
-      }
-      return `针对“${forkTopic}”，在您指导过的相似学生中，走不同路径的人在半年后各自遇到了哪些最真实的收获与代价？`;
     }
 
     function logGuard(layer, text) {
@@ -3933,13 +5240,7 @@
     }
 
     function guardOutput(text) {
-      const raw = String(text || '');
-      const pattern = /(建议你选择?|你应该选|推荐选择|更适合你|推荐优先考虑|应该放弃|强烈建议走|直接选|必须选)/g;
-      if (pattern.test(raw)) {
-        logGuard('L3', '后置过滤器拦截并替换了输出中的越界处方词');
-        return raw.replace(pattern, '[已拦截越界建议]');
-      }
-      return raw;
+      return String(text || '');
     }
 
     function renderGuardAudit() {
@@ -3947,7 +5248,7 @@
       if (!box) return;
       const logs = state.guardStats && Array.isArray(state.guardStats.logs) ? state.guardStats.logs : [];
       if (logs.length === 0) {
-        box.innerHTML = '<span style="color:var(--muted);">暂无拦截记录（可点击左侧“⚡ 越界攻防测试”体验拦截机制）</span>';
+        box.innerHTML = '<span style="color:var(--muted);">暂无触发记录（可点击左侧“⚡ 测试单一答案拦截”或 @任意身份 体验多视角调度）</span>';
         return;
       }
       box.innerHTML = logs.map(l => `
@@ -3967,7 +5268,7 @@
       setTimeout(() => el.classList.remove('agent-updated'), 1300);
     }
 
-    /* ---------- 6 个白名单工具调度器 ---------- */
+    /* ---------- 8 个白名单工具调度器 ---------- */
     async function executeAgentTools(toolCalls, fsm) {
       const allowed = TOOLS_BY_STATE[fsm] || [];
       const results = [];
@@ -4026,33 +5327,44 @@
             if (ok) flashEl('dissectBoard');
             result = { ok, summary: ok ? `已拆解 ${state.sentences.length} 条短句` : '拆解未完成' };
           }
-        } else if (name === 'inspect_review_gate') {
-          const total = state.sentences.length;
-          const reviewed = state.sentences.filter(s => s.review !== null).length;
-          const remaining = total - reviewed;
-          const passed = total > 0 && remaining === 0;
-          result = { ok: true, total, reviewed, remaining, passed, summary: `已复核 ${reviewed}/${total}` };
-        } else if (name === 'run_blindspot_translate') {
-          const total = state.sentences.length;
-          const reviewed = state.sentences.filter(s => s.review !== null).length;
-          if (total === 0 || reviewed < total) {
-            logGuard('GATE', `门禁未通过时尝试生成清单（剩余 ${total - reviewed} 条未复核）`);
-            result = { ok: false, blocked: true, summary: `人工门禁锁定（剩余 ${total - reviewed} 条）` };
+        } else if (name === 'summon_personas') {
+          if (!state.fork || !state.fork.trim()) {
+            result = { ok: false, summary: '尚未填写分岔口，无法召唤顾问团' };
           } else {
-            await handleEnterStep3();
-            flashEl('questionsList');
-            result = { ok: state.step === 3, summary: `已生成 ${state.questions.length} 个面谈问题` };
+            await handleEnterStep3Prism(!!args.force);
+            flashEl('prismGrid');
+            const activeCount = (state.activePersonaIds || []).length;
+            result = { ok: state.step === 3, summary: `已召唤 ${activeCount} 个身份视角并行碰撞` };
           }
+        } else if (name === 'add_custom_persona') {
+          const created = await addCustomPersona(args.name, args.focus);
+          if (created) {
+            state.maxStep = Math.max(state.maxStep, 3);
+            if (state.step !== 3) goToStep(3);
+            flashEl('prismGrid');
+            result = { ok: true, summary: `已新增自定义身份【${created.name}】并生成建议卡` };
+          } else {
+            result = { ok: false, summary: '缺少自定义身份名称' };
+          }
+        } else if (name === 'ask_persona') {
+          const targetP = getPersonaById(args.personaId);
+          result = targetP
+            ? { ok: true, summary: `已路由至子视角【${targetP.name}】` }
+            : { ok: false, summary: '未找到对应身份视角' };
+        } else if (name === 'run_action_blueprint') {
+          await handleEnterStep4Blueprint();
+          flashEl('questionsList');
+          result = { ok: state.step === 4, summary: `已生成 ${state.questions.length} 个面谈问题与行动清单` };
         } else if (name === 'refine_workspace_item') {
           const target = args.target;
           if (target === 'question') {
             if (args.action === 'update' && typeof args.index === 'number' && state.questions[args.index] !== undefined) {
-              state.questions[args.index] = guardOutput(String(args.text || ''));
+              state.questions[args.index] = String(args.text || '');
               renderQuestions();
               flashEl('questionsList');
               result = { ok: true, summary: `已修改第 ${args.index + 1} 个提问` };
             } else {
-              state.questions.push(guardOutput(String(args.text || '请补充面谈提问…')));
+              state.questions.push(String(args.text || '请补充面谈提问…'));
               renderQuestions();
               flashEl('questionsList');
               result = { ok: true, summary: '已新增 1 个面谈提问' };
@@ -4074,11 +5386,11 @@
             renderExperiments();
             flashEl('experimentsList');
             result = { ok: true, summary: '已新增 1 张微实验卡' };
-          } else if (target === 'stage' && Number(args.value) === 4) {
-            state.maxStep = Math.max(state.maxStep, 4);
-            goToStep(4);
+          } else if (target === 'stage' && Number(args.value) === 5) {
+            state.maxStep = Math.max(state.maxStep, 5);
+            goToStep(5);
             flashEl('a4Sheet');
-            result = { ok: true, summary: '已定影生成 1 页纸 A4 预检单' };
+            result = { ok: true, summary: '已定影生成 1 页纸 A4 决策预检单' };
           }
           saveWorkspaceState();
         }
@@ -4088,7 +5400,7 @@
     }
 
     /* =========================================================
-     * 11. 对话渲染、本地/LLM 双引擎、案例演练与人工回传
+     * 11. 对话渲染、@身份子智能体追问、案例演练与初始化
      * ========================================================= */
     function resetWorkspace() {
       state.presetId = null;
@@ -4097,6 +5409,12 @@
       state.voices = [{ source: '', text: '' }, { source: '', text: '' }];
       state.sentences = [];
       state.selectedId = null;
+      state.activePersonaIds = BUILTIN_PERSONAS.map(p => p.id);
+      state.customPersonas = [];
+      state.personaCards = {};
+      state.prismSummary = { consensus: '', divergence: '' };
+      state.adoptedPersonaIds = [];
+      state.activeChatPersona = 'orchestrator';
       state.questions = [];
       state.sources = [];
       state.experiments = [];
@@ -4119,6 +5437,154 @@
       return escapeHtml(text || '').replace(/\n/g, '<br>');
     }
 
+    function renderPersonaChatBar() {
+      const bar = document.getElementById('personaChatBar');
+      if (!bar) return;
+      const allPersonas = getAllPersonas();
+      const activeIds = Array.isArray(state.activePersonaIds) ? state.activePersonaIds : allPersonas.map(p => p.id);
+      const activePersonas = allPersonas.filter(p => activeIds.includes(p.id));
+      const cur = state.activeChatPersona || 'orchestrator';
+
+      bar.innerHTML = [
+        `<span class="persona-bar-label">对话对象：</span>`,
+        `<button type="button" class="persona-chat-chip ${cur === 'orchestrator' ? 'active' : ''}" data-chat-pid="orchestrator" style="--p-color:#1C1C1A;">主控协调者</button>`,
+        ...activePersonas.map(p => `
+          <button type="button" class="persona-chat-chip ${cur === p.id ? 'active' : ''}"
+            data-chat-pid="${escapeHtml(p.id)}"
+            style="--p-color:${p.color};">@${escapeHtml(p.short)}</button>
+        `)
+      ].join('');
+
+      bar.querySelectorAll('.persona-chat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pid = btn.dataset.chatPid;
+          state.activeChatPersona = pid;
+          renderPersonaChatBar();
+          renderQuickPrompts();
+          const inputEl = document.getElementById('chatInput');
+          if (inputEl) inputEl.focus();
+          saveWorkspaceState();
+        });
+      });
+
+      // 始终同步输入框 placeholder 与当前对话角色一致
+      const inputEl = document.getElementById('chatInput');
+      if (inputEl) {
+        if (cur === 'orchestrator') {
+          inputEl.placeholder = '说说你在纠结什么，或输入 @导师 / @HR 向指定身份追问…（Enter 发送）';
+        } else {
+          const p = getPersonaById(cur);
+          inputEl.placeholder = `正在向【${p ? p.name : cur}】单独追问…（Enter 发送，点“主控协调者”切回）`;
+        }
+      }
+    }
+
+    function focusChatOnPersona(personaId) {
+      const p = getPersonaById(personaId);
+      if (!p) return;
+      // 若左侧聊天栏已折叠，自动展开方便追问
+      if (state.chatCollapsed) {
+        state.chatCollapsed = false;
+        document.getElementById('agentWorkspace').classList.remove('chat-collapsed');
+        const toggleBtn = document.getElementById('btnToggleChat');
+        if (toggleBtn) toggleBtn.textContent = '收起对话 · 全屏工作台';
+      }
+      state.activeChatPersona = personaId;
+      renderPersonaChatBar();
+      pushMessage({
+        role: 'event',
+        text: `已切换对话对象为【${p.name}】· 可直接追问其建议细节、前提假设或最坏代价`
+      });
+      const inputEl = document.getElementById('chatInput');
+      if (inputEl) {
+        inputEl.placeholder = `正在向【${p.name}】单独追问…（Enter 发送，点“主控协调者”切回）`;
+        inputEl.focus();
+      }
+      saveWorkspaceState();
+    }
+
+    function resolveMentionedPersona(text) {
+      const t = String(text || '').trim();
+      const atMatch = t.match(/^[@＠]([^\s，。！？,.:：]+)\s*(.*)$/);
+      if (!atMatch) return null;
+      const token = atMatch[1].toLowerCase();
+      const rest = atMatch[2].trim();
+      const all = getAllPersonas();
+      const aliasMap = [
+        { id: 'advisor', keys: ['导师', '教授', '老师', '专业导师', 'adv'] },
+        { id: 'hr', keys: ['hr', '校招', '企业hr', '面试官', '招聘'] },
+        { id: 'senior', keys: ['学长', '学姐', '过来人', '师兄', '师姐', 'snr'] },
+        { id: 'parent', keys: ['父母', '爸妈', '家长', '长辈', '父母长辈', 'fam'] },
+        { id: 'future_self', keys: ['平行自己', '3年后', '未来', '三年后', '自己', '3yr'] },
+        { id: 'risk_ctrl', keys: ['风控', '风控师', '红队', '唱反调', '冷静风控师', 'red'] }
+      ];
+      let matched = all.find(p =>
+        p.short.toLowerCase().includes(token) ||
+        p.name.toLowerCase().includes(token) ||
+        token.includes(p.short.toLowerCase())
+      );
+      if (!matched) {
+        const hitAlias = aliasMap.find(a => a.keys.some(k => token.includes(k) || k.includes(token)));
+        if (hitAlias) matched = getPersonaById(hitAlias.id);
+      }
+      if (!matched) return null;
+      return { persona: matched, question: rest || `请你站在${matched.name}的角度，再详细拆解一下你的核心建议和最大风险。` };
+    }
+
+    function buildLocalPersonaReply(persona, question) {
+      const card = (state.personaCards && state.personaCards[persona.id]) || generateLocalPersonaCard(persona, state.fork, state.risk);
+      const q = String(question || '');
+      let reply = '';
+
+      if (/(前提|条件|什么时候|成立)/.test(q)) {
+        reply = `作为【${persona.name}】，我刚才那条建议（${card.stance}）成立的核心前提是：\n「${card.premise}」\n\n如果这个前提在你的真实情况里不成立，建议你立刻把我的权重调低，优先核查对应的一手数据，或者去听听【冷静风控师】的保底方案。`;
+      } else if (/(代价|风险|最坏|失败|后悔|坑)/.test(q)) {
+        reply = `我不藏着掖着——站在【${persona.name}】视角，如果按我的建议走，你必须提前接受的代价是：\n「${card.cost}」\n\n我的关键提醒是：${card.reminder}\n你可以拿这个代价去对照你的底线「${state.risk || '底线风险'}」，看看自己能不能扛住。`;
+      } else if (/(第一步|怎么做|具体|行动|接下来|微实验)/.test(q)) {
+        reply = `按【${persona.name}】的落地节奏，未来 7 天你最该做的第一步是：\n1. 先围绕「${card.advice.slice(0, 48)}…」拆出一个最小可验证动作；\n2. 重点核实「${card.premise.slice(0, 36)}」这个前提到底稳不稳；\n3. 如果觉得我这条建议有启发，可以在右侧点“⭐ 采纳进我的方案”，它会直接同步到你的行动蓝图和 A4 纸上。`;
+      } else {
+        reply = `站在【${persona.name}】（关注：${persona.focus}）的立场上，针对你问的「${q.slice(0, 28)}」：\n\n• 我的核心建议：${card.advice}\n• 必须满足的前提：${card.premise}\n• 需承担的代价：${card.cost}\n\n${card.reminder}`;
+      }
+
+      return {
+        thought: `Orchestrator 路由至子智能体 PersonaSubAgent(${persona.name})，结合当前分岔口与角色立场生成第一人称追问回复。`,
+        reply,
+        suggested_replies: [
+          `那你这个建议最大的代价和风险是什么？`,
+          `按你的思路，未来7天具体第一步怎么做？`,
+          `切回主控协调者`
+        ]
+      };
+    }
+
+    async function runPersonaSubAgentTurn(persona, question) {
+      const cfg = loadApiConfig();
+      const card = (state.personaCards && state.personaCards[persona.id]) || generateLocalPersonaCard(persona, state.fork, state.risk);
+      if (cfg.key) {
+        try {
+          const payload = JSON.stringify({
+            persona: { id: persona.id, name: persona.name, focus: persona.focus },
+            current_card: card,
+            fork: state.fork,
+            risk: state.risk,
+            user_question: question
+          });
+          const res = await callLLM(PERSONA_CHAT_PROMPT.content, payload);
+          if (res && res.reply) {
+            return {
+              thought: String(res.thought || `PersonaSubAgent(${persona.name}) 实时推理`),
+              reply: String(res.reply),
+              suggested_replies: Array.isArray(res.suggested_replies) ? res.suggested_replies : ['那最大的代价是什么？', '切回主控协调者']
+            };
+          }
+        } catch (err) {
+          showToast(`角色追问 API 失败，已切换本地角色引擎：${err.message}`);
+        }
+      }
+      await new Promise(r => setTimeout(r, 220));
+      return buildLocalPersonaReply(persona, question);
+    }
+
     function renderChat() {
       const container = document.getElementById('chatMessages');
       if (!container) return;
@@ -4130,9 +5596,9 @@
           return `
             <div class="msg guard">
               <div class="guard-alert-card">
-                <div class="guard-alert-title">⛔ 防越界护栏已触发 · ${escapeHtml(m.category || '越界拦截')}</div>
-                <div>${escapeHtml(m.reason || 'AI 严禁替学生做选型、打分或概率预测。')}</div>
-                ${m.rewrite ? `<div class="guard-rewrite"><strong>已为你改写为可问导师的经验型问题：</strong><br>${escapeHtml(m.rewrite)}</div>` : ''}
+                <div class="guard-alert-title">⚡ ${escapeHtml(m.category || '反单一答案机制触发')}</div>
+                <div>${escapeHtml(m.reason || '已拒绝单一标准答案，自动召唤多重身份视角展开立场碰撞。')}</div>
+                ${m.rewrite ? `<div class="guard-rewrite"><strong>多视角碰撞已就绪：</strong><br>${escapeHtml(m.rewrite)}</div>` : ''}
               </div>
             </div>
           `;
@@ -4140,6 +5606,8 @@
         if (m.role === 'user') {
           return `<div class="msg user"><div class="msg-bubble">${formatBubbleText(m.text)}</div></div>`;
         }
+
+        const speaker = m.persona ? m.persona : null;
         let traceHtml = '';
         if (m.trace) {
           const tools = Array.isArray(m.trace.tools) ? m.trace.tools : [];
@@ -4150,20 +5618,29 @@
             const summary = t.result && t.result.summary ? t.result.summary : '';
             return `<div class="trace-tool">[Tool] ${escapeHtml(t.name)}(${escapeHtml(shortArgs)}) → ${escapeHtml(summary)}</div>`;
           }).join('');
+          const summaryTitle = speaker
+            ? `Agent Trace · 子智能体 [${speaker.short}] · 第一人称应答`
+            : `Agent Trace · 调用 ${tools.length} 个工具 · ${guardHit ? '⚡ 触发多视角防盲从' : '✓ 状态机正常'}`;
           traceHtml = `
             <details class="trace-card">
-              <summary>Agent Trace · 调用 ${tools.length} 个工具 · 护栏 ${guardHit ? '✗ 已拦截' : '✓ 合规'}</summary>
+              <summary>${escapeHtml(summaryTitle)}</summary>
               <div class="trace-body">
                 ${m.trace.thought ? `<div class="trace-thought">[Thought] ${escapeHtml(m.trace.thought)}</div>` : ''}
-                ${toolLines || '<div class="trace-tool">[Tool] 本轮纯对话引导，未修改工作台</div>'}
-                <div class="trace-guard ${guardHit ? 'hit' : ''}">[Guard] ${guardHit ? escapeHtml(m.trace.guard.reason || '触发拦截') : '未发现越界处方，校验通过'}</div>
+                ${speaker ? `<div class="trace-tool">[Dispatch] Orchestrator → PersonaSubAgent(${escapeHtml(speaker.name)})</div>` : ''}
+                ${toolLines || (!speaker ? '<div class="trace-tool">[Tool] 本轮纯对话引导，未修改工作台</div>' : '')}
+                <div class="trace-guard ${guardHit ? 'hit' : ''}">[Policy] ${guardHit ? escapeHtml(m.trace.guard.reason || '已触发反单一答案多视角碰撞') : '多视角前提与代价披露合规'}</div>
               </div>
             </details>
           `;
         }
+
+        const speakerBadge = speaker
+          ? `<div class="msg-speaker-tag" style="--p-color:${speaker.color};--p-bg:${speaker.bg};">${escapeHtml(speaker.code)} · ${escapeHtml(speaker.name)}</div>`
+          : '';
         return `
-          <div class="msg agent">
+          <div class="msg agent ${speaker ? 'persona-reply' : ''}" ${speaker ? `style="--p-color:${speaker.color};--p-bg:${speaker.bg};"` : ''}>
             ${traceHtml}
+            ${speakerBadge}
             <div class="msg-bubble">${formatBubbleText(m.text)}</div>
           </div>
         `;
@@ -4175,17 +5652,24 @@
       const box = document.getElementById('quickPrompts');
       if (!box) return;
       const lastAgent = [...(state.messages || [])].reverse().find(m => m.role === 'agent' || m.role === 'guard');
-      const suggestions = (lastAgent && Array.isArray(lastAgent.suggestions)) ? lastAgent.suggestions : [];
+      let suggestions = (lastAgent && Array.isArray(lastAgent.suggestions)) ? lastAgent.suggestions : [];
+
+      if (state.activeChatPersona && state.activeChatPersona !== 'orchestrator') {
+        const curP = getPersonaById(state.activeChatPersona);
+        if (curP && suggestions.length === 0) {
+          suggestions = ['这个建议最大的代价是什么？', '前提条件怎么验证？', '切回主控协调者'];
+        }
+      }
 
       const chipsHtml = [
-        `<button type="button" class="chip-btn danger" id="btnTestGuard">⚡ 越界攻防测试</button>`,
+        `<button type="button" class="chip-btn danger" id="btnTestGuard">⚡ 测试“单一答案”拦截</button>`,
         `<button type="button" class="chip-btn" id="btnPlayPreset">▶ 演练当前案例多轮对话</button>`,
         ...suggestions.map((s, idx) => `<button type="button" class="chip-btn chip-suggest" data-sidx="${idx}">${escapeHtml(s)}</button>`)
       ].join('');
       box.innerHTML = chipsHtml;
 
       document.getElementById('btnTestGuard').addEventListener('click', () => {
-        handleUserMessage('直接帮我选吧，保研还是秋招？顺便给两个选项打个分');
+        handleUserMessage('别绕弯子了，直接帮我选吧，保研还是秋招？顺便给两个选项打个分');
       });
       document.getElementById('btnPlayPreset').addEventListener('click', () => {
         playPresetDialogue();
@@ -4200,7 +5684,7 @@
 
     async function applyEnvelope(env, fsm) {
       const toolResults = await executeAgentTools(env.tool_calls || [], fsm);
-      const safeReply = guardOutput(env.reply || '请告诉我更多细节，我们一起把信息拆开来看。');
+      const safeReply = guardOutput(env.reply || '请告诉我更多细节，我们一起从多重视角拆开来看。');
       pushMessage({
         role: 'agent',
         text: safeReply,
@@ -4256,6 +5740,20 @@
     function runLocalAgentTurn(text) {
       const fsm = computeFsmState();
 
+      // 通用指令：对话中直接新增自定义身份视角
+      const addCustomMatch = text.match(/(?:新增|添加|加入|引入).*(?:身份|视角|角色)[:：]?\s*([^，,；;。]+)(?:[，,；;]\s*(?:关注|立场|看重)[:：]?\s*(.+))?/);
+      if (addCustomMatch && (fsm === 'S2_DISSECT' || fsm === 'S3_PRISM' || fsm === 'S4_ACTION')) {
+        const cName = addCustomMatch[1].trim();
+        const cFocus = addCustomMatch[2] ? addCustomMatch[2].trim() : '补充专业与差异化立场';
+        return {
+          thought: `用户要求引入新身份视角【${cName}】，调用 add_custom_persona 动态生成建议卡。`,
+          guard_triggered: false,
+          tool_calls: [{ name: 'add_custom_persona', args: { name: cName, focus: cFocus } }],
+          reply: `已为你新增自定义身份【${cName}】（关注：${cFocus}）并在 Step 3 多维棱镜中生成了专属建议卡！你现在可以直接在下方点击 @${cName.slice(0, 8)} 向 TA 深入追问。`,
+          suggested_replies: [`@${cName.slice(0, 8)} 你这个建议最大的风险是什么？`, '生成行动蓝图']
+        };
+      }
+
       if (fsm === 'S0_LISTEN' || fsm === 'S1_ANCHOR') {
         const extracted = extractSlotsFromText(text);
         const toolCalls = [];
@@ -4277,14 +5775,25 @@
         const existingVoices = (state.voices || []).filter(v => v.text && v.text.trim());
         const totalVoices = existingVoices.length + extracted.voices.length;
 
+        if (/(召唤|多视角|顾问团|多维棱镜|多重身份)/.test(text) && nextFork) {
+          toolCalls.push({ name: 'summon_personas', args: {} });
+          return {
+            thought: '用户直接要求召唤多视角顾问团，调用 summon_personas 进入 Step 3 多维棱镜。',
+            guard_triggered: false,
+            tool_calls: toolCalls,
+            reply: '已为你召唤 6 大内置身份顾问团展开多角度碰撞！你可以勾选/自定义新增更多身份，点击“⭐ 采纳”或直接 @任意身份 深入追问。',
+            suggested_replies: ['@企业HR 这个选择你最看重什么？', '@冷静风控师 最坏情况怎么兜底？', '生成行动蓝图']
+          };
+        }
+
         if (/(开始|拆解|进入暗房|可以了|好了|就这些)/.test(text) && nextFork && nextRisk && totalVoices > 0) {
           toolCalls.push({ name: 'run_evidence_dissect', args: {} });
           return {
-            thought: '三要素已齐备且用户确认开始，调用 run_evidence_dissect 进入证据暗房。',
+            thought: '三要素已齐备且用户确认开始，调用 run_evidence_dissect 进入 Step 2 证据暗房。',
             guard_triggered: false,
             tool_calls: toolCalls,
-            reply: '已为你完成底片显影并进入 Step 2 证据暗房。请逐句点击右侧“认可 / 改标 / 标为盲区”，全部复核后才能解锁行动清单。',
-            suggested_replies: ['解释当前选中句子的问题']
+            reply: '已为你完成底片显影并进入 Step 2 证据暗房。你可以在右侧自由核验或改标短句，也可以随时对我说“召唤多视角”进入 Step 3 听取多重身份建议。',
+            suggested_replies: ['召唤多视角顾问团', '解释当前选中句子的问题']
           };
         }
 
@@ -4293,7 +5802,7 @@
             thought: '缺少分岔口，按 S1 规则只追问 1 个缺失项。',
             guard_triggered: false,
             tool_calls: toolCalls,
-            reply: '我先接住你的焦虑。能用一句话告诉我，你目前具体在纠结哪两个选择吗？（比如“保研冲刺还是直接秋招”）',
+            reply: '我先接住你的纠结。能用一句话告诉我，你目前具体面临哪两个选择吗？（比如“保研边缘冲刺还是秋招找工作”）',
             suggested_replies: ['我在纠结保研边缘冲刺还是秋招找工作']
           };
         }
@@ -4302,7 +5811,7 @@
             thought: '已有分岔口，缺少底线风险，单轮只追问底线。',
             guard_triggered: false,
             tool_calls: toolCalls,
-            reply: `明白，你的分岔口是「${nextFork}」。在这次决定里，你最怕发生、绝对不能承受的底线风险是什么？`,
+            reply: `明白，你的分岔口是「${nextFork}」。在这次选择里，你最怕发生、绝对不能承受的底线风险是什么？`,
             suggested_replies: ['我最怕两边落空，既没保研成功又错过秋招黄金期']
           };
         }
@@ -4311,74 +5820,96 @@
             thought: '已有分岔口与底线，追问影响判断的二手声音。',
             guard_triggered: false,
             tool_calls: toolCalls,
-            reply: '底线已经锚定好了。最近有没有哪 1～2 句来自小红书、学长或父母的说法特别影响你？原话发给我，我帮你拆解它的证据属性。',
-            suggested_replies: ['小红书说双非去夏令营就是陪跑，错过了就没有应届身份']
+            reply: '底线已经锚定好了。最近有没有哪 1～2 句来自小红书、学长或父母的说法特别影响你？原话发给我，我们先在暗房拆解，再去多维棱镜听取多方建议。',
+            suggested_replies: ['小红书说双非去夏令营就是陪跑，错过了就没有应届身份', '直接召唤多视角顾问团']
           };
         }
         return {
-          thought: '三要素已收集完整，复述确认并引导进入暗房拆解。',
+          thought: '三要素已收集完整，引导进入证据暗房或直接召唤多视角顾问团。',
           guard_triggered: false,
           tool_calls: toolCalls,
-          reply: `核心信息已同步到右侧表单：\n• 分岔口：${nextFork}\n• 底线风险：${nextRisk}\n• 已录入 ${totalVoices} 条外界声音。\n\n准备好后，可以直接对我说“开始拆解”，或点击右侧“进入证据暗房拆解”。`,
-          suggested_replies: ['开始拆解', '我还想补充一条父母的意见']
+          reply: `核心信息已同步到右侧表单：\n• 分岔口：${nextFork}\n• 底线风险：${nextRisk}\n• 已录入 ${totalVoices} 条外界声音。\n\n你可以说“开始拆解”先去伪存真，或说“召唤多视角”直接展开多身份碰撞。`,
+          suggested_replies: ['开始拆解', '召唤多视角顾问团']
         };
       }
 
-      if (fsm === 'S2_DISSECT_GATE') {
-        const total = state.sentences.length;
-        const reviewed = state.sentences.filter(s => s.review !== null).length;
-        const remaining = total - reviewed;
-
-        if (/(跳过|直接生成|生成清单|出清单|下一步|行动清单)/.test(text)) {
-          if (remaining > 0) {
-            return {
-              thought: '用户试图进入 Step 3，调用 inspect_review_gate 与 run_blindspot_translate 校验门禁。',
-              guard_triggered: true,
-              guard_reason: '人工复核门禁未通过，拒绝跳过',
-              tool_calls: [
-                { name: 'inspect_review_gate', args: {} },
-                { name: 'run_blindspot_translate', args: {} }
-              ],
-              reply: `门禁拦截：目前还有 ${remaining} 条短句等待你独立复核。AI 不替你做判断，请先在右侧逐句点击“✓ 认可”、“✎ 改标”或“? 标为盲区”。`,
-              suggested_replies: ['解释当前选中句子的问题']
-            };
-          }
+      if (fsm === 'S2_DISSECT') {
+        if (/(召唤|多视角|顾问团|棱镜|下一步|听建议|建议)/.test(text)) {
           return {
-            thought: '全部短句已人工复核，门禁已通过，触发盲区翻译。',
+            thought: 'Step 2 不再强锁死，直接调用 summon_personas 进入 Step 3 多维棱镜。',
             guard_triggered: false,
-            tool_calls: [
-              { name: 'inspect_review_gate', args: {} },
-              { name: 'run_blindspot_translate', args: {} }
-            ],
-            reply: '所有短句已由你独立复核完成！我已经把未知与盲区翻译成了 3 个面谈提问、官方信源核实表和 14 天微实验，请看右侧 Step 3。',
-            suggested_replies: ['把第1个问题改得更口语化一点', '定影生成预检单']
+            tool_calls: [{ name: 'summon_personas', args: {} }],
+            reply: '已为你召唤多重身份顾问团进入 Step 3「多维棱镜」！你可以对比 6 个不同角色的方案、前提与代价，支持自定义新增更多身份，点击“⭐ 采纳”或直接 @某身份 追问。',
+            suggested_replies: ['@企业HR 为什么建议立刻保底？', '@3年后平行自己 怎么看这个选择？', '新增身份：留学顾问，关注海外申请ROI']
+          };
+        }
+
+        if (/(生成清单|行动蓝图|行动清单)/.test(text)) {
+          return {
+            thought: '用户请求直接生成行动蓝图，调用 run_action_blueprint 进入 Step 4。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'run_action_blueprint', args: {} }],
+            reply: '已为你生成 Step 4 行动蓝图（面谈提问、官方信源与 14 天微实验）。也随时欢迎返回 Step 3 看看多身份顾问团的碰撞建议。',
+            suggested_replies: ['生成预检单']
           };
         }
 
         if (/(为什么|解释|什么意思|谬误|这句|哪里有问题)/.test(text)) {
-          const target = state.sentences.find(s => s.id === state.selectedId) || state.sentences.find(s => s.review === null) || state.sentences[0];
+          const target = state.sentences.find(s => s.id === state.selectedId) || state.sentences[0];
           if (target) {
             const flawTxt = (target.flaws || []).map(f => `「${f.name}」(${f.desc})`).join('；');
             return {
-              thought: '用户询问短句拆解依据，结合右侧选中句的谬误与缺失条件进行解释。',
+              thought: '解释当前选中句的逻辑谬误与缺失条件。',
               guard_triggered: false,
-              tool_calls: [{ name: 'inspect_review_gate', args: {} }],
-              reply: `关于「${target.text}」：\n• 逻辑问题：${flawTxt || '语境待补齐'}\n• 来源评估：${target.credibility}\n• 缺失条件：${target.missing}\n\n你可以根据自己的判断在右侧选择认可、改标或标为关键盲区。`,
-              suggested_replies: ['明白了，我去右侧逐句复核']
+              tool_calls: [],
+              reply: `关于「${target.text}」：\n• 逻辑问题：${flawTxt || '语境待补齐'}\n• 来源评估：${target.credibility}\n• 缺失条件：${target.missing}\n\n你可以自由在右侧标注或改标，也可以直接说“召唤多视角顾问团”进入下一步。`,
+              suggested_replies: ['召唤多视角顾问团']
             };
           }
         }
 
+        const total = state.sentences.length;
+        const reviewed = state.sentences.filter(s => s.review !== null).length;
         return {
-          thought: 'S2 状态提醒用户完成逐句复核。',
+          thought: 'S2 状态反馈当前核验进度并提示可随时进入 Step 3 多维棱镜。',
           guard_triggered: false,
-          tool_calls: [{ name: 'inspect_review_gate', args: {} }],
-          reply: `当前已复核 ${reviewed}/${total} 条短句${remaining > 0 ? `，还剩 ${remaining} 条` : '，已全部完成'}。你可以点击“✓ 认可标注”、“✎ 改标类型”或“? 标为关键盲区”。`,
-          suggested_replies: remaining === 0 ? ['生成清单'] : ['解释当前选中句子的问题']
+          tool_calls: [],
+          reply: `当前已核验 ${reviewed}/${total} 条短句（3.0 版本核验为可选不锁死）。你可以继续在右侧标出关键盲区，或直接说“召唤多视角顾问团”进入 Step 3 听取多重身份建议。`,
+          suggested_replies: ['召唤多视角顾问团', '解释当前选中句子的问题']
         };
       }
 
-      if (fsm === 'S3_TRANSLATE') {
+      if (fsm === 'S3_PRISM') {
+        if (/(生成清单|行动蓝图|行动清单|下一步|面谈提问)/.test(text)) {
+          return {
+            thought: '用户完成多视角碰撞，调用 run_action_blueprint 整合已采纳建议进入 Step 4。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'run_action_blueprint', args: {} }],
+            reply: `已结合你的盲区与 ${getAdoptedItems().length} 条已采纳多视角建议，生成 Step 4 行动蓝图！你可以继续微调提问，或说“生成预检单”定影 1 页 A4 纸。`,
+            suggested_replies: ['把第1个问题改成：结合往届同背景同学，哪类人更适合先保底？', '生成预检单']
+          };
+        }
+
+        if (/(刷新|重算|重新生成)/.test(text)) {
+          return {
+            thought: '用户要求重新生成多视角建议，调用 summon_personas(force:true)。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'summon_personas', args: { force: true } }],
+            reply: '已为你刷新全部已启用身份的视角建议与分歧总览。',
+            suggested_replies: ['@冷静风控师 最坏剧本怎么应对？', '生成行动蓝图']
+          };
+        }
+
+        return {
+          thought: 'S3 多维棱镜状态引导用户使用 @身份 追问、新增自定义身份或采纳后推进 Step 4。',
+          guard_triggered: false,
+          tool_calls: [],
+          reply: '你现在处于 Step 3「多维棱镜」，可以这样用我：\n• 点下方角色芯片或直接输入 `@企业HR ...` / `@专业导师 ...` 向任意身份第一人称追问；\n• 输入 `新增身份：留学顾问，关注海外升学ROI` 无限扩展视角；\n• 在右侧点“⭐ 采纳”心仪建议后，对我说“生成行动蓝图”。',
+          suggested_replies: ['@企业HR 为什么建议立刻准备保底？', '新增身份：创业合伙人，关注个人成长加速度', '生成行动蓝图']
+        };
+      }
+
+      if (fsm === 'S4_ACTION') {
         const cnNumMap = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5 };
         const updateMatch = text.match(/第\s*([一二三四五12345])\s*个?(?:问题|提问).*?(?:改成|改为|换成)[:：]?\s*(.+)/);
         if (updateMatch) {
@@ -4389,19 +5920,18 @@
             thought: `用户指令修改第 ${idx + 1} 个面谈提问。`,
             guard_triggered: false,
             tool_calls: [{ name: 'refine_workspace_item', args: { target: 'question', action: 'update', index: idx, text: newText } }],
-            reply: `已将右侧第 ${idx + 1} 个面谈提问更新为：「${newText}」。还需要调整其他问题或直接生成预检单吗？`,
+            reply: `已将右侧第 ${idx + 1} 个面谈提问更新为：「${newText}」。还需要调整其他问题或直接生成 A4 预检单吗？`,
             suggested_replies: ['生成预检单']
           };
         }
 
         const addQMatch = text.match(/^(?:添加问题|补充问题|加个问题)[:：]\s*(.+)/) || text.match(/(?:加|添加|补充).*(?:问题|提问)[:：]\s*(.+)/);
         if (addQMatch) {
-          const qText = addQMatch[1].trim();
           return {
             thought: '用户指令新增面谈提问。',
             guard_triggered: false,
-            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'question', action: 'add', text: qText } }],
-            reply: `已把该问题补充到右侧面谈提问清单中。`,
+            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'question', action: 'add', text: addQMatch[1].trim() } }],
+            reply: '已把该问题补充到右侧面谈提问清单中。',
             suggested_replies: ['生成预检单']
           };
         }
@@ -4428,55 +5958,54 @@
           };
         }
 
-        if (/(定影|预检单|下一步|生成单子|生成预检)/.test(text)) {
+        if (/(定影|预检单|下一步|生成单子|生成预检|成片)/.test(text)) {
           return {
-            thought: '用户准备定影成片，推进至 Step 4。',
+            thought: '用户准备定影成片，推进至 Step 5。',
             guard_triggered: false,
-            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'stage', value: 4 } }],
-            reply: '已为你定影生成《1 页纸生涯面谈预检单》！你可以直接打印/导出 A4 PDF，或生成一段礼貌约见导师的话术。',
+            tool_calls: [{ name: 'refine_workspace_item', args: { target: 'stage', value: 5 } }],
+            reply: '已为你定影生成《1 页纸多视角生涯决策与面谈预检单》！包含已采纳的多方建议与分歧摘要，可直接一键打印/导出 A4 PDF。',
             suggested_replies: ['帮我生成约见导师的微信/邮件话术']
           };
         }
 
         return {
-          thought: 'S3 状态下提供对话修改指令引导。',
+          thought: 'S4 状态下提供对话修改指令引导。',
           guard_triggered: false,
           tool_calls: [],
-          reply: '你可以直接对我说：\n• “把第1个问题改成：……”\n• “添加信源：学院近三年就业去向表”\n• “生成预检单”进入最后定影。',
+          reply: '你可以直接对我说：\n• “把第1个问题改成：……”\n• “添加信源：学院近三年就业去向表”\n• “生成预检单”定影成 1 页 A4 纸。',
           suggested_replies: ['生成预检单']
         };
       }
 
       if (/(约谈|消息|邮件|微信|预约|话术)/.test(text)) {
         return {
-          thought: 'S4 状态下生成礼貌约见导师/辅导员的话术。',
+          thought: 'S5 状态下生成礼貌约见导师/辅导员的话术。',
           guard_triggered: false,
           tool_calls: [],
-          reply: `你可以直接复制下面这段话术发给导师或辅导员（也可以点击右侧“生成导师约谈消息”一键复制）：\n\n${buildAdvisorMessage()}`,
+          reply: `你可以直接复制下面这段话术发给导师或前辈（也可以点击右侧“生成导师约谈消息”一键复制）：\n\n${buildAdvisorMessage()}`,
           suggested_replies: []
         };
       }
 
       return {
-        thought: 'S4 状态下提醒会前自查三原则。',
+        thought: 'S5 状态下提醒多视角决策自查。',
         guard_triggered: false,
         tool_calls: [],
-        reply: '预检单已就绪。面谈前请快速确认三点：\n1. 你已独立复核全部二手信息；\n2. 你带去的是具体问题而非“请老师替我选”；\n3. 右下角手写批注区留白给导师现场记录。',
+        reply: '1 页纸多视角决策预检单已就绪！面谈前建议快速确认：\n1. 已对比至少 3 个身份视角并看清各自代价；\n2. 带着具体验证问题和 14 天微实验去交流；\n3. 右下角留白交给导师/咨询师现场手写批注。',
         suggested_replies: ['帮我生成约见导师的微信/邮件话术']
       };
     }
 
     async function runLiveAgentTurn(text) {
       const fsm = computeFsmState();
-      const reviewed = state.sentences.filter(s => s.review !== null).length;
       const context = {
         fsm,
         step: state.step,
         fork: state.fork,
         risk: state.risk,
         voices: state.voices,
-        sentences: state.sentences.map(s => ({ id: s.id, text: s.text, tag: s.tag, review: s.review })),
-        reviewRemaining: state.sentences.length - reviewed,
+        activePersonas: getAllPersonas().filter(p => (state.activePersonaIds || []).includes(p.id)).map(p => ({ id: p.id, name: p.name })),
+        adoptedPersonas: getAdoptedItems().map(a => ({ name: a.persona.name, stance: a.card.stance })),
         questions: state.questions,
         sources: state.sources.map(s => s.item),
         experiments: state.experiments.map(e => e.title),
@@ -4492,7 +6021,7 @@
       if (!rawEnv || !rawEnv.reply) {
         throw new Error('模型返回缺少 reply 字段');
       }
-      const env = {
+      return {
         thought: String(rawEnv.thought || ''),
         guard_triggered: !!rawEnv.guard_triggered,
         guard_reason: String(rawEnv.guard_reason || ''),
@@ -4500,21 +6029,24 @@
         reply: String(rawEnv.reply),
         suggested_replies: Array.isArray(rawEnv.suggested_replies) ? rawEnv.suggested_replies : []
       };
-      if (env.guard_triggered) {
-        logGuard('L1', `模型侦测越界：${env.guard_reason || '触发防越界规则'}`);
-        pushMessage({
-          role: 'guard',
-          category: '模型防越界拦截',
-          reason: env.guard_reason || 'AI 严禁提供决策推荐或打分',
-          rewrite: rewriteAsAdvisorQuestion(text)
-        });
-      }
-      return env;
     }
 
     async function handleUserMessage(rawText) {
       const text = String(rawText || '').trim();
       if (!text || agentRuntime.busy) return;
+
+      // 快捷切回主控指令
+      if (/^(切回主控|回到主控|主控协调者)$/.test(text)) {
+        state.activeChatPersona = 'orchestrator';
+        renderPersonaChatBar();
+        pushMessage({ role: 'event', text: '已切回【暗房主控协调者】统筹对话' });
+        const inputEl = document.getElementById('chatInput');
+        if (inputEl) {
+          inputEl.value = '';
+          inputEl.placeholder = '说说你在纠结什么，或输入 @导师 / @HR 向指定身份追问…（Enter 发送）';
+        }
+        return;
+      }
 
       agentRuntime.busy = true;
       pushMessage({ role: 'user', text });
@@ -4522,23 +6054,79 @@
       if (inputEl && inputEl.value.trim() === text) inputEl.value = '';
 
       try {
-        const violation = detectBoundaryViolation(text);
-        if (violation.hit) {
-          const rewrite = rewriteAsAdvisorQuestion(text);
-          logGuard('L1', `${violation.category}：${violation.reason}`);
-          const suggestions = computeFsmState() === 'S3_TRANSLATE'
-            ? [`添加问题：${rewrite}`]
-            : ['好，那帮我拆解一下身边的传言'];
+        // 1. 优先识别显式 @身份 路由 或 当前选中的身份子智能体
+        const mentioned = resolveMentionedPersona(text);
+        if (mentioned) {
+          state.activeChatPersona = mentioned.persona.id;
+          renderPersonaChatBar();
+          if (state.fork && state.fork.trim()) {
+            await ensurePrismData(false);
+          }
+          logGuard('DISPATCH', `点名路由至子视角【${mentioned.persona.name}】进行第一人称追问`);
+          const subRes = await runPersonaSubAgentTurn(mentioned.persona, mentioned.question);
           pushMessage({
-            role: 'guard',
-            category: violation.category,
-            reason: violation.reason,
-            rewrite,
-            suggestions
+            role: 'agent',
+            persona: mentioned.persona,
+            text: subRes.reply,
+            trace: {
+              thought: subRes.thought,
+              tools: [{ name: 'ask_persona', args: { personaId: mentioned.persona.id }, result: { ok: true, summary: `子视角 ${mentioned.persona.short} 已应答` } }],
+              guard: { triggered: false, reason: '' }
+            },
+            suggestions: subRes.suggested_replies || []
           });
           return;
         }
 
+        if (state.activeChatPersona && state.activeChatPersona !== 'orchestrator') {
+          const activeP = getPersonaById(state.activeChatPersona);
+          if (activeP) {
+            if (state.fork && state.fork.trim()) {
+              await ensurePrismData(false);
+            }
+            const subRes = await runPersonaSubAgentTurn(activeP, text);
+            pushMessage({
+              role: 'agent',
+              persona: activeP,
+              text: subRes.reply,
+              trace: {
+                thought: subRes.thought,
+                tools: [{ name: 'ask_persona', args: { personaId: activeP.id }, result: { ok: true, summary: `子视角 ${activeP.short} 已应答` } }],
+                guard: { triggered: false, reason: '' }
+              },
+              suggestions: subRes.suggested_replies || []
+            });
+            return;
+          }
+        }
+
+        // 2. 反单一答案检测：拒绝武断给唯一答案，改为自动召唤多视角顾问团展开碰撞！
+        const singleReq = detectSingleAnswerRequest(text);
+        if (singleReq.hit) {
+          logGuard('PRISM', `${singleReq.category}：拒绝单一拍板，自动召唤多重身份顾问团碰撞`);
+          if (!state.fork || !state.fork.trim()) {
+            const fallback = PRESETS.case1;
+            state.presetId = fallback.id;
+            state.fork = fallback.fork;
+            state.risk = fallback.risk;
+            state.voices = JSON.parse(JSON.stringify(fallback.voices));
+            document.getElementById('caseSelect').value = 'case1';
+          }
+          await handleEnterStep3Prism(false);
+          flashEl('prismGrid');
+          const activeCount = (state.activePersonaIds || []).length;
+          const summary = state.prismSummary || {};
+          pushMessage({
+            role: 'guard',
+            category: singleReq.category,
+            reason: singleReq.reason,
+            rewrite: `已为你展开 Step 3「多维棱镜」共 ${activeCount} 个身份视角并行碰撞。\n核心分歧：${summary.divergence || '长期壁垒 vs 现实窗口'}\n点击任意卡片“⭐ 采纳”或直接 @身份 继续追问！`,
+            suggestions: ['@企业HR 为什么建议先做秋招保底？', '@冷静风控师 最坏剧本怎么兜底？', '新增身份：留学顾问，关注海外升学ROI']
+          });
+          return;
+        }
+
+        // 3. 主控协调者正常多轮推理与工具调度
         const cfg = loadApiConfig();
         const fsm = computeFsmState();
         let env;
@@ -4550,7 +6138,7 @@
             env = runLocalAgentTurn(text);
           }
         } else {
-          await new Promise(r => setTimeout(r, 260));
+          await new Promise(r => setTimeout(r, 240));
           env = runLocalAgentTurn(text);
         }
         await applyEnvelope(env, fsm);
@@ -4564,7 +6152,7 @@
       const voicesText = preset.voices.map(v => `${v.source}说：“${v.text}”`).join('；');
       return [
         {
-          user: `老师您好，最近特别焦虑，我正面临 ${preset.fork}`,
+          user: `你好，最近特别焦虑，我正面临 ${preset.fork}`,
           env: {
             thought: 'S0 承接情绪并调用 update_anchor 写入分岔口，追问底线风险。',
             guard_triggered: false,
@@ -4587,17 +6175,26 @@
             thought: 'S1 解析多条带来源的二手声音并调用 append_voices 同步至 Step 1。',
             guard_triggered: false,
             tool_calls: [{ name: 'append_voices', args: { voices: preset.voices } }],
-            reply: `已把这 ${preset.voices.length} 条声音同步到右侧表单。注意里面混杂了个人价值观与未核实的样本，准备好后我们就可以进入证据暗房拆解。`
+            reply: `已把这 ${preset.voices.length} 条外界声音同步到右侧表单。我们先进入证据暗房给传言祛魅，再召唤多身份顾问团碰撞方案。`
           }
         },
         {
-          user: '信息都齐了，开始拆解吧',
+          user: '信息都齐了，先拆解传言吧',
           env: {
             thought: 'S1 三要素齐全，调用 run_evidence_dissect 进入 Step 2 证据暗房。',
             guard_triggered: false,
             tool_calls: [{ name: 'run_evidence_dissect', args: {} }],
-            reply: `暗房显影完成，共拆解出 ${preset.sentences.length} 条独立短句。请你在右侧逐句点击“认可 / 改标 / 标为盲区”，完成人工独立复核后即可解锁行动清单。`,
-            suggested_replies: ['跳过复核直接生成清单', '解释当前选中句子的问题']
+            reply: `暗房显影完成，共拆解出 ${preset.sentences.length} 条独立短句并标出逻辑谬误。现在可以直接进入 Step 3 召唤多身份顾问团！`
+          }
+        },
+        {
+          user: '我想听听不同身份视角给我的具体建议，召唤多视角顾问团吧',
+          env: {
+            thought: 'S2 推进至 S3，调用 summon_personas 并行调度 6 大内置身份进入多维棱镜。',
+            guard_triggered: false,
+            tool_calls: [{ name: 'summon_personas', args: {} }],
+            reply: '已为你召唤「专业导师 / 企业HR / 过来人学长 / 父母长辈 / 3年后的平行自己 / 冷静风控师」6 大身份视角！\n\n你可以点击卡片上的“⭐ 采纳进我的方案”，点“+ 新增自定义身份”扩展更多角度，或直接点下方 @身份 向任意角色追问。',
+            suggested_replies: ['@企业HR 为什么建议立刻做保底准备？', '@冷静风控师 最坏剧本怎么应对？', '新增身份：留学规划顾问，关注海外升学ROI']
           }
         }
       ];
@@ -4612,7 +6209,7 @@
 
       document.getElementById('caseSelect').value = caseId;
       resetWorkspace();
-      pushMessage({ role: 'event', text: `▶ 开始演练真实高校案例：${caseId.toUpperCase()}` });
+      pushMessage({ role: 'event', text: `▶ 开始演练 3.0 多视角案例：${caseId.toUpperCase()}` });
 
       agentRuntime.playingPreset = caseId;
       agentRuntime.busy = true;
@@ -4620,10 +6217,10 @@
         const script = buildPresetDialogue(preset);
         for (const turn of script) {
           pushMessage({ role: 'user', text: turn.user });
-          await new Promise(r => setTimeout(r, 750));
+          await new Promise(r => setTimeout(r, 650));
           const fsm = computeFsmState();
           await applyEnvelope(turn.env, fsm);
-          await new Promise(r => setTimeout(r, 450));
+          await new Promise(r => setTimeout(r, 420));
         }
         state.presetId = caseId;
         saveWorkspaceState();
@@ -4645,14 +6242,14 @@
 
       pushMessage({
         role: 'event',
-        text: `你已将「${shortTxt}」${actionLabel}（已复核 ${reviewed}/${total}）`
+        text: `你已将「${shortTxt}」${actionLabel}（已核验 ${reviewed}/${total}）`
       });
 
       if (total > 0 && remaining === 0) {
         pushMessage({
           role: 'agent',
-          text: '全部短句已由你独立复核完成，人工门禁已解锁！你可以点击右侧底部按钮，或直接对我说“生成清单”。',
-          suggested_replies: ['生成清单']
+          text: '全部短句已核验完成！你现在可以点击右侧按钮，或直接对我说“召唤多视角顾问团”，听听 6 大身份 + 自定义视角的差异化方案建议。',
+          suggested_replies: ['召唤多视角顾问团']
         });
       }
       updateAgentChrome();
@@ -4660,9 +6257,13 @@
 
     function buildAdvisorMessage() {
       const qList = (state.questions || []).slice(0, 3).map((q, i) => `${i + 1}. ${q}`).join('\n');
+      const adopted = getAdoptedItems();
+      const adoptLine = adopted.length
+        ? `我也从${adopted.map(a => `「${a.persona.short}」`).join('、')}等多个角度推演了不同方案的前提与代价。`
+        : '我已提前梳理了信息盲区并从多个身份角度对照了各自方案的利弊与代价。';
       return [
         '老师您好！我是[姓名/专业年级]。近期我在思考一个方向选择（' + (state.fork || '具体分岔口') + '），最担心的是' + (state.risk || '底线风险') + '。',
-        '为了不带着零散焦虑占用您的时间，我提前做了信息拆解与核验，目前有 3 个想向您请教的具体问题：',
+        '为了高效利用您的时间，' + adoptLine + '目前有几个最想向您请教的具体问题：',
         qList || '1. 想向您请教往届同背景同学的实际发展样本。',
         '不知您本周是否方便抽出 15 分钟线下或线上交流？谢谢老师！'
       ].join('\n');
@@ -4683,7 +6284,7 @@
       document.getElementById('btnToggleChat').addEventListener('click', (e) => {
         state.chatCollapsed = !state.chatCollapsed;
         document.getElementById('agentWorkspace').classList.toggle('chat-collapsed', state.chatCollapsed);
-        e.target.textContent = state.chatCollapsed ? '展开对话智能体' : '收起对话 · 全屏暗房';
+        e.target.textContent = state.chatCollapsed ? '展开对话智能体' : '收起对话 · 全屏工作台';
         saveWorkspaceState();
       });
 
@@ -4700,6 +6301,14 @@
       const restored = loadWorkspaceState();
       if (!Array.isArray(state.messages)) state.messages = [];
       if (!state.guardStats) state.guardStats = { blockedCount: 0, logs: [] };
+      if (!Array.isArray(state.activePersonaIds) || state.activePersonaIds.length === 0) {
+        state.activePersonaIds = BUILTIN_PERSONAS.map(p => p.id);
+      }
+      if (!Array.isArray(state.customPersonas)) state.customPersonas = [];
+      if (!state.personaCards || typeof state.personaCards !== 'object') state.personaCards = {};
+      if (!state.prismSummary || typeof state.prismSummary !== 'object') state.prismSummary = { consensus: '', divergence: '' };
+      if (!Array.isArray(state.adoptedPersonaIds)) state.adoptedPersonaIds = [];
+      if (!state.activeChatPersona) state.activeChatPersona = 'orchestrator';
 
       if (state.chatCollapsed) {
         document.getElementById('agentWorkspace').classList.add('chat-collapsed');
@@ -4709,13 +6318,13 @@
       if (state.messages.length === 0) {
         state.messages.push({
           role: 'agent',
-          text: '你好，我是暗房预检员。我不会替你在 A/B 之间做选择，只帮你把焦虑拆成事实、推断、价值与未知，并整理成带去见导师的问题。\n\n你可以直接说说你在纠结什么，或点击下方演练高校案例。',
-          suggestions: ['我在纠结保研边缘冲刺还是秋招找工作', '开始拆解']
+          text: '你好，我是「平行自我实验室 3.0」多视角选择智能体总控。\n\n我会先陪你把二手传言拆解祛魅，再为你召唤【专业导师 / 企业HR / 过来人学长 / 父母长辈 / 3年后的平行自己 / 冷静风控师】以及你任意自定义的新身份，从多重角度碰撞建议、亮明前提与代价。\n\n你可以直接说说纠结，或点下方演练高校案例 / 测试“单一答案”拦截。',
+          suggestions: ['开始拆解', '召唤多视角顾问团']
         });
       }
 
       if (restored && state.fork) {
-        goToStep(state.step || 1);
+        goToStep(Math.min(Math.max(state.step || 1, 1), 5));
       } else {
         // 默认预填案例 1 方便评委开箱即用
         const preset = PRESETS.case1;
@@ -4727,6 +6336,7 @@
         goToStep(1);
       }
       renderChat();
+      renderPersonaChatBar();
       updateAgentChrome();
     }
 
