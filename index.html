@@ -2551,17 +2551,16 @@
       font-size: 10.5px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: #F1F5F9;
-      color: #64748B;
-      border: 1px solid transparent;
-      transition: all 0.15s;
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid rgba(220, 38, 38, 0.22);
+      font-weight: 600;
+      display: none;
     }
 
     .guard-pill.guard-badge-alert {
-      background: #FEF2F2;
-      color: #DC2626;
-      border-color: rgba(220, 38, 38, 0.22);
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
     }
 
     /* 对话消息流极简柔化 */
@@ -2630,16 +2629,50 @@
     }
 
     .trace-card {
-      background: #F8FAFC;
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      border-left: 2.5px solid #94A3B8;
-      border-radius: 9px;
-      color: #64748B;
+      background: transparent;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-left: 2px solid #CBD5E1;
+      border-radius: 8px;
+      color: #94A3B8;
     }
 
     .trace-card summary {
-      padding: 5px 10px;
+      padding: 4px 9px;
       font-weight: 500;
+      font-size: 11px;
+    }
+
+    details.blind-summary {
+      padding: 10px 14px;
+      background: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    details.blind-summary summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    details.blind-summary[open] .chip-wrap {
+      margin-top: 10px;
+    }
+
+    .btn-prism-shortcut {
+      border-color: rgba(37, 99, 235, 0.28);
+      color: #1D4ED8;
+      background: #F5F8FF;
+    }
+
+    .btn-prism-shortcut:hover:not(:disabled) {
+      background: #EFF6FF;
+      border-color: rgba(37, 99, 235, 0.5);
+      color: #1E40AF;
     }
 
     /* 底部一体化现代输入舱 */
@@ -3263,15 +3296,13 @@
     <!-- STEP 1: 入场显影 -->
     <section id="step1" class="step-panel active">
       <div class="card step1-clean">
-        <div class="card-title">
+        <div class="card-title" style="margin-bottom:16px;">
           <span>明确你的选择分岔口</span>
         </div>
-        <p class="step1-lead">先写下分岔口、底线风险和影响你的外界声音，后续将自动拆解传言并召唤多重身份顾问团碰撞建议。</p>
 
         <div class="form-group">
           <label class="form-label" for="inputFork">
-            <span>当前面临的具体分岔口</span>
-            <span class="form-hint">写清前提条件与可选路径</span>
+            <span>当前面临的分岔口</span>
           </label>
           <input id="inputFork" type="text" class="input-text" placeholder="例：保研边缘（排名前18%），纠结全力冲刺夏令营还是直接秋招找跨方向岗位" />
         </div>
@@ -3279,14 +3310,13 @@
         <div class="form-group">
           <label class="form-label" for="inputRisk">
             <span>最担心的底线风险</span>
-            <span class="form-hint">不可妥协的保护边界</span>
           </label>
           <input id="inputRisk" type="text" class="input-text" placeholder="例：怕两边都没保底，最后既没上岸又错过秋招黄金期" />
         </div>
 
-        <div class="form-group">
+        <div class="form-group" style="margin-bottom:8px;">
           <div class="form-label">
-            <span>最近影响你的外界建议 / 传言</span>
+            <span>影响你的外界声音 / 传言</span>
             <button type="button" id="btnAddVoice" class="btn btn-sm" data-icon="plus">添加一条</button>
           </div>
           <div id="voicesContainer"></div>
@@ -3301,8 +3331,8 @@
           </datalist>
         </div>
 
-        <div class="step-footer">
-          <span class="form-hint">也可直接在左侧对话中倾诉，智能体会自动同步填写</span>
+        <div class="step-footer" style="justify-content:flex-end;">
+          <button type="button" id="btnDirectPrism" class="btn btn-prism-shortcut" data-icon="layers">直达多维棱镜（多身份建议）</button>
           <button type="button" id="btnToStep2" class="btn btn-primary" data-icon-end="arrow-right">进入证据暗房</button>
         </div>
       </div>
@@ -3313,9 +3343,9 @@
       <div class="step2-grid">
         <!-- 左栏：问题锚点与进度 -->
         <aside class="card sticky-col">
-          <div class="card-title" style="font-size:15px;">问题锚点与核验进度</div>
+          <div class="card-title" style="font-size:14.5px;margin-bottom:10px;">问题锚点与核验</div>
           <div class="anchor-box">
-            <div class="anchor-label">当前分岔口</div>
+            <div class="anchor-label">分岔口</div>
             <div id="anchorFork" class="anchor-val">-</div>
           </div>
           <div class="anchor-box" style="border-left-color:var(--unk);">
@@ -3325,7 +3355,7 @@
 
           <div class="progress-wrap">
             <div class="progress-head">
-              <span>人工复核进度</span>
+              <span>核验进度（可选）</span>
               <span id="reviewProgressText" class="mono">0 / 0 条</span>
             </div>
             <div class="progress-bar">
@@ -3333,14 +3363,7 @@
             </div>
           </div>
 
-          <div style="font-size:12px;font-weight:600;margin-top:12px;color:var(--muted);">四类证据分布</div>
-          <div id="tagStats" class="tag-stats"></div>
-
-          <div style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);">
-            <div><strong>操作说明：</strong></div>
-            <div>1. 点击任意句子查看右侧核验分析。</div>
-            <div>2. 建议点击 <code>认可</code> / <code>改标</code> / <code>标为盲区</code> 沉淀证据判断，也可随时进入 Step 3 多维棱镜听取多方建议。</div>
-          </div>
+          <div id="tagStats" class="tag-stats" style="margin-top:10px;"></div>
         </aside>
 
         <!-- 中栏：证据拆解台 -->
@@ -3348,23 +3371,23 @@
 
         <!-- 右栏：核验抽屉 -->
         <aside class="card sticky-col">
-          <div class="card-title" style="font-size:15px;">
-            <span>单句核验抽屉</span>
+          <div class="card-title" style="font-size:14.5px;">
+            <span>单句核验详情</span>
             <span id="inspectTagSlot"></span>
           </div>
           <div id="inspectBody">
-            <p style="color:var(--muted);font-size:13px;">请点击中栏任意拆解短句，查看来源可信度、缺失条件与逻辑谬误分析。</p>
+            <p style="color:var(--muted);font-size:12.5px;margin:6px 0 0;">点击任意短句查看来源可信度与缺失条件。</p>
           </div>
         </aside>
       </div>
 
       <div class="lock-bar">
         <div>
-          <button type="button" id="btnBackTo1" class="btn" data-icon="arrow-left">返回修改输入</button>
+          <button type="button" id="btnBackTo1" class="btn" data-icon="arrow-left">返回修改</button>
         </div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <span id="lockHint" class="lock-hint ready">建议完成逐句核验以沉淀精准盲区，也可直接进入多维棱镜听取多身份建议</span>
-          <button type="button" id="btnToStep3" class="btn btn-primary" data-icon="layers" data-icon-end="arrow-right">召唤多身份顾问团（多维棱镜）</button>
+          <span id="lockHint" class="lock-hint ready">核验可选，随时可召唤多身份顾问团</span>
+          <button type="button" id="btnToStep3" class="btn btn-primary" data-icon="layers" data-icon-end="arrow-right">召唤多身份顾问团</button>
         </div>
       </div>
     </section>
@@ -3373,10 +3396,7 @@
     <section id="step3" class="step-panel">
       <div class="prism-toolbar">
         <div class="prism-toolbar-head">
-          <div>
-            <strong style="font-size:15.5px;font-weight:650;">多重身份视角顾问团</strong>
-            <span class="form-hint" style="margin-left:8px;">勾选身份或自由新增自定义视角，采纳心仪方案或直接追问</span>
-          </div>
+          <strong style="font-size:15.5px;font-weight:650;">多重身份视角顾问团</strong>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" id="btnSelectAllPersonas" class="btn btn-sm" data-icon="check-all">全选视角</button>
             <button type="button" id="btnToggleCustomPersona" class="btn btn-sm" data-icon="user-plus">自定义身份</button>
@@ -3388,15 +3408,15 @@
 
         <div id="customPersonaForm" class="custom-persona-form">
           <div class="custom-persona-field">
-            <label for="inputCustomName">新身份名称（例：留学规划顾问 / 创业合伙人 / 理性经济学家）</label>
-            <input id="inputCustomName" type="text" class="input-text" placeholder="输入你想引入的新角色名称…" />
+            <label for="inputCustomName">新身份名称</label>
+            <input id="inputCustomName" type="text" class="input-text" placeholder="例：留学规划顾问 / 创业合伙人" />
           </div>
           <div class="custom-persona-field">
-            <label for="inputCustomFocus">该身份最看重的评判立场 / 关注维度</label>
-            <input id="inputCustomFocus" type="text" class="input-text" placeholder="例：看重海外申请ROI、语言时间窗与长期全球化竞争力" />
+            <label for="inputCustomFocus">关注立场</label>
+            <input id="inputCustomFocus" type="text" class="input-text" placeholder="例：看重海外申请ROI与长期竞争力" />
           </div>
           <div style="display:flex;gap:6px;">
-            <button type="button" id="btnAddCustomPersona" class="btn btn-primary" data-icon="check">确认加入并生成建议</button>
+            <button type="button" id="btnAddCustomPersona" class="btn btn-primary" data-icon="check">加入并生成</button>
             <button type="button" id="btnCancelCustomPersona" class="btn" data-icon="x">取消</button>
           </div>
         </div>
@@ -3410,7 +3430,7 @@
 
       <div class="step-footer">
         <button type="button" id="btnBackTo2" class="btn" data-icon="arrow-left">返回证据暗房</button>
-        <button type="button" id="btnToStep4" class="btn btn-primary" data-icon-end="arrow-right">整合已采纳建议 · 生成行动蓝图</button>
+        <button type="button" id="btnToStep4" class="btn btn-primary" data-icon-end="arrow-right">生成行动蓝图</button>
       </div>
     </section>
 
@@ -3418,49 +3438,46 @@
     <section id="step4" class="step-panel">
       <div id="adoptedBanner" class="adopted-banner" style="display:none;"></div>
 
-      <div class="blind-summary">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <strong class="serif" style="font-size:15px;">已汇集的“未知 / 关键盲区 / 缺依据推断”条目</strong>
+      <details class="blind-summary">
+        <summary>
+          <span>待澄清的信息盲区（点击展开查看）</span>
           <span id="blindCountBadge" class="tag tag-unknown">0 条待澄清</span>
-        </div>
+        </summary>
         <div id="blindChips" class="chip-wrap"></div>
-      </div>
+      </details>
 
       <div class="step3-grid">
         <!-- 模块 1：面谈提问 -->
         <div class="card">
-          <div class="card-title">
-            <span>1. 带去见导师/前辈的高价值提问</span>
+          <div class="card-title" style="margin-bottom:12px;">
+            <span>1. 面谈高价值提问</span>
             <button type="button" id="btnAddQuestion" class="btn btn-sm" data-icon="plus">添加</button>
           </div>
-          <p class="form-hint" style="margin:0 0 10px;">结合多视角分歧与盲区生成的具体提问，点击文字可直接修改。</p>
           <div id="questionsList"></div>
         </div>
 
         <!-- 模块 2：官方信源核实 -->
         <div class="card">
-          <div class="card-title">
-            <span>2. 官方一手信源核实清单</span>
+          <div class="card-title" style="margin-bottom:12px;">
+            <span>2. 官方信源核查</span>
             <button type="button" id="btnAddSource" class="btn btn-sm" data-icon="plus">添加</button>
           </div>
-          <p class="form-hint" style="margin:0 0 10px;">把社交平台传言与各方前提还原为可查证的学校文件、往年数据与岗位 JD。</p>
           <div id="sourcesList"></div>
         </div>
 
         <!-- 模块 3：14 天可逆微实验 -->
         <div class="card">
-          <div class="card-title">
-            <span>3. 14 天可逆微实验卡</span>
+          <div class="card-title" style="margin-bottom:12px;">
+            <span>3. 14 天微实验</span>
             <button type="button" id="btnAddExp" class="btn btn-sm" data-icon="plus">添加</button>
           </div>
-          <p class="form-hint" style="margin:0 0 10px;">用低成本、完全可逆的两周小动作验证已采纳的多方建议，替代空想内耗。</p>
           <div id="experimentsList"></div>
         </div>
       </div>
 
       <div class="step-footer">
         <button type="button" id="btnBackTo3" class="btn" data-icon="arrow-left">返回多维棱镜</button>
-        <button type="button" id="btnToStep5" class="btn btn-primary" data-icon="file-text" data-icon-end="arrow-right">定影成片 · 生成 1 页纸决策预检单</button>
+        <button type="button" id="btnToStep5" class="btn btn-primary" data-icon="file-text" data-icon-end="arrow-right">生成 1 页纸 A4 预检单</button>
       </div>
     </section>
 
@@ -4857,9 +4874,9 @@
       btnNext.disabled = false;
       lockHint.classList.add('ready');
       if (total > 0 && remain === 0) {
-        lockHint.textContent = '✓ 全部短句已完成核验，可以带着精准盲区召唤多身份顾问团';
+        lockHint.textContent = '✓ 已全部核验，随时可进入多维棱镜';
       } else {
-        lockHint.textContent = `已核验 ${done}/${total} 条（可选复核、不锁死，随时可点击右侧按钮进入多维棱镜听取多方建议）`;
+        lockHint.textContent = `已核验 ${done}/${total} 条（可选，可直接进入下一步）`;
       }
     }
 
@@ -5381,7 +5398,7 @@
         `;
       }
 
-      // 3. 结构化建议卡网格（去框减负排版）
+      // 3. 精简结构化建议卡网格（聚焦：身份 + 立场 + 核心建议 + 前提/代价 + 采纳/追问）
       const grid = document.getElementById('prismGrid');
       if (grid) {
         grid.innerHTML = activePersonas.map(p => {
@@ -5394,7 +5411,7 @@
                   <span class="persona-code">${escapeHtml(p.code)}</span>
                   <div>
                     <div class="persona-name">${escapeHtml(p.name)}</div>
-                    <div class="persona-focus">${escapeHtml(p.focus)}</div>
+                    ${!p.builtin ? `<div class="persona-focus">${escapeHtml(p.focus)}</div>` : ''}
                   </div>
                 </div>
                 <span class="stance-stamp">${escapeHtml(card.stance)}</span>
@@ -5412,8 +5429,6 @@
                   <span>${escapeHtml(card.cost)}</span>
                 </div>
               </div>
-
-              <div class="persona-reminder">${escapeHtml(card.reminder)}</div>
 
               <div class="persona-actions">
                 <button type="button" class="btn btn-sm btn-adopt ${isAdopted ? 'active' : ''}" data-adopt-pid="${escapeHtml(p.id)}">
@@ -5622,10 +5637,8 @@
             <input type="checkbox" class="chk-exp" data-idx="${idx}" ${exp.done ? 'checked' : ''} style="margin-top:4px;accent-color:var(--ink);" />
             <div style="flex:1;">
               <div style="font-weight:700;font-size:13.5px;">${escapeHtml(exp.title)}</div>
-              <div style="font-size:12.5px;margin-top:4px;">${escapeHtml(exp.action)}</div>
+              <div style="font-size:12.5px;margin-top:4px;color:#334155;">${escapeHtml(exp.action)}</div>
               <div class="exp-meta"><strong>节点：</strong>${escapeHtml(exp.checkpoint)}</div>
-              <div class="exp-meta"><strong>可逆性：</strong>${escapeHtml(exp.reversible)}</div>
-              <div class="exp-meta"><strong>观察指标：</strong>${escapeHtml(exp.signal)}</div>
             </div>
           </label>
         </div>
@@ -5963,6 +5976,11 @@
       });
 
       // 五步流转按钮
+      document.getElementById('btnDirectPrism').addEventListener('click', () => {
+        state.fork = document.getElementById('inputFork').value.trim();
+        state.risk = document.getElementById('inputRisk').value.trim();
+        handleEnterStep3Prism(false);
+      });
       document.getElementById('btnToStep2').addEventListener('click', handleEnterStep2);
       document.getElementById('btnBackTo1').addEventListener('click', () => goToStep(1));
       document.getElementById('btnToStep3').addEventListener('click', () => handleEnterStep3Prism(false));
@@ -6131,12 +6149,12 @@
     };
 
     const FSM_LABELS = {
-      S0_LISTEN: 'S0 · 倾诉承接',
-      S1_ANCHOR: 'S1 · 锚定补全',
-      S2_DISSECT: 'S2 · 证据暗房',
-      S3_PRISM: 'S3 · 多维棱镜',
-      S4_ACTION: 'S4 · 行动蓝图',
-      S5_FIX: 'S5 · 定影归档'
+      S0_LISTEN: '困惑录入',
+      S1_ANCHOR: '信息锚定',
+      S2_DISSECT: '证据暗房',
+      S3_PRISM: '多维棱镜',
+      S4_ACTION: '行动蓝图',
+      S5_FIX: '已定影'
     };
 
     const TOOLS_BY_STATE = {
@@ -6602,8 +6620,8 @@
             return `<div class="trace-tool">[Tool] ${escapeHtml(t.name)}(${escapeHtml(shortArgs)}) → ${escapeHtml(summary)}</div>`;
           }).join('');
           const summaryTitle = speaker
-            ? `Agent Trace · 子智能体 [${speaker.short}] · 第一人称应答`
-            : `Agent Trace · 调用 ${tools.length} 个工具 · ${guardHit ? '⚡ 触发多视角防盲从' : '✓ 状态机正常'}`;
+            ? `子视角 · ${speaker.short}`
+            : `调度轨迹 · ${tools.length} 工具${guardHit ? ' · 已防盲从' : ''}`;
           traceHtml = `
             <details class="trace-card">
               <summary>${escapeHtml(summaryTitle)}</summary>
@@ -6645,9 +6663,9 @@
       }
 
       const chipsHtml = [
-        `<button type="button" class="chip-btn danger" id="btnTestGuard">${iconSvg('shield-alert')}<span>测试“单一答案”拦截</span></button>`,
-        `<button type="button" class="chip-btn" id="btnPlayPreset">${iconSvg('play')}<span>演练当前案例多轮对话</span></button>`,
-        ...suggestions.map((s, idx) => `<button type="button" class="chip-btn chip-suggest" data-sidx="${idx}">${iconSvg('sparkle')}<span>${escapeHtml(s)}</span></button>`)
+        `<button type="button" class="chip-btn danger" id="btnTestGuard">${iconSvg('shield-alert')}<span>单一答案测试</span></button>`,
+        `<button type="button" class="chip-btn" id="btnPlayPreset">${iconSvg('play')}<span>演练案例</span></button>`,
+        ...suggestions.slice(0, 2).map((s, idx) => `<button type="button" class="chip-btn chip-suggest" data-sidx="${idx}">${iconSvg('sparkle')}<span>${escapeHtml(s)}</span></button>`)
       ].join('');
       box.innerHTML = chipsHtml;
 
@@ -7336,8 +7354,8 @@
       if (state.messages.length === 0) {
         state.messages.push({
           role: 'agent',
-          text: '你好，我是平行自我实验室 3.0 智能体。\n\n直接说出你的选择纠结，或点下方演练案例 / 召唤多重身份顾问团，一起看清每个选择的前提与代价。',
-          suggestions: ['开始拆解', '召唤多视角顾问团']
+          text: '你好！说出你的选择纠结，或直接点下方「演练案例」体验多视角建议碰撞。',
+          suggestions: []
         });
       }
 
