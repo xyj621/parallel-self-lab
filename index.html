@@ -2675,6 +2675,130 @@
       color: #1E40AF;
     }
 
+    /* 温和可关闭的 API 接入轻提醒条 */
+    .api-remind-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px 7px 14px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #F5F9FF 0%, #F8FAFC 100%);
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      font-size: 12.5px;
+      color: #334155;
+      flex-wrap: wrap;
+    }
+
+    .api-remind-bar.hidden {
+      display: none !important;
+    }
+
+    .api-remind-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .api-remind-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      flex-shrink: 0;
+    }
+
+    .api-remind-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-api-cta {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      background: #FFFFFF;
+      color: #1D4ED8;
+    }
+
+    .btn-api-cta:hover {
+      background: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .btn-remind-dismiss {
+      padding: 4px 6px;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      border-radius: 6px;
+    }
+
+    .btn-remind-dismiss:hover {
+      background: rgba(15, 23, 42, 0.06);
+      color: #475569;
+    }
+
+    .api-provider-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .api-provider-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .api-provider-chip {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #F8FAFC;
+      color: #334155;
+      transition: all 0.15s;
+    }
+
+    .api-provider-chip:hover {
+      background: #EFF6FF;
+      border-color: rgba(37, 99, 235, 0.4);
+      color: #1D4ED8;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast-action {
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .toast-action:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
     /* 底部一体化现代输入舱 */
     .agent-composer {
       padding: 8px 12px 12px;
@@ -3199,7 +3323,7 @@
     }
 
     @media print {
-      #agentPanel, #btnToggleChat, #guardBadge, #btnAdvisorMsg {
+      #agentPanel, #btnToggleChat, #guardBadge, #btnAdvisorMsg, #apiRemindBar {
         display: none !important;
       }
       .agent-workspace {
@@ -3292,6 +3416,18 @@
         <span class="step-title">定影成片</span>
       </button>
     </nav>
+
+    <!-- 温和 API 接入提醒条（填入 Key 后自动隐藏，可手动暂隐） -->
+    <div id="apiRemindBar" class="api-remind-bar" role="status">
+      <div class="api-remind-left">
+        <span class="api-remind-dot" aria-hidden="true"></span>
+        <span>当前为离线内置引擎 · 接入大模型 API 可解锁自由输入与自定义身份的实时深度推理</span>
+      </div>
+      <div class="api-remind-actions">
+        <button type="button" id="btnRemindOpenApi" class="btn btn-api-cta" data-icon="zap">接入 API</button>
+        <button type="button" id="btnDismissApiRemind" class="btn btn-remind-dismiss" data-icon="x" title="本次暂不提醒" aria-label="暂不提醒"></button>
+      </div>
+    </div>
 
     <!-- STEP 1: 入场显影 -->
     <section id="step1" class="step-panel active">
@@ -3592,9 +3728,16 @@
       <button type="button" id="btnCloseApi" class="btn btn-sm" data-icon="x">关闭</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">
-        未填写 API Key 时，系统自动使用内置智能解析引擎；填入 Key 后可调用真实大模型实时分析自由输入内容。配置仅保存在当前浏览器的 <code>localStorage</code> 中。
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;margin-bottom:10px;">
+        未填 Key 时使用内置演示引擎；填入后可实时调用大模型进行自由输入分析与多视角推演。Key 仅保存在当前浏览器本地 <code>localStorage</code>，绝不上传。
       </p>
+      <div class="api-provider-row">
+        <span class="api-provider-label">一键填入：</span>
+        <button type="button" class="api-provider-chip" data-url="https://api.deepseek.com/chat/completions" data-model="deepseek-chat">DeepSeek</button>
+        <button type="button" class="api-provider-chip" data-url="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions" data-model="qwen-plus">通义千问</button>
+        <button type="button" class="api-provider-chip" data-url="https://api.siliconflow.cn/v1/chat/completions" data-model="deepseek-ai/DeepSeek-V3">硅基流动</button>
+        <button type="button" class="api-provider-chip" data-url="https://api.openai.com/v1/chat/completions" data-model="gpt-4o-mini">OpenAI</button>
+      </div>
       <div class="form-group">
         <label class="form-label" for="apiUrl">接口地址（Endpoint）</label>
         <input id="apiUrl" type="text" class="input-text" placeholder="https://api.deepseek.com/chat/completions" />
@@ -4393,12 +4536,38 @@
       return text ? String(text) : '';
     }
 
-    function showToast(msg) {
+    const apiRemindState = {
+      dismissed: false,
+      contextHinted: false
+    };
+
+    function showToast(msg, actionOpt) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
+      if (actionOpt && actionOpt.label && typeof actionOpt.onClick === 'function') {
+        const actBtn = document.createElement('button');
+        actBtn.type = 'button';
+        actBtn.className = 'toast-action';
+        actBtn.textContent = actionOpt.label;
+        actBtn.addEventListener('click', () => {
+          el.classList.remove('show');
+          actionOpt.onClick();
+        });
+        el.appendChild(actBtn);
+      }
       el.classList.add('show');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove('show'), 3200);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), actionOpt ? 5200 : 3200);
+    }
+
+    function maybeRemindApiForCustom(sceneText) {
+      const cfg = loadApiConfig();
+      if (cfg.key || apiRemindState.contextHinted) return;
+      apiRemindState.contextHinted = true;
+      showToast(sceneText || '当前为离线规则生成，接入 API 可获更深度个性化推理', {
+        label: '立即接入 API',
+        onClick: () => openApiModal(true)
+      });
     }
 
     function setLoading(open, text) {
@@ -4680,12 +4849,15 @@
       const cfg = loadApiConfig();
       const badge = document.getElementById('engineBadge');
       const dot = document.getElementById('engineDot');
+      const remindBar = document.getElementById('apiRemindBar');
       if (cfg.key) {
         if (badge) badge.textContent = cfg.model || 'API 已连';
         if (dot) dot.classList.add('live');
+        if (remindBar) remindBar.classList.add('hidden');
       } else {
         if (badge) badge.textContent = 'API · 内置';
         if (dot) dot.classList.remove('live');
+        if (remindBar) remindBar.classList.toggle('hidden', !!apiRemindState.dismissed);
       }
     }
 
@@ -4830,6 +5002,7 @@
         state.createdDate = new Date().toLocaleDateString('zh-CN');
         state.maxStep = 2;
         goToStep(2);
+        maybeRemindApiForCustom('已用本地引擎拆解自由输入 · 接入 API 可解锁实时大模型分析');
       } finally {
         setLoading(false);
       }
@@ -5322,6 +5495,7 @@
       if (state.step === 3) renderStep3Prism();
       if (typeof renderPersonaChatBar === 'function') renderPersonaChatBar();
       saveWorkspaceState();
+      maybeRemindApiForCustom(`已用离线引擎生成【${newPersona.short}】视角 · 接入 API 可实时生成更深度建议`);
       return newPersona;
     }
 
@@ -5905,13 +6079,16 @@
       document.getElementById('drawerFlow').setAttribute('aria-hidden', 'false');
     }
 
-    function openApiModal() {
+    function openApiModal(focusKey = false) {
       const cfg = loadApiConfig();
       document.getElementById('apiUrl').value = cfg.url;
       document.getElementById('apiModel').value = cfg.model;
       document.getElementById('apiKey').value = cfg.key;
       document.getElementById('overlay').classList.add('open');
       document.getElementById('modalApi').classList.add('open');
+      if (focusKey) {
+        setTimeout(() => document.getElementById('apiKey').focus(), 60);
+      }
     }
 
     function closeOverlays() {
@@ -6022,7 +6199,9 @@
           nameEl.value = '';
           focusEl.value = '';
           document.getElementById('customPersonaForm').classList.remove('open');
-          showToast(`已引入新视角【${created.name}】并生成专属建议`);
+          if (loadApiConfig().key) {
+            showToast(`已引入新视角【${created.name}】并实时生成建议`);
+          }
         }
       });
       document.getElementById('btnRegeneratePrism').addEventListener('click', () => {
@@ -6081,10 +6260,23 @@
         copyToClipboard(buildPlainSummary(), '已复制纯文本面谈预检摘要');
       });
 
-      // 抽屉与模态框
+      // 抽屉、API 提醒条与模态框
       document.getElementById('btnOpenFlow').addEventListener('click', openDrawer);
       document.getElementById('btnCloseFlow').addEventListener('click', closeOverlays);
-      document.getElementById('btnOpenApi').addEventListener('click', openApiModal);
+      document.getElementById('btnOpenApi').addEventListener('click', () => openApiModal(false));
+      document.getElementById('btnRemindOpenApi').addEventListener('click', () => openApiModal(true));
+      document.getElementById('btnDismissApiRemind').addEventListener('click', () => {
+        apiRemindState.dismissed = true;
+        updateEngineBadge();
+      });
+      document.querySelectorAll('.api-provider-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.getElementById('apiUrl').value = chip.dataset.url || DEFAULT_API.url;
+          document.getElementById('apiModel').value = chip.dataset.model || DEFAULT_API.model;
+          document.getElementById('apiKey').focus();
+          showToast(`已填入 ${chip.textContent} 接口配置，请粘贴 API Key 后保存`);
+        });
+      });
       document.getElementById('btnCloseApi').addEventListener('click', closeOverlays);
       document.getElementById('overlay').addEventListener('click', closeOverlays);
 
