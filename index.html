@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>平行自我实验室 3.0 —— 多视角生涯选择智能体工作台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ccircle cx='25' cy='32' r='13' fill='none' stroke='%2360A5FA' stroke-width='4.5'/%3E%3Ccircle cx='39' cy='32' r='13' fill='none' stroke='%23FB923C' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <style>
     :root {
       --paper: #F7F8FA;
@@ -83,21 +84,13 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 242, 235, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
     }
 
     .brand-en {
@@ -109,30 +102,20 @@
     }
 
     .brand-cn {
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 700;
       color: var(--ink);
       display: flex;
       align-items: center;
-      gap: 8px;
     }
 
     .darkroom-dot {
       display: inline-block;
-      width: 9px;
-      height: 9px;
       border-radius: 50%;
-      background: var(--unk);
-      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.18);
     }
 
     .topbar-center {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex: 1 1 260px;
-      max-width: 420px;
     }
 
     .topbar-center label {
@@ -144,11 +127,6 @@
 
     .select-case {
       width: 100%;
-      padding: 7px 10px;
-      background: var(--card);
-      border: 1px solid var(--line-dark);
-      border-radius: var(--radius);
-      font-size: 13px;
       outline: none;
     }
 
@@ -159,7 +137,6 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -188,48 +165,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius);
-      border: 1px solid var(--line-dark);
-      background: var(--card);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 500;
       transition: all 0.15s ease;
       white-space: nowrap;
-    }
-
-    .btn:hover:not(:disabled) {
-      background: var(--paper-deep);
-      border-color: var(--ink);
-    }
-
-    .btn-primary {
-      background: var(--ink);
-      color: #FFFDF9;
-      border-color: var(--ink);
-      padding: 9px 18px;
-      font-weight: 600;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: #33332E;
-    }
-
-    .btn-danger {
-      color: var(--unk);
-      border-color: rgba(185, 28, 28, 0.4);
-      background: var(--unk-bg);
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: #FEE2E2;
-      border-color: var(--unk);
-    }
-
-    .btn-sm {
-      padding: 4px 9px;
-      font-size: 12px;
     }
 
     .btn:disabled {
@@ -265,10 +202,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 8px;
-      border-radius: 3px;
       font-size: 11px;
-      font-weight: 700;
       letter-spacing: 0.04em;
       border: 1.5px solid currentColor;
       font-family: var(--mono);
@@ -313,64 +247,28 @@
     }
 
     .stepper {
-      display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 20px;
     }
 
     .step-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
       text-align: left;
       transition: all 0.15s ease;
       position: relative;
     }
 
-    .step-item.unlocked:hover {
-      border-color: var(--ink);
-    }
-
     .step-item.locked {
-      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .step-item.active {
-      border-color: var(--ink);
-      box-shadow: 0 0 0 1px var(--ink), var(--shadow-sm);
-      background: #FFFDF8;
-    }
-
-    .step-item.done .step-num {
-      background: var(--val);
-      color: #fff;
-      border-color: var(--val);
-    }
-
     .step-num {
-      width: 26px;
-      height: 26px;
       border-radius: 50%;
       border: 1.5px solid var(--line-dark);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--mono);
-      font-size: 12px;
       font-weight: 700;
       flex-shrink: 0;
-    }
-
-    .step-item.active .step-num {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
     }
 
     .step-meta {
@@ -386,27 +284,14 @@
     }
 
     .step-title {
-      font-family: var(--serif);
-      font-size: 14px;
-      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     /* 通用卡片 */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm), inset 0 0 24px rgba(245, 242, 235, 0.35);
-      padding: 20px;
-    }
 
     .card-title {
-      font-family: var(--serif);
-      font-size: 17px;
-      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -471,25 +356,7 @@
 
     .input-text, .textarea-text {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--line-dark);
-      border-radius: var(--radius);
-      background: #FFFDFB;
       outline: none;
-      transition: border-color 0.15s;
-    }
-
-    .input-text:focus, .textarea-text:focus {
-      border-color: var(--ink);
-      background: #FFFFFF;
-    }
-
-    .voice-row {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px;
-      background: #FCFBF8;
-      margin-bottom: 10px;
     }
 
     .voice-row-head {
@@ -502,11 +369,7 @@
     .voice-idx {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--paper-deep);
       padding: 3px 7px;
-      border-radius: 3px;
     }
 
     .step-footer {
@@ -514,9 +377,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
       flex-wrap: wrap;
     }
 
@@ -612,7 +472,6 @@
 
     .voice-group-header {
       padding: 10px 14px;
-      background: var(--darkroom);
       color: #F5F2EB;
       border-radius: var(--radius) var(--radius) 0 0;
       display: flex;
@@ -645,9 +504,7 @@
     }
 
     .sentence-card {
-      border: 1px solid var(--line);
       border-left-width: 4px;
-      border-radius: 4px;
       padding: 12px;
       background: #FFFDFB;
       cursor: pointer;
@@ -665,7 +522,6 @@
     }
 
     .sentence-card.selected {
-      box-shadow: 0 0 0 2px var(--ink);
       background: #FFFFFF;
     }
 
@@ -787,10 +643,6 @@
 
     .lock-bar {
       margin-top: 16px;
-      padding: 14px 16px;
-      background: var(--card);
-      border: 1px solid var(--line-dark);
-      border-radius: var(--radius);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1162,7 +1014,6 @@
       right: 0;
       bottom: 0;
       width: min(760px, 96vw);
-      background: var(--paper);
       z-index: 70;
       box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
       transform: translateX(100%);
@@ -1199,9 +1050,6 @@
       width: min(520px, 94vw);
       max-height: 90vh;
       background: var(--card);
-      border: 1px solid var(--line-dark);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
       z-index: 75;
       display: none;
       flex-direction: column;
@@ -1337,7 +1185,6 @@
       font-size: 13px;
       z-index: 100;
       opacity: 0;
-      pointer-events: none;
       transition: all 0.2s ease;
       box-shadow: var(--shadow-md);
       max-width: 90vw;
@@ -1378,77 +1225,12 @@
       }
     }
 
-    /* 打印专用样式 */
-    @page {
-      size: A4 portrait;
-      margin: 0;
-    }
-
-    @media print {
-      html, body {
-        background: #FFFFFF !important;
-        background-image: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .topbar, .sub-banner, .stepper, .step4-toolbar,
-      #step1, #step2, #step3, #step4,
-      .overlay, .drawer, .modal, .loading-mask, .toast {
-        display: none !important;
-      }
-
-      .app-shell {
-        max-width: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      #step5 {
-        display: block !important;
-      }
-
-      .sheet {
-        width: 210mm !important;
-        height: 297mm !important;
-        min-height: 297mm !important;
-        margin: 0 !important;
-        padding: 11mm 14mm !important;
-        border: none !important;
-        box-shadow: none !important;
-        overflow: hidden !important;
-        font-size: 9.8pt !important;
-        line-height: 1.42 !important;
-      }
-
-      .sheet.compact {
-        padding: 9mm 12mm !important;
-        font-size: 9pt !important;
-        line-height: 1.35 !important;
-      }
-
-      .sheet.compact .sheet-section {
-        margin-bottom: 7px !important;
-      }
-
-      .sheet.compact .sign-left,
-      .sheet.compact .sign-right {
-        min-height: 34mm !important;
-      }
-
-      .sheet-section {
-        break-inside: avoid;
-      }
-    }
 
     /* =========================================================
      * 双栏智能体工作台扩展样式
      * ========================================================= */
     .agent-workspace {
       display: grid;
-      grid-template-columns: minmax(340px, 37%) minmax(0, 63%);
       gap: 0;
       align-items: start;
     }
@@ -1461,36 +1243,22 @@
       display: none;
     }
 
-    .agent-workspace.chat-collapsed .app-shell {
-      max-width: 1380px;
-      margin: 0 auto;
-    }
-
     .agent-workspace .app-shell {
       max-width: none;
       width: 100%;
-      padding: 16px 20px 48px;
       min-width: 0;
     }
 
     #agentPanel {
       position: sticky;
-      top: 64px;
-      height: calc(100vh - 64px);
       display: flex;
       flex-direction: column;
-      background: var(--card);
-      border-right: 1px solid var(--line);
       min-width: 0;
     }
 
     .agent-head {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      background: #FCFBF8;
       display: flex;
       flex-direction: column;
-      gap: 4px;
     }
 
     .agent-head-top {
@@ -1501,20 +1269,12 @@
       flex-wrap: wrap;
     }
 
-    .agent-head-title {
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 700;
-    }
-
     .agent-head-sub {
       font-size: 12px;
       color: var(--muted);
     }
 
     .fsm-tag {
-      color: var(--fact);
-      background: var(--fact-bg);
       border-color: rgba(29, 78, 216, 0.35);
     }
 
@@ -1527,11 +1287,8 @@
     #chatMessages {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      background: #FAF8F3;
     }
 
     .msg {
@@ -1555,44 +1312,18 @@
     .msg.event {
       align-self: center;
       max-width: 100%;
-      font-size: 11.5px;
-      color: var(--muted);
-      background: var(--paper-deep);
-      padding: 3px 10px;
       border-radius: 999px;
       text-align: center;
     }
 
     .msg-bubble {
-      padding: 9px 13px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      line-height: 1.6;
       word-break: break-word;
-    }
-
-    .msg.user .msg-bubble {
-      background: var(--ink);
-      color: #FFFDF9;
-      border-bottom-right-radius: 2px;
-    }
-
-    .msg.agent .msg-bubble {
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-bottom-left-radius: 2px;
     }
 
     .guard-alert-card {
       width: 100%;
-      padding: 10px 12px;
-      border: 2px solid var(--unk);
-      outline: 1px solid var(--unk);
       outline-offset: 2px;
-      background: var(--unk-bg);
       color: #7F1D1D;
-      border-radius: 4px;
       font-size: 12.5px;
       line-height: 1.55;
     }
@@ -1608,31 +1339,20 @@
 
     .guard-rewrite {
       margin-top: 6px;
-      padding: 6px 9px;
-      background: #FFFFFF;
-      border-left: 3px solid var(--unk);
       color: var(--ink);
       font-size: 12.5px;
     }
 
     .trace-card {
       width: 100%;
-      background: #F4F6FA;
-      border: 1px solid #D5DCE8;
-      border-left: 3px solid var(--fact);
-      border-radius: 4px;
       font-family: var(--mono);
       font-size: 11px;
-      color: #334155;
       margin-top: 0;
       padding-top: 0;
     }
 
     .trace-card summary {
-      padding: 5px 9px;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 11px;
       list-style: none;
     }
 
@@ -1651,34 +1371,11 @@
     .trace-guard.hit { color: var(--unk); }
 
     #quickPrompts {
-      padding: 8px 14px;
-      border-top: 1px solid var(--line);
-      background: #FCFBF8;
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
     }
 
     .chip-btn {
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--line-dark);
-      background: var(--card);
-      color: var(--ink);
       transition: all 0.15s;
-    }
-
-    .chip-btn:hover {
-      background: var(--paper-deep);
-      border-color: var(--ink);
-    }
-
-    .chip-btn.danger {
-      border-color: rgba(185, 28, 28, 0.55);
-      color: var(--unk);
-      background: var(--unk-bg);
-      font-weight: 600;
     }
 
     .chip-btn.danger:hover {
@@ -1687,29 +1384,14 @@
     }
 
     .agent-input {
-      padding: 10px 14px 12px;
       border-top: 1px solid var(--line);
-      background: var(--card);
       display: flex;
-      gap: 8px;
-      align-items: flex-end;
     }
 
     .agent-input textarea {
       flex: 1;
-      min-height: 44px;
-      max-height: 110px;
-      resize: vertical;
-      padding: 8px 10px;
-      border: 1px solid var(--line-dark);
       border-radius: var(--radius);
-      background: #FFFDFB;
-      font-size: 13px;
       outline: none;
-    }
-
-    .agent-input textarea:focus {
-      border-color: var(--ink);
     }
 
     @keyframes canvasPulse {
@@ -1753,12 +1435,7 @@
     }
 
     .prism-toolbar {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 16px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
     }
 
     .prism-toolbar-head {
@@ -1781,26 +1458,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
       border-radius: 999px;
-      border: 1.5px solid var(--line-dark);
-      background: #FAF8F4;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
       transition: all 0.15s ease;
     }
 
     .persona-toggle-chip:hover {
       border-color: var(--ink);
       color: var(--ink);
-    }
-
-    .persona-toggle-chip.active {
-      background: var(--chip-bg, var(--fact-bg));
-      border-color: var(--chip-color, var(--fact));
-      color: var(--chip-color, var(--fact));
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
 
     .persona-dot {
@@ -1827,9 +1491,6 @@
     .custom-persona-form {
       margin-top: 12px;
       padding: 12px 14px;
-      background: #FAF8F3;
-      border: 1px dashed var(--line-dark);
-      border-radius: var(--radius);
       display: none;
       gap: 10px;
       flex-wrap: wrap;
@@ -1854,13 +1515,7 @@
     }
 
     .prism-summary {
-      background: linear-gradient(180deg, #FFFDF8 0%, #FAF7F0 100%);
-      border: 1px solid var(--line-dark);
-      border-left: 4px solid var(--ink);
-      border-radius: var(--radius);
-      padding: 14px 16px;
       margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
     }
 
     .prism-summary-head {
@@ -1893,28 +1548,19 @@
     .prism-summary-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
     }
 
     .prism-summary-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 9px 12px;
-      font-size: 12.5px;
       line-height: 1.55;
     }
 
     .prism-summary-box h4 {
       margin: 0 0 4px;
-      font-size: 12.5px;
-      font-family: var(--serif);
     }
 
     .prism-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
       margin-bottom: 16px;
     }
 
@@ -1923,26 +1569,9 @@
     }
 
     .persona-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 3.5px solid var(--p-color, var(--ink));
-      border-radius: var(--radius);
-      padding: 14px 15px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      box-shadow: var(--shadow-sm);
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-
-    .persona-card:hover {
-      box-shadow: 0 4px 14px rgba(28, 28, 26, 0.08);
-    }
-
-    .persona-card.adopted {
-      border-color: var(--val);
-      box-shadow: 0 0 0 1px var(--val), 0 4px 12px rgba(21, 128, 61, 0.1);
-      background: #FCFFFD;
     }
 
     .persona-card-head {
@@ -1961,22 +1590,15 @@
 
     .persona-code {
       font-family: var(--mono);
-      font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 3px;
       background: var(--p-bg, var(--paper));
       color: var(--p-color, var(--ink));
-      border: 1px solid var(--p-color, var(--line-dark));
       letter-spacing: 0.04em;
       flex-shrink: 0;
       margin-top: 2px;
     }
 
     .persona-name {
-      font-family: var(--serif);
-      font-size: 15px;
-      font-weight: 700;
       color: var(--ink);
     }
 
@@ -1989,11 +1611,6 @@
     }
 
     .stance-stamp {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 3px;
-      border: 1px solid var(--p-color, var(--ink));
       color: var(--p-color, var(--ink));
       background: var(--p-bg, var(--paper));
       line-height: 1.4;
@@ -2002,53 +1619,20 @@
     }
 
     .persona-advice {
-      font-size: 13px;
-      line-height: 1.62;
-      color: var(--ink);
-      background: #FAF8F4;
-      padding: 9px 11px;
       border-radius: 4px;
-      border-left: 2.5px solid var(--p-color, var(--ink));
     }
 
     .persona-tradeoff {
-      display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      font-size: 12px;
       line-height: 1.5;
     }
 
     .tradeoff-box {
-      padding: 7px 9px;
       border-radius: 4px;
-      border: 1px solid var(--line);
-      background: #FFFFFF;
-    }
-
-    .tradeoff-label {
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .tradeoff-label.premise { color: var(--fact); }
-    .tradeoff-label.cost { color: var(--unk); }
-
-    .persona-reminder {
-      font-size: 12px;
-      color: #44403C;
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
-      border-radius: 4px;
-      padding: 6px 9px;
-      line-height: 1.5;
     }
 
     .persona-actions {
       margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -2064,67 +1648,33 @@
 
     /* 左侧对话栏：角色点名切换条与多角色气泡 */
     #personaChatBar {
-      padding: 6px 14px;
-      border-top: 1px solid var(--line);
-      background: #F6F3EC;
       display: flex;
       align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
     }
 
     .persona-bar-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
       margin-right: 2px;
     }
 
     .persona-chat-chip {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--line-dark);
-      background: var(--card);
-      color: var(--muted);
       transition: all 0.15s;
     }
 
     .persona-chat-chip:hover {
       border-color: var(--ink);
-      color: var(--ink);
-    }
-
-    .persona-chat-chip.active {
-      background: var(--p-color, var(--ink));
-      border-color: var(--p-color, var(--ink));
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    .msg.agent.persona-reply .msg-bubble {
-      border-left: 3.5px solid var(--p-color, var(--ink));
-      background: #FFFFFF;
     }
 
     .msg-speaker-tag {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 3px;
       background: var(--p-bg, var(--paper));
       color: var(--p-color, var(--ink));
-      border: 1px solid var(--p-color, var(--line-dark));
       margin-bottom: 4px;
     }
 
     .adopted-banner {
-      background: #F0FDF4;
       border: 1px solid #BBF7D0;
-      border-left: 4px solid var(--val);
       border-radius: var(--radius);
       padding: 10px 14px;
       margin-bottom: 14px;
@@ -3269,6 +2819,287 @@
       font-size: 12px;
     }
 
+    /* Step 3 双视角现场辩论舞台（现代极简风） */
+    .btn-debate-launch {
+      background: #FFF7ED;
+      border-color: rgba(234, 88, 12, 0.28);
+      color: #C2410C;
+      font-weight: 600;
+    }
+
+    .btn-debate-launch:hover {
+      background: #FFEDD5;
+      border-color: rgba(234, 88, 12, 0.45);
+      color: #9A3412;
+    }
+
+    .btn-debate-launch.active {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .debate-stage {
+      display: none;
+      margin: 14px 0 16px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .debate-stage.open {
+      display: block;
+    }
+
+    .debate-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      margin-bottom: 14px;
+    }
+
+    .debate-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .debate-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 650;
+      color: #0F172A;
+    }
+
+    .debate-title .btn-ico {
+      color: #EA580C;
+    }
+
+    .debate-sub-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid rgba(234, 88, 12, 0.18);
+    }
+
+    .debate-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border-radius: 11px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .debate-select {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .debate-select:focus {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+
+    .debate-vs-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .debate-rounds {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .debate-round-block {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .debate-round-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748B;
+      letter-spacing: 0.02em;
+    }
+
+    .debate-round-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .debate-turn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .debate-bubble {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-left: 3px solid var(--d-color, #2563EB);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .debate-bubble.side-b {
+      border-left-width: 1px;
+      border-right: 3px solid var(--d-color, #DC2626);
+      background: #FCFDFF;
+    }
+
+    .debate-bubble-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .debate-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: #0F172A;
+    }
+
+    .debate-code {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--d-bg, #EFF6FF);
+      color: var(--d-color, #1D4ED8);
+    }
+
+    .debate-move-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .debate-text {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #1E293B;
+    }
+
+    .debate-verdict {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .debate-verdict-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .debate-verdict-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 650;
+      color: #1D4ED8;
+    }
+
+    .debate-verdict-criterion {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #0F172A;
+    }
+
+    .debate-verdict-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #475569;
+    }
+
+    .debate-split-item {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .debate-split-item strong {
+      color: var(--d-color, #0F172A);
+      font-weight: 650;
+    }
+
+    @media (max-width: 820px) {
+      .debate-turn-grid,
+      .debate-verdict-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Step 4 行动蓝图清爽化 */
     .blind-summary, .adopted-banner {
       border-radius: 12px;
@@ -3322,15 +3153,100 @@
       }
     }
 
+    /* 无障碍键盘焦点环与系统减弱动效适配 */
+    :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 2px;
+    }
+
+    .input-text:focus-visible,
+    .input-area:focus-visible,
+    .chat-input:focus-visible,
+    .debate-select:focus-visible,
+    .select-case:focus-visible {
+      outline: none;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* 统一收口打印专用样式（严守 1 页 A4 纸） */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
     @media print {
-      #agentPanel, #btnToggleChat, #guardBadge, #btnAdvisorMsg, #apiRemindBar {
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar, .sub-banner, .stepper, .step4-toolbar,
+      #step1, #step2, #step3, #step4,
+      #agentPanel, #btnToggleChat, #guardBadge, #btnAdvisorMsg,
+      #apiRemindBar, #prismDebateStage,
+      .overlay, .drawer, .modal, .loading-mask, .toast {
         display: none !important;
       }
+
       .agent-workspace {
         display: block !important;
       }
+
+      .app-shell,
       .agent-workspace .app-shell {
+        max-width: none !important;
         padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #step5 {
+        display: block !important;
+      }
+
+      .sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 11mm 14mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        font-size: 9.8pt !important;
+        line-height: 1.42 !important;
+      }
+
+      .sheet.compact {
+        padding: 9mm 12mm !important;
+        font-size: 9pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .sheet.compact .sheet-section {
+        margin-bottom: 7px !important;
+      }
+
+      .sheet.compact .sign-left,
+      .sheet.compact .sign-right {
+        min-height: 34mm !important;
+      }
+
+      .sheet-section {
+        break-inside: avoid;
       }
     }
   </style>
@@ -3534,6 +3450,7 @@
         <div class="prism-toolbar-head">
           <strong style="font-size:15.5px;font-weight:650;">多重身份视角顾问团</strong>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="btnStartDebate" class="btn btn-sm btn-debate-launch" data-icon="debate">发起双视角辩论</button>
             <button type="button" id="btnSelectAllPersonas" class="btn btn-sm" data-icon="check-all">全选视角</button>
             <button type="button" id="btnToggleCustomPersona" class="btn btn-sm" data-icon="user-plus">自定义身份</button>
             <button type="button" id="btnRegeneratePrism" class="btn btn-sm btn-primary" data-icon="refresh">刷新建议</button>
@@ -3560,6 +3477,9 @@
 
       <!-- 顶部多方共识与分歧总览 -->
       <div id="prismSummary" class="prism-summary"></div>
+
+      <!-- 双视角现场辩论舞台（按需展开） -->
+      <div id="prismDebateStage" class="debate-stage" aria-live="polite"></div>
 
       <!-- 多视角结构化建议卡片网格 -->
       <div id="prismGrid" class="prism-grid"></div>
@@ -3656,7 +3576,7 @@
       <div class="flow-diagram">
         <div class="flow-node" style="grid-column:1/-1;border-color:var(--fact);background:var(--fact-bg);">
           <div class="flow-node-id">SKILL 00 · MULTI-AGENT ORCHESTRATOR</div>
-          <div class="flow-node-title">暗房总控与子角色路由器（六态 FSM + 8 工具白名单 + 反单一答案护栏 + @身份路由）</div>
+          <div class="flow-node-title">暗房总控与子角色路由器（六态 FSM + 9 工具白名单 + 反单一答案护栏 + @身份路由）</div>
           <div style="color:var(--muted);">输入：多轮自然倾诉 / @身份追问 + 右侧状态 → 输出：Structured Agent Envelope 与子智能体第一人称应答</div>
         </div>
         <div class="flow-node">
@@ -3696,7 +3616,7 @@
         <li>支持用户随时增选或自定义任意新身份，并通过 <code>@身份</code> 在左侧与对应子视角多轮深度追问。</li>
       </ul>
 
-      <h4 style="font-size:14.5px;margin-bottom:6px;">智能体白名单工具声明（8 Tools）</h4>
+      <h4 style="font-size:14.5px;margin-bottom:6px;">智能体白名单工具声明（9 Tools）</h4>
       <table class="tools-table">
         <thead>
           <tr><th>工具名称</th><th>作用说明</th><th>可用状态</th></tr>
@@ -3706,6 +3626,7 @@
           <tr><td><code>append_voices</code></td><td>提取带来源标签的二手建议写入 Step 1</td><td>S0, S1</td></tr>
           <tr><td><code>run_evidence_dissect</code></td><td>校验三要素齐备后触发暗房拆解进入 Step 2</td><td>S1</td></tr>
           <tr><td><code>summon_personas</code></td><td>召唤多身份顾问团并行碰撞，进入 Step 3 多维棱镜</td><td>S1, S2, S3</td></tr>
+          <tr><td><code>run_persona_debate</code></td><td>调度两位冲突身份展开 2 轮现场辩论并提炼核心胜负判据</td><td>S3</td></tr>
           <tr><td><code>add_custom_persona</code></td><td>动态新增任意自定义身份视角并即时生成结构化建议</td><td>S2, S3, S4</td></tr>
           <tr><td><code>ask_persona</code></td><td>将问题路由至指定身份子智能体进行第一人称深度追问</td><td>S3, S4, S5</td></tr>
           <tr><td><code>run_action_blueprint</code></td><td>整合盲区与已采纳建议，生成 Step 4 行动蓝图</td><td>S2, S3, S4</td></tr>
@@ -3810,7 +3731,10 @@
       'shield-alert': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>',
       play: '<polygon points="5 3 19 12 5 21 5 3"></polygon>',
       sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>',
-      compass: '<circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>'
+      compass: '<circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>',
+      debate: '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"></path><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path>',
+      scale: '<path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>',
+      shuffle: '<polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line>'
     };
 
     function iconSvg(name, extraCls = '') {
@@ -3894,6 +3818,13 @@
       title: 'Skill 03B｜@身份 第一人称子智能体追问（Persona Sub-Agent）',
       desc: '当用户在左侧点名 @某身份 追问时，以该角色第一人称视角展开深度辩论与细节拆解。',
       content: `你现在完全代入指定身份视角（由输入 JSON 中的 persona 字段定义），以该角色真实、专业、鲜明的第一人称口吻回答学生追问。你可以给出明确的行动建议和取舍判断，但务必同时说清你的前提假设与潜在风险，不要假装自己是无所不知的唯一标准答案。输出严格 JSON：{"thought":"角色内部分析","reply":"第一人称中文回复","suggested_replies":["后续追问1","后续追问2"]}`
+    };
+
+    const DEBATE_PROMPT = {
+      id: 'skill3c',
+      title: 'Skill 03C｜双视角现场辩论引擎（Persona Debate）',
+      desc: '针对两位立场冲突的身份视角，展开 2 轮针锋相对的短交锋，并提炼出 1 条决定胜负的可验证核心判据。',
+      content: `你是“平行自我实验室 3.0”的双视角辩论导演引擎。请严格基于输入 JSON 中的学生分岔口、底线风险以及甲方（personaA）与乙方（personaB）的立场、前提与代价，编排一场 2 轮针锋相对、高信息密度的简短现场辩论：\n\n${BOUNDARY_CHARTER}\n\n要求：\n1. 第 1 轮（亮明攻防焦点）：甲方先直击核心立场，乙方针锋相对拆解甲方的成立前提或隐藏代价；\n2. 第 2 轮（拆解对方盲点）：甲方反击乙方方案最容易忽略的现实风险，乙方给出底线回应与折中边界；\n3. 每条发言控制在 55~85 字，第一人称口吻鲜明，直接互相点名回应，拒绝空泛套话；\n4. 最终必须提炼出 1 条可现实核验的“核心胜负判据”，分别说明什么条件下更偏向甲方、什么条件下更偏向乙方，严禁替学生直接宣判谁对谁错。\n\n必须严格输出合法 JSON：\n{\n  "rounds": [\n    {\n      "title": "第 1 轮 · 亮明攻防焦点",\n      "aMove": "4字标签",\n      "aText": "甲方第一人称发言",\n      "bMove": "4字标签",\n      "bText": "乙方第一人称反击"\n    },\n    {\n      "title": "第 2 轮 · 拆解对方盲点",\n      "aMove": "4字标签",\n      "aText": "甲方追击",\n      "bMove": "4字标签",\n      "bText": "乙方回应"\n    }\n  ],\n  "verdict": {\n    "criterion": "一句话核心胜负判据（可核验的条件或问题）",\n    "ifA": "什么具体条件下更适合偏向甲方路径",\n    "ifB": "什么具体条件下更适合偏向乙方路径"\n  }\n}`
     };
 
     /* =========================================================
@@ -4432,6 +4363,8 @@
      * ========================================================= */
     const STORAGE_API_KEY = 'psl2_api_config';
     const STORAGE_STATE_KEY = 'psl3_workspace_state';
+    const STATE_SCHEMA_VERSION = 36;
+    const LATEST_WELCOME_TEXT = '你好！说出你的选择纠结，或直接点下方「演练案例」体验多视角建议碰撞。';
 
     const DEFAULT_API = {
       url: 'https://api.deepseek.com/chat/completions',
@@ -4440,6 +4373,7 @@
     };
 
     const state = {
+      schemaVersion: STATE_SCHEMA_VERSION,
       step: 1,
       maxStep: 1,
       presetId: null,
@@ -4456,6 +4390,7 @@
       customPersonas: [],
       personaCards: {},
       prismSummary: { consensus: '', divergence: '' },
+      debate: null,
       adoptedPersonaIds: [],
       activeChatPersona: 'orchestrator',
       // Step 4 行动蓝图状态
@@ -4489,10 +4424,66 @@
 
     function saveWorkspaceState() {
       try {
+        state.schemaVersion = STATE_SCHEMA_VERSION;
         localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
       } catch (e) {
         // 忽略隐私模式存储限制
       }
+    }
+
+    function migrateWorkspaceState(parsed) {
+      if (!parsed || typeof parsed !== 'object') return { data: null, migrated: false };
+      const oldVer = Number(parsed.schemaVersion || 0);
+      let migrated = oldVer < STATE_SCHEMA_VERSION;
+
+      if (!Array.isArray(parsed.voices) || parsed.voices.length === 0) {
+        parsed.voices = [{ source: '', text: '' }, { source: '', text: '' }];
+        migrated = true;
+      }
+      if (!Array.isArray(parsed.activePersonaIds) || parsed.activePersonaIds.length === 0) {
+        parsed.activePersonaIds = BUILTIN_PERSONAS.map(p => p.id);
+        migrated = true;
+      }
+      if (!Array.isArray(parsed.customPersonas)) {
+        parsed.customPersonas = [];
+        migrated = true;
+      }
+      if (!parsed.personaCards || typeof parsed.personaCards !== 'object') {
+        parsed.personaCards = {};
+        migrated = true;
+      }
+      if (!parsed.prismSummary || typeof parsed.prismSummary !== 'object') {
+        parsed.prismSummary = { consensus: '', divergence: '' };
+        migrated = true;
+      }
+      if (!Array.isArray(parsed.adoptedPersonaIds)) {
+        parsed.adoptedPersonaIds = [];
+        migrated = true;
+      }
+      if (parsed.debate === undefined) {
+        parsed.debate = null;
+        migrated = true;
+      }
+      if (!parsed.activeChatPersona) {
+        parsed.activeChatPersona = 'orchestrator';
+        migrated = true;
+      }
+
+      // 旧版缓存仅含默认初始欢迎消息时，自动静默升级为当前精简欢迎语并清理过期快捷标签
+      if (oldVer < STATE_SCHEMA_VERSION && Array.isArray(parsed.messages) && parsed.messages.length === 1) {
+        const firstMsg = parsed.messages[0];
+        if (firstMsg && firstMsg.role === 'agent' && !firstMsg.personaId) {
+          parsed.messages = [{
+            role: 'agent',
+            text: LATEST_WELCOME_TEXT,
+            suggestions: []
+          }];
+          migrated = true;
+        }
+      }
+
+      parsed.schemaVersion = STATE_SCHEMA_VERSION;
+      return { data: parsed, migrated };
     }
 
     function loadWorkspaceState() {
@@ -4501,7 +4492,9 @@
         if (!raw) return false;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed.step === 'number') {
-          Object.assign(state, parsed);
+          const { data, migrated } = migrateWorkspaceState(parsed);
+          Object.assign(state, data);
+          if (migrated) saveWorkspaceState();
           return true;
         }
       } catch (e) {
@@ -5504,6 +5497,9 @@
       state.activePersonaIds = (state.activePersonaIds || []).filter(id => id !== personaId);
       state.adoptedPersonaIds = (state.adoptedPersonaIds || []).filter(id => id !== personaId);
       if (state.personaCards) delete state.personaCards[personaId];
+      if (state.debate && (state.debate.personaA === personaId || state.debate.personaB === personaId)) {
+        state.debate = null;
+      }
       if (state.activeChatPersona === personaId) state.activeChatPersona = 'orchestrator';
       renderStep3Prism();
       if (typeof renderPersonaChatBar === 'function') renderPersonaChatBar();
@@ -5629,7 +5625,615 @@
           });
         });
       }
+      renderDebateStage();
       if (typeof renderPersonaChatBar === 'function') renderPersonaChatBar();
+    }
+
+    /* =========================================================
+     * 5.5 Step 3 双视角现场辩论引擎（2 轮交锋 + 1 条核心胜负判据）
+     * ========================================================= */
+    const DEFAULT_DEBATE_PAIRS = [
+      ['hr', 'advisor'],
+      ['risk_ctrl', 'future_self'],
+      ['parent', 'senior'],
+      ['hr', 'future_self'],
+      ['advisor', 'risk_ctrl']
+    ];
+
+    const PRESET_DEBATES = {
+      case1: {
+        'advisor|hr': {
+          rounds: [
+            {
+              title: '第 1 轮 · 亮明攻防焦点',
+              byId: {
+                hr: {
+                  move: '直指窗口风险',
+                  text: '专业导师，秋招提前批 7~8 月就开抢，边缘排名的同学如果把暑假全押在夏令营，一旦 9 月没拿到推免资格，秋招核心 HC 已经缩水一半，简历空白谁来兜底？'
+                },
+                advisor: {
+                  move: '反击短视博弈',
+                  text: 'HR 你看的是这半年的求职窗口，但硕士学历和系统科研训练决定的是未来 5 年的职业上限。如果同学排名差得并不远、又有硬核项目背书，没查清真实推免名额就弃赛，后面很难再回头。'
+                }
+              }
+            },
+            {
+              title: '第 2 轮 · 拆解对方盲点',
+              byId: {
+                hr: {
+                  move: '逼问概率前提',
+                  text: '问题正在“不确定”三个字。往年线 15%、今年排 18%，哪怕只差 3%，夏令营拿了优营也可能因为拿不到本校推免资格作废——你们不该让学生裸奔赌小概率。'
+                },
+                advisor: {
+                  move: '亮出折中边界',
+                  text: '我并不鼓励盲目硬赌。先在 7 天内向学院教务核实今年保研名额增量与前 18% 的真实递补率，同时用 30% 精力把秋招保底简历打磨出来，有数据再决定重仓哪边。'
+                }
+              }
+            }
+          ],
+          verdict: {
+            criterion: '核实本校今年真实推免名额与前 18% 往年递补率，并确认目标秋招岗是否强依赖暑期实习经历。',
+            ifId: {
+              hr: '若学院今年不扩招且目标数据/产品岗明确卡相关实习，应立刻以秋招简历与投递为主线保底。',
+              advisor: '若学院存在扩招/前面有人放弃保研且能拿到导师强推荐，值得在保底简历就位后冲刺夏令营。'
+            }
+          }
+        },
+        'future_self|risk_ctrl': {
+          rounds: [
+            {
+              title: '第 1 轮 · 亮明攻防焦点',
+              byId: {
+                risk_ctrl: {
+                  move: '最坏剧本压测',
+                  text: '3 年后的自己，别拿情怀赌底线。按最坏剧本推演：9 月推免落空、秋招只剩边角岗，到时候承受焦虑和空窗的还是你本人，所以必须先拿一个兜底 Offer 再谈梦想。'
+                },
+                future_self: {
+                  move: '拆解焦虑陷阱',
+                  text: '风控师你永远在防最坏结果，却忽略了另一种代价：如果只是因为怕踏空，勉强签了一个根本不喜欢的保底岗，3 年后回头看，最难受的不是没上岸，而是连试都没敢试。'
+                }
+              }
+            },
+            {
+              title: '第 2 轮 · 拆解对方盲点',
+              byId: {
+                risk_ctrl: {
+                  move: '追问止损机制',
+                  text: '想试可以，但必须写死止损线：如果 8 月中旬还没拿到任何夏令营实质进展，你敢不敢立刻停手全切秋招？没有硬止损的“勇敢”就是放任两边踏空。'
+                },
+                future_self: {
+                  move: '底线与热爱对齐',
+                  text: '这点我同意。先用两周同时做两件小事——改完一份可投秋招简历 + 实测自己读目标方向论文的投入感，看清自己是真想读研还是只怕被同辈抛下。'
+                }
+              }
+            }
+          ],
+          verdict: {
+            criterion: '明确自己冲刺保研是源于“真实专业热情”，还是仅仅为了逃避秋招竞争与同辈比较，并设定 8 月中旬硬止损日。',
+            ifId: {
+              risk_ctrl: '若发现自己对科研本身并无持续兴趣，优先锁死秋招保底节奏，把下行风险压到最低。',
+              future_self: '若确认对深造方向有强内驱力，则在备好保底简历与硬止损日的前提下全力冲刺。'
+            }
+          }
+        }
+      },
+      case2: {
+        'advisor|hr': {
+          rounds: [
+            {
+              title: '第 1 轮 · 亮明攻防焦点',
+              byId: {
+                hr: {
+                  move: '看重市场弹性',
+                  text: '专业导师，传统工科和热门方向的起薪与岗位数量差距摆在那里。大二选分流如果一头扎进纯基础实验室干两年杂活，等毕业找工作时发现简历里没有企业要的工程项目，转行成本极高。'
+                },
+                advisor: {
+                  move: '反击追风陷阱',
+                  text: 'HR 你看到的只是当下这两年的招聘热度，大二离毕业还有 3 年，盲目追热门方向很容易撞上产能过剩。扎实的数理与实验功底加上优质课题组训练，反而比浅层刷热门标签更抗周期。'
+                }
+              }
+            },
+            {
+              title: '第 2 轮 · 拆解对方盲点',
+              byId: {
+                hr: {
+                  move: '戳破打杂风险',
+                  text: '前提得是“优质课题组”！很多本科生进组就是洗瓶子、跑标注，既没发论文也没学到通用工程技能。如果不能在 3 个月内接触核心模块，那不是护城河而是时间黑洞。'
+                },
+                advisor: {
+                  move: '亮出验组标准',
+                  text: '所以我从不建议盲签进组。先旁听 2 次目标课题组组会，直接问清本科生第一学期能负责什么任务、往届学长去向如何，再用培养方案对比两个专业的课程重合度。'
+                }
+              }
+            }
+          ],
+          verdict: {
+            criterion: '实地旁听目标课题组组会并核对培养方案，确认本科生进组 3 个月内能否接触核心任务而非重复打杂。',
+            ifId: {
+              hr: '若课题组缺乏本科生培养机制且该方向产业岗位窄，优先选课程灵活度高、便于跨界做工程项目的专业。',
+              advisor: '若课题组产出清晰、导师愿带本科生做完整课题，值得先深耕硬核科研壁垒。'
+            }
+          }
+        },
+        'future_self|risk_ctrl': {
+          rounds: [
+            {
+              title: '第 1 轮 · 亮明攻防焦点',
+              byId: {
+                risk_ctrl: {
+                  move: '警惕不可逆锁定',
+                  text: '大二最怕的就是把路走窄。所谓“冷门但有情怀”的方向，一旦大三发现自己根本坐不住实验室，转专业窗口已关、绩点又被专业课拖垮，退路会瞬间收紧。'
+                },
+                future_self: {
+                  move: '反问跟风内耗',
+                  text: '可如果硬挤进一个自己完全没兴趣的“热门高分专业”，每天学着提不起劲的课，成绩排在后 50%，3 年后既没保研资格又没有核心竞争力，那才是最隐蔽的风险。'
+                }
+              }
+            },
+            {
+              title: '第 2 轮 · 拆解对方盲点',
+              byId: {
+                risk_ctrl: {
+                  move: '要求低成本试错',
+                  text: '别靠想象判断“喜欢”还是“抗拒”。大二完全有时间用 14 天做一次可逆试探——同时读一篇目标实验室论文并跑通一个热门方向的小作业，看身体最真实的反馈。'
+                },
+                future_self: {
+                  move: '达成试探共识',
+                  text: '完全赞同。把“别人说是不是天坑”先放一边，用这两周的一手投入体验，再结合往届毕业生真实去向表，才能选出既扛得住波动又愿意深耕的路。'
+                }
+              }
+            }
+          ],
+          verdict: {
+            criterion: '对比两周亲手体验（旁听组会/读论文 vs 动手做热门方向小项目）的真实投入度，并核对近三年毕业去向。',
+            ifId: {
+              risk_ctrl: '若对专业方向尚未形成明确热爱，优先保留选课与就业灵活性更高的分流方向。',
+              future_self: '若在试探中明确感受到强好奇心与正反馈，不必被“天坑”标签吓退。'
+            }
+          }
+        }
+      },
+      case3: {
+        'advisor|hr': {
+          rounds: [
+            {
+              title: '第 1 轮 · 亮明攻防焦点',
+              byId: {
+                hr: {
+                  move: '守住应届与履历',
+                  text: '专业导师，同学手里已经有一份中小厂 Offer，如果为了二战拒掉，不仅直接失去应届生身份和一年工作经验，一旦二战再失利，明年简历上多出一年空窗期，社招议价权会大幅下滑。'
+                },
+                advisor: {
+                  move: '聚焦差 8 分含金量',
+                  text: 'HR 不能一概而论。这位同学一战只差 8 分进复试，如果拆卷后发现主要是单科发挥失误而非基础硬伤，趁着知识记忆还在窗口期再冲一年，拿到硕士学位后的长期赛道完全不同。'
+                }
+              }
+            },
+            {
+              title: '第 2 轮 · 拆解对方盲点',
+              byId: {
+                hr: {
+                  move: '质疑边际收益',
+                  text: '但考研存在大小年和扩招缩招波动，“差 8 分”绝不等于“二战必上”。更现实的问题是：这家中小厂如果能接触核心业务代码，干 1~2 年跳槽的成长速度未必输给读三年研。'
+                },
+                advisor: {
+                  move: '提出双项核验',
+                  text: '这就需要把两笔账都摊开算清楚：一是逐题复盘一战失分点，看提分确定性到底高不高；二是找中小厂组内工程师聊清技术栈，确认入职是真练级还是纯打杂。'
+                }
+              }
+            }
+          ],
+          verdict: {
+            criterion: '同时完成“一战失分试卷归因（8分是偶然波动还是能力瓶颈）”与“中小厂技术栈/加班强度一手核实”。',
+            ifId: {
+              hr: '若中小厂能接触核心开发且一战失分属于难以短期突破的硬短板，优先入职积累实战履历更划算。',
+              advisor: '若失分属明确可修补的波动、家庭经济可承受，且中小厂岗位含金量偏低，二战冲刺回报更高。'
+            }
+          }
+        },
+        'future_self|risk_ctrl': {
+          rounds: [
+            {
+              title: '第 1 轮 · 亮明攻防焦点',
+              byId: {
+                risk_ctrl: {
+                  move: '压测二战心理损耗',
+                  text: '3 年后的自己，全职二战不是多复习 12 个月那么简单——家庭经济压力、同辈陆续工作发薪的心理落差、万一再差几分的二次打击，这些隐性损耗你现在算进成本了吗？'
+                },
+                future_self: {
+                  move: '追问长期不甘心',
+                  text: '风控师说得没错，但我也见过太多人因为怕压力草草入职不满意的岗位，结果上班半年天天后悔“当初只差 8 分怎么没再拼一次”，最后工作没干好、研也没考成。'
+                }
+              }
+            },
+            {
+              title: '第 2 轮 · 拆解对方盲点',
+              byId: {
+                risk_ctrl: {
+                  move: '引入第三条缓冲路',
+                  text: '为什么一定要把选择逼成“全职脱产赌命”或“彻底放弃深造”？和父母把未来一年预算摊开算清，同时核实这家公司是否允许下班后有余力学习，哪怕先工作半年攒足底气也是选项。'
+                },
+                future_self: {
+                  move: '聚焦真实驱动力',
+                  text: '好，那就用 7 天做一次诚实测试：重刷一套一战真题看看自己是真的甘心再战一年，还是只是因为父母说“读研体面”才不敢接这份中小厂 Offer。'
+                }
+              }
+            }
+          ],
+          verdict: {
+            criterion: '与父母对齐一年经济底线账本，并诚实检验二战动力是源于自我规划还是家庭/同辈面子压力。',
+            ifId: {
+              risk_ctrl: '若家庭预算紧绷或自己对重刷一年题明显抗拒，先入职稳住现金流与节奏更抗风险。',
+              future_self: '若自我目标清晰、重刷题心态平稳且家庭支持明确，设好底线后专注二战不留遗憾。'
+            }
+          }
+        }
+      }
+    };
+
+    function pickDefaultDebatePair(activePersonas, excludePairKey = '') {
+      const list = Array.isArray(activePersonas) ? activePersonas : [];
+      if (list.length < 2) return null;
+      const ids = list.map(p => p.id);
+      const candidates = [];
+
+      // 优先经典高冲突对阵
+      DEFAULT_DEBATE_PAIRS.forEach(([a, b]) => {
+        if (ids.includes(a) && ids.includes(b)) {
+          candidates.push([a, b]);
+        }
+      });
+
+      // 若有自定义身份，加入与风控师或首位的碰撞候选
+      const customList = list.filter(p => !p.builtin);
+      customList.forEach(cp => {
+        const opp = ids.includes('risk_ctrl') ? 'risk_ctrl' : (ids.find(id => id !== cp.id));
+        if (opp) candidates.push([cp.id, opp]);
+      });
+
+      // 兜底任意两两组合
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+          const key = `${ids[i]}|${ids[j]}`;
+          if (!candidates.some(([x, y]) => `${x}|${y}` === key || `${y}|${x}` === key)) {
+            candidates.push([ids[i], ids[j]]);
+          }
+        }
+      }
+
+      if (!candidates.length) return [ids[0], ids[1]];
+      if (excludePairKey) {
+        const curIdx = candidates.findIndex(([x, y]) => `${x}|${y}` === excludePairKey || `${y}|${x}` === excludePairKey);
+        if (curIdx >= 0) {
+          return candidates[(curIdx + 1) % candidates.length];
+        }
+      }
+      return candidates[0];
+    }
+
+    function generateLocalDebate(pA, pB, fork, risk) {
+      // 1. 优先命中预置案例专属高质量剧本（无序键匹配，确保发言严格归属对应角色）
+      if (state.presetId && PRESET_DEBATES[state.presetId]) {
+        const pairKey = [pA.id, pB.id].sort().join('|');
+        const presetScript = PRESET_DEBATES[state.presetId][pairKey];
+        if (presetScript) {
+          return {
+            rounds: presetScript.rounds.map(r => ({
+              title: r.title,
+              aMove: (r.byId[pA.id] && r.byId[pA.id].move) || '亮明立场',
+              aText: (r.byId[pA.id] && r.byId[pA.id].text) || '',
+              bMove: (r.byId[pB.id] && r.byId[pB.id].move) || '针锋回应',
+              bText: (r.byId[pB.id] && r.byId[pB.id].text) || ''
+            })),
+            verdict: {
+              criterion: presetScript.verdict.criterion,
+              ifA: (presetScript.verdict.ifId && presetScript.verdict.ifId[pA.id]) || '',
+              ifB: (presetScript.verdict.ifId && presetScript.verdict.ifId[pB.id]) || ''
+            }
+          };
+        }
+      }
+
+      // 2. 动态基于双方卡片的立场、前提、代价构造精准互攻（全面支持任意内置组合及自定义身份）
+      const cardA = (state.personaCards && state.personaCards[pA.id]) || generateLocalPersonaCard(pA, fork, risk);
+      const cardB = (state.personaCards && state.personaCards[pB.id]) || generateLocalPersonaCard(pB, fork, risk);
+      const { optA, optB } = extractForkOptions(fork);
+      const riskBrief = (risk || '底线风险').slice(0, 26);
+
+      const stanceA = cardA.stance.replace(/^(倾向|视角|红队唱反调)[：:]\s*/, '').slice(0, 22);
+      const stanceB = cardB.stance.replace(/^(倾向|视角|红队唱反调)[：:]\s*/, '').slice(0, 22);
+      const premA = cardA.premise.replace(/[。！]$/, '').slice(0, 38);
+      const premB = cardB.premise.replace(/[。！]$/, '').slice(0, 38);
+      const costA = cardA.cost.replace(/[。！]$/, '').slice(0, 38);
+      const costB = cardB.cost.replace(/[。！]$/, '').slice(0, 38);
+
+      return {
+        rounds: [
+          {
+            title: '第 1 轮 · 亮明攻防焦点',
+            aMove: '直指核心权重',
+            aText: `${pB.short}，在「${optA}」与「${optB}」之间，我认为必须把「${stanceA}」放在首位。${cardA.advice.slice(0, 56)}…否则很容易顾此失彼。`,
+            bMove: '拆解前提代价',
+            bText: `${pA.short}，你的方案太依赖一个脆弱前提——“${premA}”。但你没正面回答：一旦${costA}，最后学生怎么应对「${riskBrief}」？`
+          },
+          {
+            title: '第 2 轮 · 拆解对方盲点',
+            aMove: '反击对方盲区',
+            aText: `可照你「${stanceB}」的思路走，同样要承担“${costB}”的隐性成本。如果只是为了避开短期不确定性，放弃更契合长期目标的筹码，代价并不比我这边低。`,
+            bMove: '划定验证边界',
+            bText: `那我们就别空口争高下。与其二选一盲猜，不如让同学先在 14 天内用一手事实核清：究竟“${premA.slice(0, 22)}”和“${premB.slice(0, 22)}”哪一个在现实里站得住脚。`
+          }
+        ],
+        verdict: {
+          criterion: `核心胜负判据：在未来 14 天内用一手数据/微实验核实「${pA.short}」依赖的前提（${premA.slice(0, 24)}）与底线「${riskBrief}」的真实容错边界。`,
+          ifA: `若核实后发现前提成立、且你能接受“${costA.slice(0, 24)}”，更适合向【${pA.short}】视角倾斜。`,
+          ifB: `若核实后下行风险不可控、更看重“${stanceB.slice(0, 20)}”，则优先采纳【${pB.short}】的防守/务实路径。`
+        }
+      };
+    }
+
+    async function runPersonaDebate(pidA, pidB, options = {}) {
+      const allPersonas = getAllPersonas();
+      const activeIds = (state.activePersonaIds && state.activePersonaIds.length)
+        ? state.activePersonaIds
+        : allPersonas.map(p => p.id);
+      const activePersonas = allPersonas.filter(p => activeIds.includes(p.id));
+
+      if (activePersonas.length < 2) {
+        showToast('请至少启用 2 个身份视角才能发起双视角辩论');
+        return null;
+      }
+
+      let idA = pidA;
+      let idB = pidB;
+      if (!idA || !idB || idA === idB || !getPersonaById(idA) || !getPersonaById(idB)) {
+        const picked = pickDefaultDebatePair(activePersonas, options.excludePairKey || '');
+        if (!picked) return null;
+        [idA, idB] = picked;
+      }
+
+      const pA = getPersonaById(idA);
+      const pB = getPersonaById(idB);
+      if (!pA || !pB) return null;
+
+      await ensurePrismData(false);
+      const cardA = (state.personaCards && state.personaCards[pA.id]) || generateLocalPersonaCard(pA, state.fork, state.risk);
+      const cardB = (state.personaCards && state.personaCards[pB.id]) || generateLocalPersonaCard(pB, state.fork, state.risk);
+
+      const cfg = loadApiConfig();
+      let result = null;
+      setLoading(true, cfg.key ? `正在调度【${pA.short} vs ${pB.short}】实时展开双视角交锋…` : `正在编排【${pA.short} vs ${pB.short}】双视角现场辩论…`);
+      try {
+        if (cfg.key) {
+          try {
+            const payload = JSON.stringify({
+              fork: state.fork,
+              risk: state.risk,
+              personaA: { id: pA.id, name: pA.name, focus: pA.focus, stance: cardA.stance, advice: cardA.advice, premise: cardA.premise, cost: cardA.cost },
+              personaB: { id: pB.id, name: pB.name, focus: pB.focus, stance: cardB.stance, advice: cardB.advice, premise: cardB.premise, cost: cardB.cost }
+            });
+            const json = await callLLM(DEBATE_PROMPT.content, payload);
+            if (json && Array.isArray(json.rounds) && json.rounds.length >= 2 && json.verdict && json.verdict.criterion) {
+              result = {
+                rounds: json.rounds.slice(0, 2).map((r, idx) => ({
+                  title: String(r.title || (idx === 0 ? '第 1 轮 · 亮明攻防焦点' : '第 2 轮 · 拆解对方盲点')),
+                  aMove: String(r.aMove || '亮明立场'),
+                  aText: String(r.aText || ''),
+                  bMove: String(r.bMove || '针锋回应'),
+                  bText: String(r.bText || '')
+                })),
+                verdict: {
+                  criterion: String(json.verdict.criterion || ''),
+                  ifA: String(json.verdict.ifA || ''),
+                  ifB: String(json.verdict.ifB || '')
+                }
+              };
+            } else {
+              throw new Error('辩论 JSON 结构不完整');
+            }
+          } catch (err) {
+            showToast(`辩论 API 调用失败，已平滑切换内置引擎：${err.message}`);
+            result = generateLocalDebate(pA, pB, state.fork, state.risk);
+          }
+        } else {
+          await new Promise(r => setTimeout(r, 320));
+          result = generateLocalDebate(pA, pB, state.fork, state.risk);
+        }
+      } finally {
+        setLoading(false);
+      }
+
+      state.debate = {
+        open: true,
+        personaA: pA.id,
+        personaB: pB.id,
+        rounds: result.rounds,
+        verdict: result.verdict,
+        addedToQuestion: false,
+        questionText: ''
+      };
+
+      renderDebateStage();
+      flashEl('prismDebateStage');
+      saveWorkspaceState();
+
+      if (!options.silentToast) {
+        if (cfg.key) {
+          showToast(`已完成【${pA.short} vs ${pB.short}】2 轮交锋并提炼核心胜负判据`);
+        } else {
+          maybeRemindApiForCustom(`已生成【${pA.short} vs ${pB.short}】辩论 · 接入 API 可解锁任意角色实时深度交锋`);
+        }
+      }
+      return state.debate;
+    }
+
+    function addDebateCriterionToQuestions() {
+      if (!state.debate || !state.debate.verdict || !state.debate.verdict.criterion) return;
+      const pA = getPersonaById(state.debate.personaA);
+      const pB = getPersonaById(state.debate.personaB);
+      const pairLabel = `${pA ? pA.short : '视角A'} vs ${pB ? pB.short : '视角B'}`;
+      const cleanCrit = state.debate.verdict.criterion.replace(/^核心胜负判据[：:]\s*/, '').trim();
+      const qText = `针对【${pairLabel}】辩论提炼的核心判据（${cleanCrit}），结合您接触过的真实案例，我该如何用最低成本核实这一关键条件？`;
+
+      state.debate.addedToQuestion = true;
+      state.debate.questionText = qText;
+      if (Array.isArray(state.questions) && state.questions.length > 0 && !state.questions.includes(qText)) {
+        state.questions.push(qText);
+      }
+      renderDebateStage();
+      saveWorkspaceState();
+      showToast('已将该胜负判据写入 Step 4 面谈提问清单');
+    }
+
+    function renderDebateStage() {
+      const stageEl = document.getElementById('prismDebateStage');
+      const launchBtn = document.getElementById('btnStartDebate');
+      if (!stageEl) return;
+
+      const d = state.debate;
+      const isOpen = !!(d && d.open && Array.isArray(d.rounds) && d.rounds.length);
+      if (launchBtn) {
+        launchBtn.classList.toggle('active', isOpen);
+      }
+      if (!isOpen) {
+        stageEl.classList.remove('open');
+        stageEl.innerHTML = '';
+        return;
+      }
+
+      const allPersonas = getAllPersonas();
+      const activeIds = Array.isArray(state.activePersonaIds) && state.activePersonaIds.length
+        ? state.activePersonaIds
+        : allPersonas.map(p => p.id);
+      const selectable = allPersonas.filter(p => activeIds.includes(p.id) || p.id === d.personaA || p.id === d.personaB);
+      const pA = getPersonaById(d.personaA) || selectable[0];
+      const pB = getPersonaById(d.personaB) || selectable[1] || selectable[0];
+      if (!pA || !pB) {
+        stageEl.classList.remove('open');
+        return;
+      }
+
+      const optionsA = selectable.map(p => `<option value="${escapeHtml(p.id)}" ${p.id === pA.id ? 'selected' : ''}>${escapeHtml(p.short)}（${escapeHtml(p.code)}）</option>`).join('');
+      const optionsB = selectable.map(p => `<option value="${escapeHtml(p.id)}" ${p.id === pB.id ? 'selected' : ''}>${escapeHtml(p.short)}（${escapeHtml(p.code)}）</option>`).join('');
+
+      stageEl.classList.add('open');
+      stageEl.innerHTML = `
+        <div class="debate-header">
+          <div class="debate-title-group">
+            <span class="debate-title">${iconSvg('debate')}<span>双视角现场辩论</span></span>
+            <span class="debate-sub-pill">2 轮针锋交锋 · 1 条核心胜负判据</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="btnDebateShuffle" class="btn btn-sm">${iconSvg('shuffle')}<span>换对再辩</span></button>
+            <button type="button" id="btnDebateClose" class="btn btn-sm" title="收起辩论舞台">${iconSvg('x')}<span>收起</span></button>
+          </div>
+        </div>
+
+        <div class="debate-controls">
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">交锋双方</span>
+          <select id="debateSelectA" class="debate-select" aria-label="选择辩论正方视角">${optionsA}</select>
+          <span class="debate-vs-badge">VS</span>
+          <select id="debateSelectB" class="debate-select" aria-label="选择辩论反方视角">${optionsB}</select>
+          <button type="button" id="btnDebateRunSelected" class="btn btn-sm btn-primary">${iconSvg('refresh')}<span>重新交锋</span></button>
+        </div>
+
+        <div class="debate-rounds">
+          ${d.rounds.map(r => `
+            <div class="debate-round-block">
+              <div class="debate-round-label">${escapeHtml(r.title)}</div>
+              <div class="debate-turn-grid">
+                <div class="debate-bubble side-a" style="--d-color:${pA.color};--d-bg:${pA.bg};">
+                  <div class="debate-bubble-head">
+                    <span class="debate-speaker"><span class="debate-code">${escapeHtml(pA.code)}</span><span>${escapeHtml(pA.name)}</span></span>
+                    <span class="debate-move-tag">${escapeHtml(r.aMove || '亮明立场')}</span>
+                  </div>
+                  <div class="debate-text">${escapeHtml(r.aText)}</div>
+                </div>
+                <div class="debate-bubble side-b" style="--d-color:${pB.color};--d-bg:${pB.bg};">
+                  <div class="debate-bubble-head">
+                    <span class="debate-speaker"><span class="debate-code">${escapeHtml(pB.code)}</span><span>${escapeHtml(pB.name)}</span></span>
+                    <span class="debate-move-tag">${escapeHtml(r.bMove || '针锋回应')}</span>
+                  </div>
+                  <div class="debate-text">${escapeHtml(r.bText)}</div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="debate-verdict">
+          <div class="debate-verdict-head">
+            <span class="debate-verdict-title">${iconSvg('scale')}<span>决定胜负的 1 个核心判据</span></span>
+            <button type="button" id="btnDebateToQuestion" class="btn btn-sm ${d.addedToQuestion ? 'btn-adopt active' : ''}">
+              ${d.addedToQuestion ? `${iconSvg('check')}<span>已写入面谈提问</span>` : `${iconSvg('plus')}<span>写入面谈提问</span>`}
+            </button>
+          </div>
+          <div class="debate-verdict-criterion">${escapeHtml(d.verdict.criterion)}</div>
+          <div class="debate-verdict-split">
+            <div class="debate-split-item" style="--d-color:${pA.color};">
+              <strong>更偏向 ${escapeHtml(pA.short)}：</strong>${escapeHtml(d.verdict.ifA)}
+            </div>
+            <div class="debate-split-item" style="--d-color:${pB.color};">
+              <strong>更偏向 ${escapeHtml(pB.short)}：</strong>${escapeHtml(d.verdict.ifB)}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const selA = stageEl.querySelector('#debateSelectA');
+      const selB = stageEl.querySelector('#debateSelectB');
+      if (selA && selB) {
+        selA.addEventListener('change', () => {
+          if (selA.value === selB.value) {
+            const alt = selectable.find(p => p.id !== selA.value);
+            if (alt) selB.value = alt.id;
+          }
+          runPersonaDebate(selA.value, selB.value, { silentToast: true });
+        });
+        selB.addEventListener('change', () => {
+          if (selB.value === selA.value) {
+            const alt = selectable.find(p => p.id !== selB.value);
+            if (alt) selA.value = alt.id;
+          }
+          runPersonaDebate(selA.value, selB.value, { silentToast: true });
+        });
+      }
+
+      const runBtn = stageEl.querySelector('#btnDebateRunSelected');
+      if (runBtn && selA && selB) {
+        runBtn.addEventListener('click', () => {
+          if (selA.value === selB.value) {
+            showToast('请选择两个不同的身份视角进行辩论');
+            return;
+          }
+          runPersonaDebate(selA.value, selB.value);
+        });
+      }
+
+      const shuffleBtn = stageEl.querySelector('#btnDebateShuffle');
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener('click', () => {
+          const activeList = getAllPersonas().filter(p => (state.activePersonaIds || []).includes(p.id));
+          const picked = pickDefaultDebatePair(activeList, `${pA.id}|${pB.id}`);
+          if (picked) {
+            runPersonaDebate(picked[0], picked[1]);
+          }
+        });
+      }
+
+      const closeBtn = stageEl.querySelector('#btnDebateClose');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          if (state.debate) state.debate.open = false;
+          renderDebateStage();
+          saveWorkspaceState();
+        });
+      }
+
+      const toQBtn = stageEl.querySelector('#btnDebateToQuestion');
+      if (toQBtn) {
+        toQBtn.addEventListener('click', () => addDebateCriterionToQuestions());
+      }
     }
 
     function getAdoptedItems() {
@@ -5656,6 +6260,9 @@
           if (!state.questions.some(q => q.includes(first.persona.short))) {
             state.questions.push(extraQ);
           }
+        }
+        if (state.debate && state.debate.addedToQuestion && state.debate.questionText && !state.questions.includes(state.debate.questionText)) {
+          state.questions.push(state.debate.questionText);
         }
         state.maxStep = Math.max(state.maxStep, 4);
         goToStep(4);
@@ -5716,6 +6323,9 @@
         }
 
         state.questions = translated.questions;
+        if (state.debate && state.debate.addedToQuestion && state.debate.questionText && !state.questions.includes(state.debate.questionText)) {
+          state.questions.push(state.debate.questionText);
+        }
         state.sources = translated.sources;
         state.experiments = translated.experiments;
         state.maxStep = Math.max(state.maxStep, 4);
@@ -6050,7 +6660,7 @@
      * ========================================================= */
     function renderPromptDrawer() {
       const listEl = document.getElementById('promptList');
-      const allPrompts = [ORCHESTRATOR_PROMPT, PROMPTS[0], PROMPTS[1], PRISM_PROMPT, PERSONA_CHAT_PROMPT, PROMPTS[2], PROMPTS[3]];
+      const allPrompts = [ORCHESTRATOR_PROMPT, PROMPTS[0], PROMPTS[1], PRISM_PROMPT, PERSONA_CHAT_PROMPT, DEBATE_PROMPT, PROMPTS[2], PROMPTS[3]];
       listEl.innerHTML = allPrompts.map((p, idx) => `
         <details class="prompt-block" ${idx === 0 ? 'open' : ''}>
           <summary>
@@ -6072,30 +6682,44 @@
       });
     }
 
+    let _lastOverlayTrigger = null;
+
     function openDrawer() {
+      _lastOverlayTrigger = document.activeElement;
       if (typeof renderGuardAudit === 'function') renderGuardAudit();
       document.getElementById('overlay').classList.add('open');
       document.getElementById('drawerFlow').classList.add('open');
       document.getElementById('drawerFlow').setAttribute('aria-hidden', 'false');
+      setTimeout(() => {
+        const closeBtn = document.getElementById('btnCloseDrawer');
+        if (closeBtn) closeBtn.focus();
+      }, 40);
     }
 
     function openApiModal(focusKey = false) {
+      _lastOverlayTrigger = document.activeElement;
       const cfg = loadApiConfig();
       document.getElementById('apiUrl').value = cfg.url;
       document.getElementById('apiModel').value = cfg.model;
       document.getElementById('apiKey').value = cfg.key;
       document.getElementById('overlay').classList.add('open');
       document.getElementById('modalApi').classList.add('open');
-      if (focusKey) {
-        setTimeout(() => document.getElementById('apiKey').focus(), 60);
-      }
+      setTimeout(() => {
+        const target = focusKey ? document.getElementById('apiKey') : document.getElementById('btnCloseApi');
+        if (target) target.focus();
+      }, 60);
     }
 
     function closeOverlays() {
+      const wasOpen = document.getElementById('overlay').classList.contains('open');
       document.getElementById('overlay').classList.remove('open');
       document.getElementById('drawerFlow').classList.remove('open');
       document.getElementById('drawerFlow').setAttribute('aria-hidden', 'true');
       document.getElementById('modalApi').classList.remove('open');
+      if (wasOpen && _lastOverlayTrigger && typeof _lastOverlayTrigger.focus === 'function' && document.body.contains(_lastOverlayTrigger)) {
+        _lastOverlayTrigger.focus();
+      }
+      _lastOverlayTrigger = null;
     }
 
     /* =========================================================
@@ -6120,6 +6744,7 @@
         state.sentences = [];
         state.personaCards = {};
         state.prismSummary = { consensus: '', divergence: '' };
+        state.debate = null;
         state.adoptedPersonaIds = [];
         state.activeChatPersona = 'orchestrator';
         state.maxStep = 1;
@@ -6175,6 +6800,22 @@
       });
 
       // Step 3 多维棱镜工具栏交互
+      document.getElementById('btnStartDebate').addEventListener('click', () => {
+        if (state.debate && state.debate.open) {
+          state.debate.open = false;
+          renderDebateStage();
+          saveWorkspaceState();
+          return;
+        }
+        if (state.debate && Array.isArray(state.debate.rounds) && state.debate.rounds.length) {
+          state.debate.open = true;
+          renderDebateStage();
+          flashEl('prismDebateStage');
+          saveWorkspaceState();
+          return;
+        }
+        runPersonaDebate();
+      });
       document.getElementById('btnSelectAllPersonas').addEventListener('click', async () => {
         state.activePersonaIds = getAllPersonas().map(p => p.id);
         await ensurePrismData(false);
@@ -6204,8 +6845,11 @@
           }
         }
       });
-      document.getElementById('btnRegeneratePrism').addEventListener('click', () => {
-        handleEnterStep3Prism(true);
+      document.getElementById('btnRegeneratePrism').addEventListener('click', async () => {
+        await handleEnterStep3Prism(true);
+        if (state.debate && state.debate.open) {
+          await runPersonaDebate(state.debate.personaA, state.debate.personaB, { silentToast: true });
+        }
       });
 
       // 顶部步骤条点击跳转
@@ -6328,16 +6972,68 @@
           setLoading(false);
         }
       });
+
+      // 键盘快捷操作：Enter 提交表单、Esc 退出弹层/展开面板
+      ['inputCustomName', 'inputCustomFocus'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              document.getElementById('btnAddCustomPersona').click();
+            }
+          });
+        }
+      });
+
+      ['apiUrl', 'apiModel', 'apiKey'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              document.getElementById('btnSaveApi').click();
+            }
+          });
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const overlay = document.getElementById('overlay');
+        if (overlay && overlay.classList.contains('open')) {
+          e.preventDefault();
+          closeOverlays();
+          return;
+        }
+        const customForm = document.getElementById('customPersonaForm');
+        if (customForm && customForm.classList.contains('open')) {
+          e.preventDefault();
+          customForm.classList.remove('open');
+          const toggleBtn = document.getElementById('btnToggleCustomPersona');
+          if (toggleBtn) toggleBtn.focus();
+          return;
+        }
+        const debateStage = document.getElementById('prismDebateStage');
+        if (debateStage && debateStage.classList.contains('open') && state.debate && state.debate.open) {
+          e.preventDefault();
+          state.debate.open = false;
+          renderDebateStage();
+          saveWorkspaceState();
+          const debateBtn = document.getElementById('btnStartDebate');
+          if (debateBtn) debateBtn.focus();
+        }
+      });
     }
 
     /* =========================================================
-     * 10. 3.0 多视角智能体内核：六态 FSM、反单一答案机制与 8 工具调度器
+     * 10. 3.0 多视角智能体内核：六态 FSM、反单一答案机制与 9 工具调度器
      * ========================================================= */
     const ORCHESTRATOR_PROMPT = {
       id: 'skill0',
       title: 'Skill 00｜多视角总控与子角色路由器（Orchestrator · V3.0）',
-      desc: '统筹六态 FSM、8 工具白名单调度、反单一答案触发多视角碰撞与 @身份 子智能体路由。',
-      content: `你是“平行自我实验室 3.0”的总控协调智能体（Orchestrator Agent）。\n\n${BOUNDARY_CHARTER}\n\n【六态状态机】\n- S0_LISTEN：倾诉承接（收集分岔口与困扰）\n- S1_ANCHOR：锚定补全（补齐分岔口 / 底线风险 / 二手声音）\n- S2_DISSECT：证据暗房（拆解二手传言；复核为可选，不强锁死）\n- S3_PRISM：多维棱镜（调度 6+ 自定义身份顾问团，支持 @身份 第一人称追问与采纳）\n- S4_ACTION：行动蓝图（结合盲区与已采纳建议微调提问、信源与 14 天微实验）\n- S5_FIX：定影归档（输出 1 页纸 A4 多视角决策与面谈预检单及约谈话术）\n\n【8 个白名单工具】\n1. update_anchor({fork?, risk?})\n2. append_voices({voices:[{source, text}]})\n3. run_evidence_dissect({})\n4. summon_personas({force?})\n5. add_custom_persona({name, focus?})\n6. ask_persona({personaId, question})\n7. run_action_blueprint({})\n8. refine_workspace_item({target:"question|source|experiment|stage", action?:"update|add", index?, text?, value?})\n\n你必须只输出严格合法的 JSON：\n{\n  "thought": "当前状态判断与多视角调度规划",\n  "guard_triggered": false,\n  "guard_reason": "",\n  "tool_calls": [{"name": "工具名", "args": {}}],\n  "reply": "给学生的清晰、有洞察的中文回复",\n  "suggested_replies": ["快捷回复1", "快捷回复2"]\n}`
+      desc: '统筹六态 FSM、9 工具白名单调度、反单一答案触发多视角碰撞、双视角现场辩论与 @身份 子智能体路由。',
+      content: `你是“平行自我实验室 3.0”的总控协调智能体（Orchestrator Agent）。\n\n${BOUNDARY_CHARTER}\n\n【六态状态机】\n- S0_LISTEN：倾诉承接（收集分岔口与困扰）\n- S1_ANCHOR：锚定补全（补齐分岔口 / 底线风险 / 二手声音）\n- S2_DISSECT：证据暗房（拆解二手传言；复核为可选，不强锁死）\n- S3_PRISM：多维棱镜（调度 6+ 自定义身份顾问团，支持双视角现场辩论、@身份 第一人称追问与采纳）\n- S4_ACTION：行动蓝图（结合盲区与已采纳建议微调提问、信源与 14 天微实验）\n- S5_FIX：定影归档（输出 1 页纸 A4 多视角决策与面谈预检单及约谈话术）\n\n【9 个白名单工具】\n1. update_anchor({fork?, risk?})\n2. append_voices({voices:[{source, text}]})\n3. run_evidence_dissect({})\n4. summon_personas({force?})\n5. run_persona_debate({personaA?, personaB?})\n6. add_custom_persona({name, focus?})\n7. ask_persona({personaId, question})\n8. run_action_blueprint({})\n9. refine_workspace_item({target:"question|source|experiment|stage", action?:"update|add", index?, text?, value?})\n\n你必须只输出严格合法的 JSON：\n{\n  "thought": "当前状态判断与多视角调度规划",\n  "guard_triggered": false,\n  "guard_reason": "",\n  "tool_calls": [{"name": "工具名", "args": {}}],\n  "reply": "给学生的清晰、有洞察的中文回复",\n  "suggested_replies": ["快捷回复1", "快捷回复2"]\n}`
     };
 
     const FSM_LABELS = {
@@ -6353,7 +7049,7 @@
       S0_LISTEN: ['update_anchor', 'append_voices', 'summon_personas'],
       S1_ANCHOR: ['update_anchor', 'append_voices', 'run_evidence_dissect', 'summon_personas'],
       S2_DISSECT: ['summon_personas', 'add_custom_persona', 'run_action_blueprint'],
-      S3_PRISM: ['summon_personas', 'add_custom_persona', 'ask_persona', 'run_action_blueprint'],
+      S3_PRISM: ['summon_personas', 'run_persona_debate', 'add_custom_persona', 'ask_persona', 'run_action_blueprint'],
       S4_ACTION: ['add_custom_persona', 'ask_persona', 'run_action_blueprint', 'refine_workspace_item'],
       S5_FIX: ['ask_persona', 'refine_workspace_item']
     };
@@ -6363,6 +7059,7 @@
       append_voices: '补充二手声音条目',
       run_evidence_dissect: '触发暗房拆解进入 Step 2',
       summon_personas: '召唤多身份顾问团进入 Step 3 多维棱镜',
+      run_persona_debate: '发起两位冲突身份的 2 轮现场辩论并提炼核心胜负判据',
       add_custom_persona: '动态新增自定义身份视角并生成建议',
       ask_persona: '路由至指定身份子智能体第一人称追问',
       run_action_blueprint: '整合盲区与已采纳建议生成 Step 4 行动蓝图',
@@ -6462,7 +7159,7 @@
       setTimeout(() => el.classList.remove('agent-updated'), 1300);
     }
 
-    /* ---------- 8 个白名单工具调度器 ---------- */
+    /* ---------- 9 个白名单工具调度器 ---------- */
     async function executeAgentTools(toolCalls, fsm) {
       const allowed = TOOLS_BY_STATE[fsm] || [];
       const results = [];
@@ -6529,6 +7226,15 @@
             flashEl('prismGrid');
             const activeCount = (state.activePersonaIds || []).length;
             result = { ok: state.step === 3, summary: `已召唤 ${activeCount} 个身份视角并行碰撞` };
+          }
+        } else if (name === 'run_persona_debate') {
+          const deb = await runPersonaDebate(args.personaA, args.personaB, { silentToast: true });
+          if (deb) {
+            const pA = getPersonaById(deb.personaA);
+            const pB = getPersonaById(deb.personaB);
+            result = { ok: true, summary: `已展开【${pA ? pA.short : ''} vs ${pB ? pB.short : ''}】2 轮辩论并提炼胜负判据` };
+          } else {
+            result = { ok: false, summary: '至少需要启用 2 个身份视角才能发起辩论' };
           }
         } else if (name === 'add_custom_persona') {
           const created = await addCustomPersona(args.name, args.focus);
@@ -6607,6 +7313,7 @@
       state.customPersonas = [];
       state.personaCards = {};
       state.prismSummary = { consensus: '', divergence: '' };
+      state.debate = null;
       state.adoptedPersonaIds = [];
       state.activeChatPersona = 'orchestrator';
       state.questions = [];
@@ -7073,6 +7780,30 @@
       }
 
       if (fsm === 'S3_PRISM') {
+        if (/(辩论|互怼|交锋|辩一辩|PK|pk|对线)/.test(text)) {
+          const mentioned = getAllPersonas().filter(p => {
+            const keys = [p.short, p.name, p.code];
+            if (p.id === 'advisor') keys.push('导师');
+            if (p.id === 'hr') keys.push('HR', 'hr');
+            if (p.id === 'senior') keys.push('学长', '学姐');
+            if (p.id === 'parent') keys.push('父母', '家长');
+            if (p.id === 'future_self') keys.push('3年后', '未来自己', '平行自己');
+            if (p.id === 'risk_ctrl') keys.push('风控', '红队');
+            return keys.some(k => k && text.includes(k));
+          });
+          const args = mentioned.length >= 2 ? { personaA: mentioned[0].id, personaB: mentioned[1].id } : {};
+          const pairHint = mentioned.length >= 2
+            ? `【${mentioned[0].short} vs ${mentioned[1].short}】`
+            : '高分歧默认组合';
+          return {
+            thought: `用户请求发起双视角现场辩论，调用 run_persona_debate 展开 ${pairHint} 交锋。`,
+            guard_triggered: false,
+            tool_calls: [{ name: 'run_persona_debate', args }],
+            reply: `已在右侧 Step 3 展开${pairHint}的 2 轮现场辩论，并在底部提炼了「决定胜负的 1 个核心判据」。你可以在舞台上随时切换任意两位角色（含自定义身份）重新交锋，或把判据一键写入面谈提问。`,
+            suggested_replies: ['生成行动蓝图', '@冷静风控师 这个判据怎么验证？']
+          };
+        }
+
         if (/(生成清单|行动蓝图|行动清单|下一步|面谈提问)/.test(text)) {
           return {
             thought: '用户完成多视角碰撞，调用 run_action_blueprint 整合已采纳建议进入 Step 4。',
@@ -7546,7 +8277,7 @@
       if (state.messages.length === 0) {
         state.messages.push({
           role: 'agent',
-          text: '你好！说出你的选择纠结，或直接点下方「演练案例」体验多视角建议碰撞。',
+          text: LATEST_WELCOME_TEXT,
           suggestions: []
         });
       }
